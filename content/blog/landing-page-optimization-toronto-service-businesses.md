@@ -7,7 +7,9 @@ description: >-
 date: '2026-11-26'
 category: Lead Generation
 author: Jaydeep Patel
+coverImage: /blog/landing-page-optimization-toronto-cover.jpg
 ---
+
 
 
 
