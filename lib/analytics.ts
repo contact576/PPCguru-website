@@ -1,6 +1,7 @@
 "use client";
 
 import { siteConfig } from "@/lib/site-config";
+import { leadOfferFormEvent, type LeadOfferFormStage } from "@/lib/lead-offer-funnel";
 
 /**
  * First-party, consent-aware event beacon.
@@ -64,7 +65,7 @@ export function sendEvent(event: string, extra: { target?: string; path?: string
   const consent = consentState();
   if (consent === "declined") return; // honour the opt-out completely
   try {
-    const body = JSON.stringify({
+    postEvent({
       event,
       path: extra.path ?? location.pathname,
       referrer: document.referrer || undefined,
@@ -73,14 +74,25 @@ export function sendEvent(event: string, extra: { target?: string; path?: string
       consent: consent === "accepted",
       utm: readUtm(),
     });
-    const url = "/api/track";
-    if (navigator.sendBeacon) {
-      navigator.sendBeacon(url, new Blob([body], { type: "application/json" }));
-    } else {
-      fetch(url, { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {});
-    }
   } catch {
     /* analytics must never break the page */
+  }
+}
+
+function postEvent(payload: object) {
+  const url = "/api/track";
+  const body = JSON.stringify(payload);
+  if (navigator.sendBeacon?.(url, new Blob([body], { type: "application/json" }))) return;
+  fetch(url, { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {});
+}
+
+export function trackLeadOfferProgress(attemptId: string, stage: Exclude<LeadOfferFormStage, "submitted">) {
+  if (consentState() === "declined") return;
+  try {
+    const event = leadOfferFormEvent(attemptId, stage, readUtm());
+    if (event) postEvent(event);
+  } catch {
+    /* analytics must never break the form */
   }
 }
 

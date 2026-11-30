@@ -1,4 +1,5 @@
 import { supabaseAdmin } from "@/lib/supabase";
+import { LEAD_OFFER_FORM_EVENT, LEAD_OFFER_FORM_PATH, LEAD_OFFER_FORM_STAGES, type LeadOfferFormStage } from "@/lib/lead-offer-funnel";
 
 /**
  * Server-only visitor-event persistence (writes to the `visitor_events` table via
@@ -101,5 +102,65 @@ export async function saveVisitorEvent(e: VisitorEvent): Promise<boolean> {
     return !error;
   } catch {
     return false;
+  }
+}
+
+type FormFunnelRow = Pick<VisitorEventRow, "session_id" | "target" | "utm">;
+type FormFunnelCounts = Record<LeadOfferFormStage, number>;
+
+function emptyFunnel(): FormFunnelCounts {
+  return { started: 0, business_completed: 0, campaign_completed: 0, submitted: 0 };
+}
+
+export function countLeadOfferFunnel(rows: FormFunnelRow[]) {
+  const attempts = new Map<string, { adId: string; stage: number }>();
+  for (const row of rows) {
+    const adId = row.utm?.utm_content;
+    const stage = LEAD_OFFER_FORM_STAGES.findIndex((value) => value === row.target);
+    if (!adId || !row.session_id || stage < 0) continue;
+    const key = adId + ":" + row.session_id;
+    if ((attempts.get(key)?.stage ?? -1) < stage) attempts.set(key, { adId, stage });
+  }
+
+  const total = emptyFunnel();
+  const byAd = new Map<string, FormFunnelCounts>();
+  for (const { adId, stage } of attempts.values()) {
+    const counts = byAd.get(adId) ?? emptyFunnel();
+    // A later stage proves the preceding ones even if a beacon was lost.
+    for (const completed of LEAD_OFFER_FORM_STAGES.slice(0, stage + 1)) {
+      total[completed]++;
+      counts[completed]++;
+    }
+    byAd.set(adId, counts);
+  }
+  return { total, byAd: [...byAd].sort((a, b) => b[1].started - a[1].started || a[0].localeCompare(b[0])) };
+}
+
+/** The rolling 30-day ChatGPT Ads form funnel, with no contact fields in the query. */
+export async function getLeadOfferFunnel() {
+  const sb = supabaseAdmin();
+  if (!sb) return null;
+  const now = new Date();
+  const since = new Date(now.getTime() - 30 * 86_400_000);
+  const rows: FormFunnelRow[] = [];
+  const pageSize = 500;
+  try {
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await sb
+        .from("visitor_events")
+        .select("session_id, target, utm")
+        .eq("event", LEAD_OFFER_FORM_EVENT)
+        .eq("path", LEAD_OFFER_FORM_PATH)
+        .gte("created_at", since.toISOString())
+        .lt("created_at", now.toISOString())
+        .order("created_at")
+        .order("id")
+        .range(offset, offset + pageSize - 1);
+      if (error || !data) return null;
+      rows.push(...data);
+      if (data.length < pageSize) return countLeadOfferFunnel(rows);
+    }
+  } catch {
+    return null;
   }
 }

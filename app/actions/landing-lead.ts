@@ -2,6 +2,9 @@
 
 import { z } from "zod";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { leadOfferFormEvent } from "@/lib/lead-offer-funnel";
+import { saveVisitorEvent } from "@/lib/tracking";
 import { saveLeadReturning, hasSupabase } from "@/lib/supabase";
 import { saveLandingLead } from "@/lib/landing-leads";
 import { deliverLead } from "@/lib/lead-delivery";
@@ -297,6 +300,13 @@ export async function submitLandingLead(_prev: LandingLeadState, formData: FormD
     ? await withGoogleMetaAttempt(record, formData.get("event_id"), persistAndDeliver)
     : await persistAndDeliver();
   if (!result.ok) return result;
+
+  if (source === LANDING_SOURCE && !conversionContext.declined) {
+    const progress = leadOfferFormEvent(formData.get("funnel_attempt_id"), "submitted", utm);
+    if (progress) after(async () => {
+      if (!(await saveVisitorEvent(progress))) console.warn("[landing-lead] Unable to save form completion.");
+    });
+  }
 
   if (source === LANDING_SOURCE || source === GTA_LANDING_SOURCE || source === GOOGLE_META_LANDING_SOURCE) {
     try {

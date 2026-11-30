@@ -58,11 +58,12 @@ function harness() {
     },
     fetch() { throw new Error("Network forbidden"); },
   };
-  const analytics = load("lib/analytics.ts", { "@/lib/site-config": config }, globals);
+  const analytics = load("lib/analytics.ts", { "@/lib/site-config": config, "@/lib/lead-offer-funnel": {} }, globals);
   const tracker = load("components/analytics/tracker.tsx", {
     react: { useEffect: (effect) => effects.push(effect), useRef: (value) => ({ current: value }) },
     "next/navigation": { usePathname: () => location.pathname },
     "@/lib/analytics": analytics,
+    "@/lib/data/landing-100-leads": { LANDING_THANK_YOU_PATH: "/100-leads/thank-you" },
     "@/lib/data/landing-gta": { GTA_LANDING_THANK_YOU_PATH: "/gta/thank-you" },
     "@/lib/data/landing-google-meta": { GOOGLE_META_LANDING_THANK_YOU_PATH: "/google-meta/thank-you" },
   }, globals);
