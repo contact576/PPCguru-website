@@ -10,7 +10,9 @@ description: >-
 date: '2026-11-27'
 category: SEO
 author: Jaydeep Patel
+coverImage: /blog/seo-multi-location-service-businesses-cover.jpg
 ---
+
 
 
 
