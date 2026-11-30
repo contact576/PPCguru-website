@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { z } from "zod";
 import { saveVisitorEvent } from "@/lib/tracking";
+import { LEAD_OFFER_FORM_EVENT, leadOfferFormEvent } from "@/lib/lead-offer-funnel";
 import { resolveVisitor, touchIdentity } from "@/lib/identity";
 import { runJourneys } from "@/lib/journeys";
 
@@ -69,6 +70,19 @@ export async function POST(req: NextRequest) {
   if (rateLimited(ip)) return NextResponse.json({ ok: false }, { status: 429 });
 
   const data = parsed.data;
+  if (data.event === LEAD_OFFER_FORM_EVENT) {
+    if (req.cookies.get("ppcg_consent")?.value === "declined") return new NextResponse(null, { status: 204 });
+    const stage = data.target;
+    if (stage !== "started" && stage !== "business_completed" && stage !== "campaign_completed") {
+      return NextResponse.json({ ok: false }, { status: 400 });
+    }
+    const progress = leadOfferFormEvent(data.session_id, stage, data.utm);
+    if (!progress) return NextResponse.json({ ok: false }, { status: 400 });
+    after(async () => {
+      if (!(await saveVisitorEvent(progress))) console.warn("[track] Unable to save form progress.");
+    });
+    return new NextResponse(null, { status: 204 });
+  }
   const consent = data.consent === true;
   const geo = (h: string) => (consent ? req.headers.get(h) || null : null);
 

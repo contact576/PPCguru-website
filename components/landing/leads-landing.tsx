@@ -27,7 +27,8 @@ import {
 import { submitLandingLead, type LandingLeadState } from "@/app/actions/landing-lead";
 import { TurnstileField } from "@/components/shared/turnstile-field";
 import { SessionField } from "@/components/shared/session-field";
-import { track } from "@/lib/analytics";
+import { track, trackLeadOfferProgress } from "@/lib/analytics";
+import { LEAD_OFFER_FORM_STAGES, type LeadOfferFormStage } from "@/lib/lead-offer-funnel";
 import { BUSINESS_TYPES, LANDING_BUDGETS, LANDING_SOURCE, campaignResults } from "@/lib/data/landing-100-leads";
 import { PartnerPair } from "@/components/shared/partner-pair";
 import { LandingHeader, LandingFooter } from "@/components/landing/landing-chrome";
@@ -161,6 +162,8 @@ export function QualificationForm({ copy = DEFAULT_COPY }: { copy?: Qualificatio
   const requiresTurnstile = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
   const verificationPending = requiresTurnstile && !turnstileToken;
   const formRef = useRef<HTMLFormElement>(null);
+  const funnelAttempt = useRef<HTMLInputElement>(null);
+  const lastFunnelStage = useRef(-1);
   const feedbackRef = useRef<HTMLParagraphElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef(1);
@@ -203,8 +206,20 @@ export function QualificationForm({ copy = DEFAULT_COPY }: { copy?: Qualificatio
     setErrorFocus(null);
   }, [errorFocus, pending, step]);
 
+  const recordProgress = (stage: Exclude<LeadOfferFormStage, "submitted">) => {
+    const input = funnelAttempt.current;
+    const stageIndex = LEAD_OFFER_FORM_STAGES.indexOf(stage);
+    if (!input || lastFunnelStage.current >= stageIndex) return;
+    const attemptId = input.value || globalThis.crypto?.randomUUID?.();
+    if (!attemptId) return;
+    input.value = attemptId;
+    lastFunnelStage.current = stageIndex;
+    trackLeadOfferProgress(attemptId, stage);
+  };
+
   const updateField = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
+    if (step === 1 && value.trim()) recordProgress("started");
     setForm((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: "" }));
   };
@@ -231,7 +246,12 @@ export function QualificationForm({ copy = DEFAULT_COPY }: { copy?: Qualificatio
       }
     }
     if (next === 3 && !stepTwoReady) return;
-    if (next === 2 && step === 1) track("audit_form_start", { source: copy.source });
+    if (next === 2 && step === 1) {
+      track("audit_form_start", { source: copy.source });
+      recordProgress("started");
+      recordProgress("business_completed");
+    }
+    if (next === 3 && step === 2) recordProgress("campaign_completed");
     setStep(next);
   };
 
@@ -289,6 +309,7 @@ export function QualificationForm({ copy = DEFAULT_COPY }: { copy?: Qualificatio
         <input type="hidden" name="source" value={copy.source} />
         <input type="hidden" name="utm" value={utm} readOnly />
         {copy.source === LANDING_SOURCE ? <input type="hidden" name="openai_click_reference" value={oppref} readOnly /> : null}
+        {copy.source === LANDING_SOURCE ? <input ref={funnelAttempt} type="hidden" name="funnel_attempt_id" /> : null}
         <SessionField />
         {/* Answers from earlier steps ride along as hidden fields. */}
         {step !== 1 ? (

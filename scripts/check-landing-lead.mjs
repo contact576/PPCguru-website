@@ -38,6 +38,7 @@ const hundred = load("lib/data/landing-100-leads.ts", { "@/lib/landing-lead-fiel
 const gta = load("lib/data/landing-gta.ts");
 const googleMeta = load("lib/data/landing-google-meta.ts");
 const conversion = load("lib/conversion-context.ts");
+const formFunnel = load("lib/lead-offer-funnel.ts");
 const LEAD_ID = "00000000-0000-4000-8000-000000000001";
 const EVENT_ID = "offline-event-0001";
 class Redirect extends Error { constructor(url) { super(url); this.url = url; } }
@@ -61,7 +62,7 @@ function validForm(source = gta.GTA_LANDING_SOURCE) {
 
 function harness(overrides = {}) {
   const config = { supabase: true, storedId: LEAD_ID, rate: true, turnstile: true, spam: false, ghl: true, ghlResult: true, email: true, emailResult: true, structuredId: "landing-row", declined: false, ...overrides };
-  const calls = { store: [], landing: [], identify: [], ghl: [], zoho: [], email: [], autoresponder: [], meta: [], openai: [], receipt: [] };
+  const calls = { store: [], landing: [], identify: [], ghl: [], zoho: [], email: [], autoresponder: [], meta: [], openai: [], receipt: [], funnel: [] };
   const after = [];
   const spy = (name, value) => async (...args) => {
     calls[name].push(structuredClone(args.map((arg) => {
@@ -80,6 +81,8 @@ function harness(overrides = {}) {
     "@/lib/data/landing-google-meta": googleMeta,
     "@/lib/landing-lead-fields": fields,
     "@/lib/landing-conversion": { setLandingConversionReceipt: spy("receipt", undefined) },
+    "@/lib/lead-offer-funnel": formFunnel,
+    "@/lib/tracking": { saveVisitorEvent: spy("funnel", true) },
     "@/lib/supabase": { hasSupabase: () => config.supabase, saveLeadReturning: spy("store", config.storedId) },
     "@/lib/landing-leads": { saveLandingLead: spy("landing", config.structuredId) },
     "@/lib/identity": { identifyVisitor: spy("identify", undefined) },
@@ -168,6 +171,37 @@ await check("100-leads forwards the exact click reference only to OpenAI and kee
   assert.equal(h.calls.meta[0][1].oppref, "previous-click");
   assert.match(h.calls.ghl[0][0].message, /OpenAI event ID: offline-event-0001/);
   assert.doesNotMatch(JSON.stringify([h.calls.store, h.calls.landing, h.calls.ghl, h.calls.email]), /offline-opaque-click_123/);
+});
+
+await check("100-leads records one accepted ChatGPT attempt without copying contact fields or click IDs", async () => {
+  const h = harness();
+  const form = validForm(hundred.LANDING_SOURCE);
+  const attemptId = "00000000-0000-4000-8000-000000000002";
+  const utm = { utm_source: "chatgpt", utm_medium: "paid", utm_campaign: "cmpn_" + "a".repeat(32), utm_content: "ad_" + "b".repeat(32) };
+  form.set("funnel_attempt_id", attemptId);
+  form.set("utm", JSON.stringify({ ...utm, fbclid: "excluded-click-id" }));
+  await expectRedirect(h, form, hundred.LANDING_THANK_YOU_PATH + "?n=Test&c=Offline%20Heating");
+  await h.flush();
+  assert.deepEqual(h.calls.funnel, [[{ event: "lead_offer_form", path: "/100-leads", target: "submitted", session_id: attemptId, utm }]]);
+  const optedOut = harness({ declined: true });
+  await expectRedirect(optedOut, form, hundred.LANDING_THANK_YOU_PATH + "?n=Test&c=Offline%20Heating");
+  await optedOut.flush();
+  assert.equal(optedOut.calls.funnel.length, 0);
+  const rejected = harness({ spam: true });
+  await rejected.run(form);
+  await rejected.flush();
+  assert.equal(rejected.calls.funnel.length, 0);
+});
+
+await check("form funnel groups ads, deduplicates attempts, and counts preceding stages", async () => {
+  const tracking = load("lib/tracking.ts", { "@/lib/supabase": {}, "@/lib/lead-offer-funnel": formFunnel });
+  const row = (session_id, target, ad) => ({ session_id, target, utm: { utm_content: ad } });
+  const result = tracking.countLeadOfferFunnel([
+    row("1", "submitted", "a"), row("1", "submitted", "a"), row("1", "started", "a"),
+    row("2", "business_completed", "a"), row("3", "started", "b"), row("3", "unknown", "b"),
+  ]);
+  assert.deepEqual(structuredClone(result.total), { started: 3, business_completed: 2, campaign_completed: 1, submitted: 1 });
+  assert.deepEqual(structuredClone(result.byAd.map(([ad, counts]) => [ad, counts.started, counts.submitted])), [["a", 2, 1], ["b", 1, 0]]);
 });
 
 await check("100-leads honours opt-out without losing the enquiry", async () => {
@@ -584,6 +618,7 @@ function browserHarness(consent = "accepted", googleTagReady = false) {
   const sessionStorage = { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) };
   const globals = { window, sessionStorage, localStorage: { getItem: () => consent } };
   const analytics = load("lib/analytics.ts", {
+    "@/lib/lead-offer-funnel": formFunnel,
     "@/lib/site-config": { siteConfig: { contact: { phoneHref: "tel:5199929567" } } },
   }, globals);
   const react = { useEffect: (fn) => { const cleanup = fn(); if (cleanup) cleanups.push(cleanup); } };
@@ -607,6 +642,28 @@ function browserHarness(consent = "accepted", googleTagReady = false) {
     run: (eventId, source) => Confirmed({ eventId, source }),
   };
 }
+
+await check("browser funnel only sends stage and campaign identifiers and respects opt-out", async () => {
+  const sent = [];
+  let consent = "accepted";
+  const globals = {
+    Blob, URLSearchParams,
+    localStorage: { getItem: () => consent },
+    location: new URL("https://ppcguru.ca/100-leads?utm_source=chatgpt&utm_medium=paid&utm_campaign=cmpn_" + "a".repeat(32) + "&utm_content=ad_" + "b".repeat(32) + "&gclid=ignored"),
+    navigator: { sendBeacon: () => false },
+    fetch: async (url, options) => { sent.push([url, JSON.parse(options.body)]); },
+  };
+  const { trackLeadOfferProgress } = load("lib/analytics.ts", { "@/lib/site-config": {}, "@/lib/lead-offer-funnel": formFunnel }, globals);
+  const attemptId = "00000000-0000-4000-8000-000000000002";
+  trackLeadOfferProgress(attemptId, "business_completed");
+  assert.deepEqual(sent, [["/api/track", {
+    event: "lead_offer_form", path: "/100-leads", target: "business_completed", session_id: attemptId,
+    utm: { utm_source: "chatgpt", utm_medium: "paid", utm_campaign: "cmpn_" + "a".repeat(32), utm_content: "ad_" + "b".repeat(32) },
+  }]]);
+  consent = "declined";
+  trackLeadOfferProgress(attemptId, "campaign_completed");
+  assert.equal(sent.length, 1);
+});
 
 await check("100-leads browser conversion requires a matching receipt and fires once", () => {
   const h = browserHarness();
@@ -941,6 +998,7 @@ await check("service selections survive Back and server errors, can be deselecte
     "@/components/shared/turnstile-field": { TurnstileField: "TurnstileField" },
     "@/components/shared/session-field": { SessionField: "SessionField" },
     "@/lib/analytics": { track() {} }, "@/lib/data/landing-100-leads": hundred,
+    "@/lib/lead-offer-funnel": formFunnel,
     "@/components/shared/partner-pair": {}, "@/components/landing/landing-chrome": {},
     "@/components/landing/hero-marks": {}, "@/components/landing/trust": {},
     "@/lib/landing-lead-fields": fields, "@/lib/data/landing-gta": gta,
