@@ -7,8 +7,9 @@ description: >-
 date: '2026-11-30'
 category: Lead Generation
 author: Jaydeep Patel
-draft: true
+coverImage: /blog/physiotherapy-landing-pages-cover.jpg
 ---
+
 
 Even though a person looking for physiotherapy could be prepared to make a reservation, the search is just the beginning. They still need to make sure the clinic can see them at a convenient location, provides the appropriate service, and explains what comes next.
 
