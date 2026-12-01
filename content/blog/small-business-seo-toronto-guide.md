@@ -7,6 +7,7 @@ description: >-
 date: '2026-12-01'
 category: SEO
 author: Jaydeep Patel
+coverImage: /blog/small-business-seo-toronto-cover.jpg
 draft: true
 ---
 
