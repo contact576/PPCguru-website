@@ -8,8 +8,8 @@ date: '2026-12-01'
 category: SEO
 author: Jaydeep Patel
 coverImage: /blog/small-business-seo-toronto-cover.jpg
-draft: true
 ---
+
 
 A small business does not need to rank for every search in Toronto. It needs the right customers to find the right service, understand whether the business serves them, and take a useful next step.
 
