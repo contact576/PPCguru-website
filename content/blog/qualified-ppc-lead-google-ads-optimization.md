@@ -7,8 +7,9 @@ description: >-
 date: '2026-12-02'
 category: Google Ads
 author: Jaydeep Patel
-draft: true
+coverImage: /blog/qualified-ppc-lead-cover.jpg
 ---
+
 
 
 A qualified PPC lead is an inquiry from a real prospective customer whose need fits the services you offer and whose location you can serve. It is not necessarily a booked appointment or a sale. It is someone your team has enough information to assess and a reasonable reason to pursue.
