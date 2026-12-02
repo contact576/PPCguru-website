@@ -10,7 +10,6 @@ author: "PPC Guru"
 relatedSlugs:
   - local-seo-checklist-gta
   - contractor-gbp-categories-gta
-  - google-reviews-toronto-service-businesses
 faqs:
   - q: "What kinds of photos should a service business add to Google Business Profile?"
     a: "Use genuine photos that help customers recognise the business and understand its real services, such as the team, work environment or completed work where sharing is appropriate."
