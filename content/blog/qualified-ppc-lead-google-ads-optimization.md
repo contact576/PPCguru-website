@@ -10,6 +10,7 @@ author: Jaydeep Patel
 draft: true
 ---
 
+
 A qualified PPC lead is an inquiry from a real prospective customer whose need fits the services you offer and whose location you can serve. It is not necessarily a booked appointment or a sale. It is someone your team has enough information to assess and a reasonable reason to pursue.
 
 That definition seems simple until the monthly report from Google Ads shows “40 conversions” and the sales team says “only eight useful leads.” The discrepancy could be due to missed calls, duplicate forms, requests for services you don’t offer or leads outside your coverage area. If the agency and the business disagree on which of these are qualified, they cannot reliably judge the campaigns.
