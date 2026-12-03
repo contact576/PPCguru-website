@@ -8,9 +8,10 @@ description: >-
 date: '2026-12-03'
 category: Local SEO
 author: Jaydeep Patel
-coverImage: /blog/local-seo-physiotherapy-clinics-cover-v2.jpg
+coverImage: /blog/local-seo-physiotherapy-clinics-cover-v3.jpg
 draft: true
 ---
+
 
 
 When patients look for a clinic, they may search for a general term such as “physiotherapy near me” or a specific treatment and location such as “pelvic floor physio North York.” Google might show nearby clinics on a map before the regular website results. Patients can compare a clinic’s location, hours, reviews, and contact options before opening its website.
