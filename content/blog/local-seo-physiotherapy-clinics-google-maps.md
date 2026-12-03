@@ -9,8 +9,8 @@ date: '2026-12-03'
 category: Local SEO
 author: Jaydeep Patel
 coverImage: /blog/local-seo-physiotherapy-clinics-cover-v3.jpg
-draft: true
 ---
+
 
 
 
