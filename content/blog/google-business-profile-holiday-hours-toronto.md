@@ -56,7 +56,7 @@ Google also says Special hours require main hours to be set as **Open with main 
 
 A correct Google profile is only one part of the customer journey. Review the website's contact page, booking confirmation, phone greeting and any ad copy that promises immediate service. A call asset shown during unstaffed hours can still invite a call the team cannot answer. The business should describe what it can provide during the holiday, including realistic response times for forms.
 
-For Google Ads, campaign schedules and call asset schedules are separate controls; our [Google Ads ad scheduling guide](https://ppcguru.ca/blog/google-ads-ad-scheduling-toronto-service-businesses) addresses that distinction. That article is currently in a review PR, so the operational rule here is simple: align advertising with actual staffing before the holiday begins.
+For Google Ads, campaign schedules and call asset schedules are separate controls. Google's [ad schedule guide](https://support.google.com/google-ads/answer/6372656?hl=en) explains when a campaign is eligible to show, while its [asset guidance](https://support.google.com/google-ads/answer/7331111?hl=en) explains how call assets can follow staffed hours. Align advertising with actual coverage before the holiday begins.
 
 Do not advertise “24/7” merely because a form accepts submissions at any time. State when a person will respond. If an emergency line is genuinely staffed, make that distinction clear.
 
