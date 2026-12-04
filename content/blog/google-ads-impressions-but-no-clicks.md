@@ -1,14 +1,15 @@
 ---
-title: 'Why Are Your Google Ads Getting Impressions but No Clicks?'
-seoTitle: 'Why Are Your Google Ads Getting Impressions but No Clicks? 8 Fixes'
+title: Why Are Your Google Ads Getting Impressions but No Clicks?
+seoTitle: Why Are Your Google Ads Getting Impressions but No Clicks? 8 Fixes
 description: >-
-  Getting Google Ads impressions but no clicks? Discover 8 common causes of low CTR and practical ways to improve ad relevance, targeting and performance.
+  Getting Google Ads impressions but no clicks? Discover 8 common causes of low
+  CTR and practical ways to improve ad relevance, targeting and performance.
 date: '2026-12-04'
 category: Google Ads
 author: Jaydeep Patel
 coverImage: /blog/google-ads-impressions-but-no-clicks-cover.jpg
-draft: true
 ---
+
 
 Your Google Ads account is showing impressions, but not a lot of people are clicking. It could be that the ad is appearing on the wrong searches, appearing when people are less likely to take action, or not giving relevant searchers a reason to choose you. It can also mean you are inferring from too little data.
 An impression is counted when an ad shows. Click-through rate (CTR) is clicks divided by impressions. If an ad receives 10 clicks from 1,000 impressions, its CTR is 1%. Google notes that a useful CTR varies by service and network, so an account-wide target cannot diagnose every campaign. Compare similar campaigns and search intents before deciding that a number is “good” or “bad.” [Google Ads explains impressions, clicks and CTR](https://support.google.com/google-ads/answer/9451527).
