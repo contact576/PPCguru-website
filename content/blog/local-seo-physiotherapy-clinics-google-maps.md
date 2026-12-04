@@ -7,7 +7,7 @@ description: >-
   tracking.
 date: '2026-12-03'
 category: Local SEO
-author: Jaydeep Patel
+author: Siddharth Sharma
 coverImage: /blog/local-seo-physiotherapy-clinics-cover-v3.jpg
 ---
 
