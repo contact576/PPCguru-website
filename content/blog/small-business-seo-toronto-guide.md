@@ -6,7 +6,7 @@ description: >-
   pages, local visibility, technical fixes and qualified lead tracking.
 date: '2026-12-01'
 category: SEO
-author: Jaydeep Patel
+author: Siddharth Sharma
 coverImage: /blog/small-business-seo-toronto-cover.jpg
 ---
 
