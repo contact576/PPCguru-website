@@ -9,7 +9,7 @@ description: >-
   evidence.
 date: '2026-11-27'
 category: SEO
-author: Jaydeep Patel
+author: Siddharth Sharma
 coverImage: /blog/seo-multi-location-service-businesses-cover.jpg
 ---
 
