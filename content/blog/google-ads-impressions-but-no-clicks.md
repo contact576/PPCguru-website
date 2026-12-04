@@ -6,6 +6,7 @@ description: >-
 date: '2026-12-04'
 category: Google Ads
 author: Jaydeep Patel
+coverImage: /blog/google-ads-impressions-but-no-clicks-cover.jpg
 draft: true
 ---
 
