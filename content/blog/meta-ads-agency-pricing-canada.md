@@ -5,6 +5,8 @@ description: "Compare Meta Ads agency fees in Canada, Facebook and Instagram ad 
 date: "2026-12-07"
 category: "Meta Ads"
 author: "Dhaval Patel"
+coverImage: "/blog/meta-ads-agency-pricing-canada-cover.jpg"
+coverImageAlt: "Meta Ads agency pricing in Canada: ad spend, management and creative costs feeding into a customer acquisition calculation"
 draft: true
 ---
 
