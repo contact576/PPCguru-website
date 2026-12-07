@@ -4,7 +4,7 @@ seoTitle: "Meta Ads Agency Pricing Canada: Fees & Costs (2026)"
 description: "Compare Meta Ads agency fees in Canada, Facebook and Instagram ad spend, creative costs and practical budgets. Includes a break-even example."
 date: "2026-12-07"
 category: "Meta Ads"
-author: "Jaydeep Patel"
+author: "Dhaval Patel"
 draft: true
 ---
 
