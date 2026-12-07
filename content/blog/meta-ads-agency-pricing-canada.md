@@ -7,7 +7,7 @@ category: "Meta Ads"
 author: "Dhaval Patel"
 coverImage: "/blog/meta-ads-agency-pricing-canada-cover.jpg"
 coverImageAlt: "Meta Ads agency pricing in Canada: ad spend, management and creative costs feeding into a customer acquisition calculation"
-draft: true
+draft: false
 ---
 
 **How much does a Meta Ads agency cost in Canada?** There is no standard fee. In publicly listed Canadian examples reviewed for this guide, basic management starts at C$449 per month at one provider and costs C$700 per month at another. More extensive packages cost more. Your advertising budget is generally separate, and creative production, landing pages or tracking work may add to the total. These are individual providers’ published prices, not a Canadian market average.
