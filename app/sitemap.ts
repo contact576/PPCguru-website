@@ -42,7 +42,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const serviceRoutes = services.map((s) => ({ url: `${base}/services/${s.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 }));
   const serviceIndustryRoutes = allServiceIndustryPairs().map((p) => ({ url: `${base}/services/${p.service}/${p.industry}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 }));
   const industryRoutes = industries.map((i) => ({ url: `${base}/industries/${i.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 }));
-  const locationRoutes = allLocationParams().map((p) => ({ url: `${base}/${p.city}/${p.service}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 }));
+  const newLocationCities = new Set(["london", "oakville", "kitchener", "oshawa"]);
+  const locationRoutes = allLocationParams().map((p) => ({
+    url: `${base}/${p.city}/${p.service}`,
+    lastModified: newLocationCities.has(p.city) ? new Date("2026-12-08T00:00:00Z") : now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
   const caseRoutes = caseStudies.map((c) => ({ url: `${base}/results/${c.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 }));
   // Blog posts carry their OWN publish date as lastModified — a fresh CMS post
   // stamped with the site-wide `now` constant would look months old to Google.

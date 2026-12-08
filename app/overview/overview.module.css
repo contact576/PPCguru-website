@@ -5,7 +5,7 @@
 .header { position: sticky; top: 0; z-index: 80; background: #14170ef7; color: var(--cream); border-bottom: 1px solid #ffffff1a; backdrop-filter: blur(16px); }
 .headerInner { width: min(1440px, calc(100% - 64px)); min-height: 88px; margin-inline: auto; display: flex; align-items: center; gap: 30px; }
 .logo { flex-shrink: 0; }
-.logo img { width: 144px; height: auto; }
+.logo img { width: 180px; height: auto; background: #080908; border-radius: 5px; padding: 4px 8px; }
 .headerNote { padding-left: 24px; border-left: 1px solid #ffffff2b; color: #a4ab98; font: 9px/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .13em; }
 .nav { margin-left: auto; display: flex; gap: 28px; font-size: 12px; font-weight: 650; }
 .nav a { padding-block: 14px; }

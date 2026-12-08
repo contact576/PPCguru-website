@@ -95,7 +95,7 @@ export default function OverviewPage() {
         <div className={styles.headerInner}>
           <Link href="/" aria-label="PPC Guru home" className={styles.logo}>
             {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size original brand artwork */}
-            <img src="/brand/ppc-guru-logo-light-420.webp" alt="PPC Guru" width="144" height="50" fetchPriority="high" />
+            <img src="/brand/ppc-guru-master.png" alt="PPC Guru" width="2400" height="313" fetchPriority="high" />
           </Link>
           <span className={styles.headerNote}>The agency<br />at a glance</span>
           <nav aria-label="Overview sections" className={styles.nav}>

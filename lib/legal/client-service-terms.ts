@@ -509,7 +509,7 @@ export function renderClientTermsDocument(version: ClientTermsVersion, origin: s
     padding: 26px 0 30px;
   }
   .brandline { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-  .brandline img { height: 42px; width: auto; display: block; }
+  .brandline img { height: 42px; width: auto; display: block; background: #080908; border-radius: 5px; padding: 4px 8px; }
   .doctype {
     font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
   }
@@ -615,7 +615,7 @@ export function renderClientTermsDocument(version: ClientTermsVersion, origin: s
 <header class="doc">
   <div class="wrap">
     <div class="brandline">
-      <img src="/brand/ppc-guru-logo-720.png" alt="PPC Guru" width="720" height="251">
+      <img src="/brand/ppc-guru-master.png" alt="PPC Guru" width="2400" height="313">
       <span class="doctype">Client agreement document</span>
     </div>
     <p class="doctype" style="margin:24px 0 0">${esc(version.owner)}</p>

@@ -133,7 +133,7 @@
 .lp-root.lp-google-meta .gm-final-inner small { max-width: 640px; font-size: 12px; line-height: 1.7; color: #526146; }
 .lp-root.lp-google-meta .gm-footer { padding: 55px 0 0; background: #101a15; color: #d3dbd1; }
 .lp-root.lp-google-meta .gm-footer-grid { display: grid; grid-template-columns: 1.25fr .8fr 1.2fr 1fr; gap: 32px; padding-bottom: 43px; }
-.lp-root.lp-google-meta .gm-footer-brand img { width: 165px; height: auto; background: #fff; border-radius: 10px; padding: 7px; }
+.lp-root.lp-google-meta .gm-footer-brand img { width: 185px; height: auto; background: #080908; border-radius: 10px; padding: 7px; }
 .lp-root.lp-google-meta .gm-footer-brand p { margin: 22px 0 14px; font-size: 16px; font-weight: 650; line-height: 1.5; color: #f4f7eb; }
 .lp-root.lp-google-meta .gm-footer-brand > span { font-size: 12px; line-height: 1.7; color: #9dae9c; }
 .lp-root.lp-google-meta .gm-footer h2 { font-family: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .13em; color: #b8d092; margin: 8px 0 22px; }

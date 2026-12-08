@@ -11,7 +11,7 @@ export function GoogleMetaFooter({ fromThankYou = false }: { fromThankYou?: bool
       <div className="gm-container gm-footer-grid">
         <div className="gm-footer-brand">
           {/* eslint-disable-next-line @next/next/no-img-element -- shared local brand asset */}
-          <img src="/brand/ppc-guru-logo-420.webp" alt="PPC Guru" width={420} height={146} loading="lazy" />
+          <img src="/brand/ppc-guru-master.png" alt="PPC Guru" width={2400} height={313} loading="lazy" />
           <p>Google Ads. Meta Ads.<br />One team invested in your growth.</p>
           <span>Based in Toronto.<br />Working across Canada &amp; the USA.</span>
         </div>

@@ -14,7 +14,7 @@ import { siteConfig } from "@/lib/site-config";
  * legal links remain in the footer. Styles: app/100-leads/landing.css.
  */
 
-const LOGO = "/brand/ppc-guru-logo-420.webp";
+const LOGO = "/brand/ppc-guru-master.png";
 
 /** The OFFICIAL Google Ads + Meta logos shown beside the header CTA (artwork in
  *  public/badges/, the brands' own marks — not redrawn icons). Pages that
@@ -53,7 +53,7 @@ export function LandingHeader({
   return (
     <header className="site-header">
       <a className="brand" href="#top" aria-label="PPC Guru — back to top">
-        <img src={LOGO} alt="PPC Guru" width={420} height={146} fetchPriority="high" />
+        <img src={LOGO} alt="PPC Guru" width={2400} height={313} fetchPriority="high" />
       </a>
       <div className="header-actions">
         {platforms.length ? (

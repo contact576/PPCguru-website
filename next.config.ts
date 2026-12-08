@@ -59,6 +59,18 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async rewrites() {
+    const cities = ["london", "oakville", "kitchener", "oshawa"];
+    const services = ["google-ads", "meta-ads", "seo"];
+    return {
+      beforeFiles: cities.flatMap((city) => services.map((service) => ({
+        source: `/${city}/${service}`,
+        destination: `/_location-pages/${city}/${service}.html`,
+      }))),
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   // Short memorable alias for the paid landing page. Temporary (307) so the
   // alias can be repointed at a different landing later without browsers
   // caching the old target.

@@ -45,7 +45,7 @@ Google's [mobile landing page guidance](https://support.google.com/google-ads/an
 
 Visitors need enough confidence to contact you. For a Toronto clinic, that may mean practitioner credentials, location and appointment availability. For a contractor, it may mean the services offered, service area, process and verified project examples. Place the proof close to the relevant call to action instead of burying it in a generic “About” section.
 
-Compare a particular proof block to an ambiguous assertion. For instance, describe the contents of an estimate, present a real project with context, or showcase authentic customer evaluations with the proper authorisation. Don't make up ratings, results, or urgency. Whether the proof eliminates a barrier to decision-making for this audience is the question. PPC Guru's [contractor website checklist](https://ppcguru.ca/blog/contractor-website-checklist-gta-project-leads) offers a useful example of service-specific trust and qualification checks.
+Compare a particular proof block to an ambiguous assertion. For instance, describe the contents of an estimate, present a real project with context, or showcase authentic customer evaluations with the proper authorisation. Don't make up ratings, results, or urgency. Whether the proof eliminates a barrier to decision-making for this audience is the question. PPC Guru's [contractor website checklist](https://ppcguru.ca/blog/contractor-website-checklist-qualified-leads-gta) offers a useful example of service-specific trust and qualification checks.
 
 ## How to run a test without fooling yourself
 

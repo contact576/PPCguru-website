@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function LocationsPage() {
+  const staticReviewCities = new Set(["london", "oakville", "kitchener", "oshawa"]);
   return (
     <>
       <PageHero
@@ -38,11 +39,14 @@ export default function LocationsPage() {
               </div>
               <p className="mt-3 text-sm text-[var(--color-ink-dim)]">{c.blurb}</p>
               <div className="mt-5 flex flex-wrap gap-2.5">
-                {locationServices.map((s) => (
-                  <Link key={s.slug} href={`/${c.slug}/${s.slug}`} className="mono rounded-full border border-[var(--color-border-bright)] bg-white px-4 py-2 text-xs uppercase tracking-[.05em] text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]">
-                    {c.slug === "toronto" && s.slug === "google-ads" ? "Google Ads Management in Toronto" : s.name}
-                  </Link>
-                ))}
+                {locationServices.map((s) => {
+                  const label = c.slug === "toronto" && s.slug === "google-ads" ? "Google Ads Management in Toronto" : s.name;
+                  const className = "mono rounded-full border border-[var(--color-border-bright)] bg-white px-4 py-2 text-xs uppercase tracking-[.05em] text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]";
+                  const href = `/${c.slug}/${s.slug}`;
+                  return staticReviewCities.has(c.slug)
+                    ? <a key={s.slug} href={href} className={className}>{label}</a>
+                    : <Link key={s.slug} href={href} className={className}>{label}</Link>;
+                })}
               </div>
             </div>
           ))}

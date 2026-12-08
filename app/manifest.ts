@@ -2,9 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 
 /**
- * Web app manifest — gives Android/Chrome the real guru mark for home-screen
- * and tab icons. Browser-tab favicons come from app/favicon.ico + app/icon.png,
- * iOS from app/apple-icon.png (all generated from public/brand/ppc-guru-mark.png).
+ * Web app manifest. Icons use the G and lime mark from the supplied PPC Guru logo.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
