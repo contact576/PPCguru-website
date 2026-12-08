@@ -7,8 +7,10 @@ description: >-
 date: '2026-12-08'
 category: AI Search
 author: Siddharth Sharma
+coverImage: /blog/how-to-rank-google-ai-overviews-cover.jpg
 draft: true
 ---
+
 
 **The short answer:** To improve your chances of appearing in Google AI Overviews, make sure your pages are indexed and eligible to show a snippet, answer relevant questions with accurate firsthand information, organize that information clearly, and measure the results in Search Console. Google does not offer an AI Overview ranking shortcut or guarantee citations. Its generative AI features draw on the Search index and core ranking systems. ([Google Search Central](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide))
 
