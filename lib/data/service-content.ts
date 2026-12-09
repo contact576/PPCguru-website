@@ -12,6 +12,22 @@
 
 import { serviceFaq } from "./service-faq";
 
+const googleAdsAdditionalFaqs = [
+  {
+    q: "What should I budget for a local PPC agency?",
+    a: "PPC agency budgets depend on your goals, target area, competition, and the amount of work needed to manage your campaigns. PPC Guru can help you plan a budget that separates advertising spend from management fees and fits your business priorities.",
+  },
+  {
+    q: "Which local PPC agencies have the best reviews?",
+    a: "Reviews can help you assess a PPC agency’s communication, transparency, and results, but ratings and feedback may change over time. Check recent reviews on trusted platforms and look for details relevant to your business goals when considering PPC Guru.",
+  },
+  {
+    q: "Can a PPC agency help a small business like mine?",
+    a: "Yes. PPC Guru can help small businesses plan targeted campaigns, focus spending on relevant searches, and track performance against business goals. The right approach depends on your services, target area, and budget.",
+  },
+];
+
+
 export type ServiceContent = {
   definition: string;
   /** Question-shaped H2 for the definition block. Defaults to "What is {name}?" */
@@ -194,6 +210,9 @@ export function getServiceContent(slug: string): ServiceContent | undefined {
   if (!base) return undefined;
   const faqData = serviceFaq[slug];
   const merged = faqData ? { ...base, ...faqData } : base;
+  if (slug === "google-ads") {
+    return { ...merged, faqs: [...(merged.faqs ?? []), ...googleAdsAdditionalFaqs] };
+  }
   const override = serviceFaqLinkOverrides[slug];
   if (!override || !merged.faqs) return merged;
   return {
