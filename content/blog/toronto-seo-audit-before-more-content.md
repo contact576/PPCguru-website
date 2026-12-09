@@ -12,6 +12,7 @@ coverImage: /blog/toronto-seo-audit-cover.svg
 ---
 
 
+
 **The short answer:** Before creating more content, check whether Google can index your important pages, whether each service and location page has a clear purpose, whether visitors can enquire, and whether your tracking shows which enquiries become customers. Fix problems that affect existing high-value pages first. Publish new content when the audit identifies a customer question that those pages cannot answer well.
 
 A service business in Toronto can put out two articles a week and still have trouble getting enquiries. Google may be blocking its main service page. Two location pages may be repeating the same information. Its Google Business Profile may send you to the wrong location. Or the website can attract the right visitors whose calls never reach the team.
