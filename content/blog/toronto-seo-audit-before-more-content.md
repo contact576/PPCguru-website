@@ -8,7 +8,7 @@ description: >-
 date: '2026-12-09'
 category: SEO
 author: Siddharth Sharma
-draft: true
+coverImage: /blog/toronto-seo-audit-cover.svg
 ---
 
 
