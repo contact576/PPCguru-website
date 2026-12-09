@@ -1,12 +1,16 @@
 ---
 title: 'Toronto SEO Audit: What to Fix Before Creating More Content'
-seoTitle: 'Toronto SEO Audit: What to Fix Before More Content | PPC Guru'
-description: 'Before publishing another blog post, use this Toronto SEO audit to find indexing, service-page, local search and lead-tracking issues that may be holding you back.'
+seoTitle: 'Toronto SEO Audit: Fix Before More Content | PPC Guru'
+description: >-
+  Before publishing more content, use this Toronto SEO audit to find indexing,
+  service-page, local search and lead-tracking issues that may be holding you
+  back.
 date: '2026-12-09'
 category: SEO
 author: Siddharth Sharma
 draft: true
 ---
+
 
 **The short answer:** Before creating more content, check whether Google can index your important pages, whether each service and location page has a clear purpose, whether visitors can enquire, and whether your tracking shows which enquiries become customers. Fix problems that affect existing high-value pages first. Publish new content when the audit identifies a customer question that those pages cannot answer well.
 
