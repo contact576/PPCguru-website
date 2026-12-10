@@ -43,6 +43,17 @@ const metaAdsAdditionalFaqs = [
   },
 ];
 
+const seoAdditionalFaqs = [
+  {
+    q: "What is the difference between SEO and local SEO?",
+    a: "SEO covers organic visibility across your website. Local SEO focuses on searches connected to a place and may include Google Business Profile, location pages, reviews and accurate business information.",
+  },
+  {
+    q: "Can SEO help us appear in AI answers?",
+    a: "Clear, accessible, useful pages and consistent facts can help search and AI systems understand your business. Inclusion in an AI answer is controlled by the platform and cannot be guaranteed. We can improve the underlying content and monitor available signals.",
+  },
+];
+
 export type ServiceContent = {
   definition: string;
   /** Question-shaped H2 for the definition block. Defaults to "What is {name}?" */
@@ -230,6 +241,9 @@ export function getServiceContent(slug: string): ServiceContent | undefined {
   }
   if (slug === "meta-ads") {
     return { ...merged, faqs: [...(merged.faqs ?? []), ...metaAdsAdditionalFaqs] };
+  }
+  if (slug === "seo") {
+    return { ...merged, faqs: [...(merged.faqs ?? []), ...seoAdditionalFaqs] };
   }
   const override = serviceFaqLinkOverrides[slug];
   if (!override || !merged.faqs) return merged;
