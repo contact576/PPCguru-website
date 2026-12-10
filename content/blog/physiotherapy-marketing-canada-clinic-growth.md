@@ -1,12 +1,15 @@
 ---
 title: 'Physiotherapy Marketing: How to Grow a Clinic in Canada'
-seoTitle: 'Physiotherapy Marketing in Canada: How to Grow a Clinic | PPC Guru'
-description: 'Learn how to grow a physiotherapy clinic in Canada with local SEO, Google Ads, better booking pages, referral systems and measurement focused on booked assessments.'
+seoTitle: 'Physiotherapy Marketing: Grow a Clinic in Canada | PPC Guru'
+description: >-
+  Grow a physiotherapy clinic in Canada with local SEO, Google Ads, better
+  booking pages, referrals and measurement focused on booked assessments.
 date: '2026-12-10'
 category: Healthcare Marketing
 author: Dhaval Patel
 draft: true
 ---
+
 
 **The short answer:** A physiotherapy clinic grows when the right people can find it, understand whether its services fit their needs, and book an assessment without friction. Start with the booking process and measurement. Then build local search visibility, test paid campaigns where demand is clear, and maintain relationships with patients and referral partners. Judge each channel by suitable assessments and retained patients, not clicks alone.
 
@@ -84,7 +87,7 @@ Paid search is one part of the plan. [PPC Guru’s Google Ads service](https://p
 
 Content can help a patient understand a service before they are ready to book. It can also support a practitioner’s referral conversations. The useful starting point is a question the clinic hears repeatedly, not a target number of blog posts per month.
 
-For example, what to expect at a first physiotherapy assessment, how a particular service is delivered at the clinic, or practical information about accessing care. C- Have clinical explanations reviewed by an appropriately qualified clinician. Say where you’re uncertain, and don’t imply that a certain treatment will have the same effect in everyone.
+For example, what to expect at a first physiotherapy assessment, how a particular service is delivered at the clinic, or practical information about accessing care. Have clinical explanations reviewed by an appropriately qualified clinician. Say where you’re uncertain, and don’t imply that a certain treatment will have the same effect in everyone.
 
 Give each article a distinct purpose and a clear route to the relevant service or location page. Update an existing strong page when it already answers the question; publish a new one when the patient needs a meaningfully different answer.
 
