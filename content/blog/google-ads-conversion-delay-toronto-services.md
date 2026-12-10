@@ -9,7 +9,6 @@ category: "Google Ads"
 author: "PPC Guru"
 relatedSlugs:
   - google-ads-lead-quality-tracking-booked-jobs
-  - google-ads-experiments-toronto-service-businesses
   - qualified-ppc-lead-google-ads-optimization
 faqs:
   - q: "What is conversion delay in Google Ads?"
@@ -53,7 +52,7 @@ Use two views in a weekly review. First, inspect the recent period for operation
 
 Do not attribute every decline to delay. If the call line stopped working yesterday, waiting for more conversions will not repair it. If the campaign is attracting callers outside the service area, a later conversion count may still represent poor leads. Our [qualified lead optimisation guide](https://ppcguru.ca/blog/qualified-ppc-lead-google-ads-optimization) shows how to connect campaign changes to the customers the business can serve.
 
-When testing a change, choose an evaluation window that allows for the account's normal conversion cycle. [Our guide to Google Ads experiments](https://ppcguru.ca/blog/google-ads-experiments-toronto-service-businesses) explains how to compare a controlled test with the original campaign. If that draft article has not yet been approved on your site, remove or update this link before publishing this post.
+When testing a change, choose an evaluation window that allows for the account's normal conversion cycle. Google advises allowing time for conversions to arrive before evaluating bid strategy performance ([Google Ads Help: bid strategy report](https://support.google.com/google-ads/answer/7074566?hl=en)).
 
 ## A simple decision rule
 
