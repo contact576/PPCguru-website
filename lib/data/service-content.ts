@@ -28,6 +28,21 @@ const googleAdsAdditionalFaqs = [
 ];
 
 
+const metaAdsAdditionalFaqs = [
+  {
+    q: "What does a Meta ads agency do?",
+    a: "A Meta ads agency plans, builds and improves paid campaigns on Facebook and Instagram. At PPC Guru, management also covers creative testing, lead capture, conversion tracking and reporting against the agreed business goal.",
+  },
+  {
+    q: "Do PPC Guru manage Facebook and Instagram ads together?",
+    a: "Yes. Both platforms can be managed through Meta Ads Manager. We choose placements based on the campaign goal, creative assets and results rather than assuming every placement deserves the same budget.",
+  },
+  {
+    q: "Can PPC Guru work with our existing ad account?",
+    a: "Yes. We can audit and manage an existing account through agency access. Your business keeps ownership of its account and assets.",
+  },
+];
+
 export type ServiceContent = {
   definition: string;
   /** Question-shaped H2 for the definition block. Defaults to "What is {name}?" */
@@ -212,6 +227,9 @@ export function getServiceContent(slug: string): ServiceContent | undefined {
   const merged = faqData ? { ...base, ...faqData } : base;
   if (slug === "google-ads") {
     return { ...merged, faqs: [...(merged.faqs ?? []), ...googleAdsAdditionalFaqs] };
+  }
+  if (slug === "meta-ads") {
+    return { ...merged, faqs: [...(merged.faqs ?? []), ...metaAdsAdditionalFaqs] };
   }
   const override = serviceFaqLinkOverrides[slug];
   if (!override || !merged.faqs) return merged;
