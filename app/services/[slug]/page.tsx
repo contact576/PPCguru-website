@@ -341,7 +341,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <LeadBand source={offer.formSource} title={offer.ctaLabel.replace(/^Get my /, "Get your ")} blurb={offer.popupBody} ctaLabel={offer.ctaLabel} />
 
       <FaqAccordion faqs={pageFaqs} title={`${service.name} — questions`} emitSchema={false} />
-      <LastReviewed />
+      {slug !== "seo" && slug !== "meta-ads" && <LastReviewed />}
       <CtaBlock />
     </div>
   );
