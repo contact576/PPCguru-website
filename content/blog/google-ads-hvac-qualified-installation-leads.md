@@ -22,15 +22,11 @@ Google Ads provides HVAC businesses an opportunity to reach potential customers 
 
 For an HVAC contractor, that could mean appearing when someone searches for:
 
-AC installation company near me
-
-Furnace replacement Toronto
-
-Heat pump installation contractor
-
-Commercial HVAC installation services
-
-New HVAC system installation
+- AC installation company near me
+- Furnace replacement Toronto
+- Heat pump installation contractor
+- Commercial HVAC installation services
+- New HVAC system installation
 
 These searches can indicate a stronger commercial opportunity than broad searches about heating and cooling.
 
@@ -40,17 +36,12 @@ An HVAC company may get hundreds of clicks, but still have a hard time getting e
 
 A properly managed Google Ads strategy should help HVAC companies:
 
-Reach customers within their actual service areas.
-
-Generate enquiries for profitable installation services.
-
-Reduce irrelevant clicks and unqualified leads.
-
-Improve the conversion rate of advertising traffic.
-
-Understand which campaigns generate booked jobs.
-
-Make better decisions about advertising budgets.
+- Reach customers within their actual service areas.
+- Generate enquiries for profitable installation services.
+- Reduce irrelevant clicks and unqualified leads.
+- Improve the conversion rate of advertising traffic.
+- Understand which campaigns generate booked jobs.
+- Make better decisions about advertising budgets.
 
 The goal should not be to get more clicks. It should be to acquire more profitable customers at a sustainable cost.
 
@@ -92,7 +83,7 @@ A slow response can mean losing opportunities to competitors who contact potenti
 
 These problems are not always caused by a lack of advertising budget. Often, they come from campaign structure, targeting, conversion tracking and lead management.
 
-[PPC Guru’s Google Ads management](https://ppcguru.ca/services/google-ads) approaches with these business outcomes in mind, rather than focusing only on increasing traffic.
+[PPC Guru’s Google Ads management](https://ppcguru.ca/services/google-ads) focuses on these business outcomes rather than only increasing traffic.
 
 ## Which HVAC Services Should Your Google Ads Campaign Target?
 
@@ -129,17 +120,12 @@ Combining both into one campaign can make it harder to understand which searches
 
 Dedicated campaigns allow HVAC companies to:
 
-Set separate budgets.
-
-Use more relevant advertisements.
-
-Build service-specific landing pages.
-
-Apply different conversion goals.
-
-Compare cost per qualified lead.
-
-Identify the most commercially valuable services.
+- Set separate budgets.
+- Use more relevant advertisements.
+- Build service-specific landing pages.
+- Apply different conversion goals.
+- Compare cost per qualified lead.
+- Identify the most commercially valuable services.
 
 This is one of the foundations of a more effective HVAC Google Ads strategy. For a broader seasonal plan, see our [HVAC marketing playbook](https://ppcguru.ca/blog/hvac-marketing-guide).
 
@@ -166,15 +152,11 @@ A keyword such as "heat pump installation" can attract searches from a broad geo
 
 For a company serving Toronto, more relevant variations might include:
 
-Heat pump installation Toronto
-
-Heat pump installers Mississauga
-
-Furnace replacement Brampton
-
-AC installation Vaughan
-
-Commercial HVAC contractor Markham
+- Heat pump installation Toronto
+- Heat pump installers Mississauga
+- Furnace replacement Brampton
+- AC installation Vaughan
+- Commercial HVAC contractor Markham
 
 These searches help connect the campaign with the areas where the company actually operates.
 
@@ -186,23 +168,15 @@ Negative keywords help prevent advertisements from appearing for irrelevant sear
 
 Depending on the business and campaign, examples may include:
 
-Jobs
-
-Careers
-
-Salary
-
-Training
-
-DIY
-
-Free
-
-Manual
-
-Parts
-
-Wholesale
+- Jobs
+- Careers
+- Salary
+- Training
+- DIY
+- Free
+- Manual
+- Parts
+- Wholesale
 
 Look at real search terms before you choose negative keywords. Don’t discount a term simply because it seems broad; it should be evaluated in relation to the company’s services and customer acquisition goals.
 
@@ -234,17 +208,12 @@ If both services share the same campaign and conversion goals, the company may f
 
 Separate campaigns make it easier to:
 
-Compare service-level performance.
-
-Control spending.
-
-Adjust bidding strategies.
-
-Identify profitable search themes.
-
-Improve advertisements and landing pages.
-
-Make informed decisions about scaling.
+- Compare service-level performance.
+- Control spending.
+- Adjust bidding strategies.
+- Identify profitable search themes.
+- Improve advertisements and landing pages.
+- Make informed decisions about scaling.
 
 At PPC Guru, campaign strategy should begin with understanding the HVAC company's business objectives, priority services and target market. The campaign structure should support those goals rather than follow a generic setup.
 
@@ -260,15 +229,11 @@ Travel time, technician availability, competition and project value can all infl
 
 Before launching campaigns, HVAC companies should identify:
 
-Their primary service areas.
-
-Locations with the strongest installation demand.
-
-Areas with adequate technician coverage.
-
-Locations where travel costs affect profitability.
-
-Areas where the company wants to expand.
+- Their primary service areas.
+- Locations with the strongest installation demand.
+- Areas with adequate technician coverage.
+- Locations where travel costs affect profitability.
+- Areas where the company wants to expand.
 
 For example, a company may prioritize Toronto and Mississauga while limiting spending in locations where it has fewer technicians or lower installation capacity.
 
@@ -288,11 +253,9 @@ The objective is to acquire customers in profitable service areas, not simply ge
 
 An effective HVAC advertisement should communicate three things quickly:
 
-What service the company provides.
-
-Which customers or locations it serves.
-
-Why a potential customer should consider contacting the business.
+- What service the company provides.
+- Which customers or locations it serves.
+- Why a potential customer should consider contacting the business.
 
 Generic advertisements such as "Best HVAC Company" or "Professional Heating and Cooling Services" do little to differentiate a business.
 
@@ -302,13 +265,10 @@ A stronger advertisement should reflect the specific service being searched.
 
 Headline ideas:
 
-Furnace Installation in Toronto
-
-Professional Furnace Replacement
-
-Request an HVAC Installation Estimate
-
-Experienced Local HVAC Contractors
+- Furnace Installation in Toronto
+- Professional Furnace Replacement
+- Request an HVAC Installation Estimate
+- Experienced Local HVAC Contractors
 
 Description example:
 
@@ -318,13 +278,10 @@ Planning a furnace replacement? Speak with an HVAC team serving Toronto and surr
 
 Headline ideas:
 
-Commercial HVAC Installation
-
-HVAC Solutions for Businesses
-
-Commercial System Installation
-
-Request a Project Consultation
+- Commercial HVAC Installation
+- HVAC Solutions for Businesses
+- Commercial System Installation
+- Request a Project Consultation
 
 Description example:
 
@@ -352,21 +309,14 @@ A person searching for furnace replacement should land on a page that explains t
 
 Our [Toronto landing page optimization guide](https://ppcguru.ca/blog/landing-page-optimization-toronto-service-businesses) explains what to test first. A strong HVAC landing page should contain:
 
-A clear headline matching the advertised service.
-
-An explanation of the installation service.
-
-The geographical areas served.
-
-Relevant company credentials and experience.
-
-Genuine customer testimonials or project examples.
-
-A visible phone number.
-
-A simple enquiry or estimate request form.
-
-Clear information about what happens after submission.
+- A clear headline matching the advertised service.
+- An explanation of the installation service.
+- The geographical areas served.
+- Relevant company credentials and experience.
+- Genuine customer testimonials or project examples.
+- A visible phone number.
+- A simple enquiry or estimate request form.
+- Clear information about what happens after submission.
 
 The page should make it easy for a potential customer to understand the service and contact the business.
 
@@ -396,17 +346,12 @@ A qualified installation lead is an enquiry from a potential customer whose loca
 
 Depending on the business, qualification may include:
 
-The customer is located within the service area.
-
-The enquiry concerns a service the company provides.
-
-The project is a genuine installation or replacement opportunity.
-
-The customer has a realistic project timeline.
-
-The company has the capacity to complete the work.
-
-The enquiry represents a commercially viable opportunity.
+- The customer is located within the service area.
+- The enquiry concerns a service the company provides.
+- The project is a genuine installation or replacement opportunity.
+- The customer has a realistic project timeline.
+- The company has the capacity to complete the work.
+- The enquiry represents a commercially viable opportunity.
 
 Qualification criteria should reflect the company's actual sales process.
 
@@ -422,13 +367,10 @@ Each stage provides information about campaign performance.
 
 For example:
 
-High enquiry volume but few qualified leads may indicate targeting problems.
-
-Many qualified leads but few estimates may indicate follow-up or sales-process issues.
-
-Many estimates but few booked jobs may indicate pricing, proposal or sales-conversion challenges.
-
-A high number of booked projects but poor profitability may indicate acquisition costs or project economics need attention.
+- High enquiry volume but few qualified leads may indicate targeting problems.
+- Many qualified leads but few estimates may indicate follow-up or sales-process issues.
+- Many estimates but few booked jobs may indicate pricing, proposal or sales-conversion challenges.
+- A high number of booked projects but poor profitability may indicate acquisition costs or project economics need attention.
 
 This distinction matters because Google Ads can generate enquiries, but the business still needs to convert those opportunities into revenue.
 
@@ -491,13 +433,10 @@ This is an illustration, not a recommended universal benchmark. Actual acquisiti
 
 These metrics are not interchangeable.
 
-Cost per lead: Advertising spend divided by total enquiries.
-
-Cost per qualified lead: Advertising spend divided by qualified enquiries.
-
-Cost per booked installation: Advertising spend divided by booked installation customers.
-
-Customer acquisition cost: The broader cost of acquiring a customer, potentially including advertising, agency fees and other sales and marketing expenses.
+- Cost per lead: Advertising spend divided by total enquiries.
+- Cost per qualified lead: Advertising spend divided by qualified enquiries.
+- Cost per booked installation: Advertising spend divided by booked installation customers.
+- Customer acquisition cost: The broader cost of acquiring a customer, potentially including advertising, agency fees and other sales and marketing expenses.
 
 An HVAC company should understand which metric it is using before judging campaign performance.
 
@@ -515,13 +454,10 @@ In Canada, heating and cooling demand can vary significantly with seasonal weath
 
 For example:
 
-Spring can create opportunities for AC installation and replacement.
-
-Summer can increase interest in cooling systems.
-
-Autumn can be an important period for furnace replacement.
-
-Winter can increase heating-related demand and emergency service enquiries.
+- Spring can create opportunities for AC installation and replacement.
+- Summer can increase interest in cooling systems.
+- Autumn can be an important period for furnace replacement.
+- Winter can increase heating-related demand and emergency service enquiries.
 
 These are broad planning considerations, not fixed demand forecasts.
 
@@ -533,17 +469,12 @@ HVAC businesses should review their seasonal priorities in advance. Our [winter 
 
 This includes:
 
-Preparing service-specific campaigns.
-
-Reviewing historical conversion data.
-
-Updating advertisements and landing pages.
-
-Allocating budgets based on business priorities.
-
-Checking equipment and installation capacity.
-
-Reviewing staffing and scheduling constraints.
+- Preparing service-specific campaigns.
+- Reviewing historical conversion data.
+- Updating advertisements and landing pages.
+- Allocating budgets based on business priorities.
+- Checking equipment and installation capacity.
+- Reviewing staffing and scheduling constraints.
 
 ### Match advertising spend with installation capacity
 
@@ -569,33 +500,13 @@ Before hiring an agency, HVAC business owners should evaluate whether it underst
 
 Important considerations include:
 
-### Service-specific campaign strategy
-
-The agency should understand why installation, repair, replacement and maintenance campaigns may require different targeting and conversion strategies.
-
-### Local market targeting
-
-It should be able to structure campaigns around actual service areas and geographical priorities.
-
-### Lead quality focus
-
-The agency should discuss qualified enquiries and booked jobs, not just impressions, clicks and form submissions.
-
-### Conversion tracking
-
-It should understand how to measure calls, forms and, where possible, qualified leads and offline sales outcomes.
-
-### Transparent reporting
-
-The business should be able to understand where its advertising budget goes and what the campaigns are generating.
-
-### Continuous optimization
-
-Campaigns require regular monitoring and adjustments based on search terms, conversion data, performance and business priorities.
-
-### Commercial understanding
-
-The agency should consider installation value, acquisition cost and business profitability when discussing campaign performance.
+- **Service-specific campaign strategy:** The agency should understand why installation, repair, replacement and maintenance campaigns may require different targeting and conversion strategies.
+- **Local market targeting:** It should be able to structure campaigns around actual service areas and geographical priorities.
+- **Lead quality focus:** The agency should discuss qualified enquiries and booked jobs, not just impressions, clicks and form submissions.
+- **Conversion tracking:** It should understand how to measure calls, forms and, where possible, qualified leads and offline sales outcomes.
+- **Transparent reporting:** The business should be able to understand where its advertising budget goes and what the campaigns are generating.
+- **Continuous optimization:** Campaigns require regular monitoring and adjustments based on search terms, conversion data, performance and business priorities.
+- **Commercial understanding:** The agency should consider installation value, acquisition cost and business profitability when discussing campaign performance.
 
 The right agency should not promise guaranteed rankings, a fixed number of installations or unrealistic advertising returns.
 
