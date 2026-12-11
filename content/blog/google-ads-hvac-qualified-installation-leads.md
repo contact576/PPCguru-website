@@ -1,7 +1,7 @@
 ---
 title: "Google Ads for HVAC Companies: How to Generate More Qualified Installation Leads"
 seoTitle: "Google Ads for HVAC Companies: Qualified Installation Leads"
-description: "Learn how HVAC companies can use Google Ads to attract qualified installation leads through service-specific campaigns, landing pages, tracking and better follow-up."
+description: "Learn how HVAC companies can generate qualified installation leads with Google Ads through focused campaigns, local targeting, landing pages and lead tracking."
 date: "2026-12-11"
 category: "Google Ads"
 author: "Jaydeep Patel"
@@ -350,7 +350,7 @@ A person searching for furnace replacement should land on a page that explains t
 
 ### What should an HVAC installation landing page include?
 
-A strong landing page should contain. Our [Toronto landing page optimization guide](https://ppcguru.ca/blog/landing-page-optimization-toronto-service-businesses) explains what to test first:
+Our [Toronto landing page optimization guide](https://ppcguru.ca/blog/landing-page-optimization-toronto-service-businesses) explains what to test first. A strong HVAC landing page should contain:
 
 A clear headline matching the advertised service.
 
