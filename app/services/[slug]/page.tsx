@@ -100,7 +100,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <div style={accentVars(slug)}>
       <JsonLd data={pageSchema} />
 
-      <PageHero eyebrow="Service" title={service.name} intro={service.hero} breadcrumbs={crumbs} accent={getAccent(slug)} art={serviceArt(slug)}>
+      <PageHero eyebrow="Service" title={slug === "meta-ads" ? "Meta Ads Agency for Canadian Service Businesses" : service.name} intro={service.hero} breadcrumbs={crumbs} accent={getAccent(slug)} art={serviceArt(slug)}>
         <div>
           <HeroOffer
             className="mb-6 max-w-xl"
