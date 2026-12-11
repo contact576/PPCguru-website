@@ -5,7 +5,7 @@ description: "Learn how HVAC companies can generate qualified installation leads
 date: "2026-12-11"
 category: "Google Ads"
 author: "Jaydeep Patel"
-draft: true
+coverImage: "/blog/google-ads-hvac-installation-leads-cover.jpg"
 ---
 
 How can HVAC companies generate more qualified installation leads with Google Ads?
