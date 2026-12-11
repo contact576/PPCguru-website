@@ -55,7 +55,7 @@ export function GoogleAdsFlagship({ service }: { service: Service }) {
             <span className="mono inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.1em]" style={{ color: ACCENT, border: `1px solid color-mix(in srgb, ${ACCENT} 40%, transparent)` }}>
               <Search size={13} /> Google Ads management
             </span>
-            <h1 className="head mt-5 text-[clamp(2.6rem,5.6vw,4.6rem)]">Google Ads, rebuilt around <span style={{ color: ACCENT }}>booked jobs</span></h1>
+            <h1 className="head mt-5 text-[clamp(2.6rem,5.6vw,4.6rem)]">Google Ads Management for <span style={{ color: ACCENT }}>Canadian Service Businesses</span></h1>
             <p className="mt-6 max-w-xl text-lg text-[var(--color-ink-dim)]">{service.hero}</p>
             <HeroOffer className="mt-7 max-w-xl" badge="Free website audit" line="Switching agencies? Get a free website and Google Ads audit — no contract, no setup fee, no obligation." credit />
             <div className="mt-7 flex flex-wrap gap-3">
