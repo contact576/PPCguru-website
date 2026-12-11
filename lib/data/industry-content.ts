@@ -8,6 +8,23 @@
 
 import { industryFaq } from "./industry-faq";
 
+const hvacAdditionalFaqs = [
+  {
+    q: "How do I get more AC repair calls during peak season?",
+    a: "HVAC companies can generate more AC repair calls by increasing Google Ads budgets for high-intent searches, targeting local service areas, and creating dedicated campaigns for emergency AC repairs and same-day service. Optimizing ads around seasonal demand helps attract more qualified calls when customers need immediate assistance.",
+  },
+  {
+    q: "How do I avoid paying for Google Ads calls outside my HVAC service area?",
+    a: "We use location targeting, geographic exclusions, and negative keywords to help HVAC businesses reduce irrelevant clicks and calls from outside their service areas. Regular campaign monitoring helps ensure ad budgets focus on reaching potential customers in the locations they actually serve.",
+  },
+  {
+    q: "Should I pause installation ads when my HVAC technicians are fully booked?",
+    a: "Not necessarily. We recommend adjusting installation campaign budgets based on technician availability and incoming demand. This helps HVAC businesses control ad spend while keeping campaigns ready to generate new installation enquiries when appointment availability improves.",
+  },
+];
+
+
+
 export type IndustryContent = {
   definition: string;
   /** Question-shaped H2 for the definition block. */
@@ -97,5 +114,8 @@ export function getIndustryContent(slug: string): IndustryContent | undefined {
   const base = industryContent[slug];
   if (!base) return undefined;
   const faqData = industryFaq[slug];
-  return faqData ? { ...base, ...faqData } : base;
+  const merged = faqData ? { ...base, ...faqData } : base;
+  return slug === "hvac"
+    ? { ...merged, faqs: [...(merged.faqs ?? []), ...hvacAdditionalFaqs] }
+    : merged;
 }
