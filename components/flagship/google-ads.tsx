@@ -56,7 +56,7 @@ export function GoogleAdsFlagship({ service }: { service: Service }) {
               <Search size={13} /> Google Ads management
             </span>
             <h1 className="head mt-5 text-[clamp(2.6rem,5.6vw,4.6rem)]">Google Ads Management for <span style={{ color: ACCENT }}>Canadian Service Businesses</span></h1>
-            <p className="mt-6 max-w-xl text-lg text-[var(--color-ink-dim)]">{service.hero}</p>
+            <p className="mt-6 max-w-xl text-lg text-[var(--color-ink-dim)]">Turn high-intent Google searches into qualified enquiries and booked jobs. We build and manage campaigns, improve conversion tracking, and measure what each new customer costs your business.</p>
             <HeroOffer className="mt-7 max-w-xl" badge="Free website audit" line="Switching agencies? Get a free website and Google Ads audit — no contract, no setup fee, no obligation." credit />
             <div className="mt-7 flex flex-wrap gap-3">
               <Magnetic>
