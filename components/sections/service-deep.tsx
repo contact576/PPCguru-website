@@ -84,10 +84,10 @@ export function OptimizationCadence({ cadence }: { cadence: NonNullable<Service[
 }
 
 /** "What we fix in the first 30 days" — connected timeline. */
-export function Timeline30Day({ items }: { items: NonNullable<Service["first30Days"]> }) {
+export function Timeline30Day({ items, intro = "The hard work most agencies postpone — tracking, audit, cleanup and restructuring — happens up front." }: { items: NonNullable<Service["first30Days"]>; intro?: string }) {
   return (
     <Section>
-      <SectionHeading align="left" eyebrow="Fast, visible progress" title={<>What we fix in the <span className="text-gradient">first 30 days</span></>} intro="The hard work most agencies postpone — tracking, audit, cleanup and restructuring — happens up front." />
+      <SectionHeading align="left" eyebrow="Fast, visible progress" title={<>What we fix in the <span className="text-gradient">first 30 days</span></>} intro={intro} />
       <StepFlow steps={items.map((p, i) => ({ step: i + 1, kicker: p.window, title: p.title, body: p.body }))} />
     </Section>
   );
