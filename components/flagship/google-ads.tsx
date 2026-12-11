@@ -103,7 +103,7 @@ export function GoogleAdsFlagship({ service }: { service: Service }) {
       {service.auditChecklist && <AuditChecklist serviceName={service.name} groups={service.auditChecklist} />}
       {service.aiAutomation && <AiAutomation items={service.aiAutomation} />}
       {service.optimizationCadence && <OptimizationCadence cadence={service.optimizationCadence} />}
-      {service.first30Days && <Timeline30Day items={service.first30Days} />}
+      {service.first30Days && <Timeline30Day items={service.first30Days} intro="The first month focuses on measurement, wasted-spend checks, campaign structure, and a clear plan for the next 90 days. The sequence depends on your account’s starting condition and the data available." />}
       {service.toolStack && <ToolStack groups={service.toolStack} />}
 
       <ServiceProof serviceName={service.name} proofStats={service.proofStats} caseStudySlugs={service.caseStudySlugs} />
