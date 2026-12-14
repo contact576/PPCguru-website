@@ -1,13 +1,14 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, CircleCheck, FileSearch, LockKeyhole, Rocket } from "lucide-react";
+import { ArrowRight, CircleCheck, X } from "lucide-react";
 import { submitSearchLead, type SearchLeadState } from "@/app/actions/search-lead";
 import { ConfirmedSearchConversion } from "@/components/landing/confirmed-search-conversion";
 import { SessionField } from "@/components/shared/session-field";
 import { TurnstileField } from "@/components/shared/turnstile-field";
 import { BUDGET_OPTIONS } from "@/lib/data/form-options";
 import { track } from "@/lib/analytics";
+import { enhanceSearchPage } from "./enhance";
 import { siteConfig } from "@/lib/site-config";
 import styles from "./search.module.css";
 
@@ -20,10 +21,6 @@ const fields = [
   { name: "phone", label: "Phone", type: "tel", autoComplete: "tel", required: false },
 ] as const;
 
-const offers = [
-  { stage: "launch", title: "I’m starting ads", action: "Get a free launch plan", icon: Rocket },
-  { stage: "existing", title: "I’m running ads", action: "Get a free account audit", icon: FileSearch },
-] as const;
 
 export function SearchRequest({ platform }: { platform: "google" | "meta" }) {
   const [stage, setStage] = useState<Stage | null>(null);
@@ -37,7 +34,7 @@ export function SearchRequest({ platform }: { platform: "google" | "meta" }) {
       return { ok: false, message: "We couldn’t confirm your request. Please check your inbox or email our team." };
     }
   }, { ok: false, message: "" });
-  const section = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLDialogElement>(null);
   const started = useRef(false);
   const verify = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) && !token;
   const offer = stage === "launch" ? "launch plan" : "account audit";
@@ -55,28 +52,48 @@ export function SearchRequest({ platform }: { platform: "google" | "meta" }) {
     target?.scrollIntoView({ block: "center" });
   }, [state]);
 
-  function select(next: Stage | null) {
-    setStage(next);
-    setToken("");
-    if (next && !started.current) {
-      started.current = true;
-      track("audit_form_start", { label: `search:${platform}:${next}` });
-    }
-    requestAnimationFrame(() => {
-      section.current?.querySelector("h2")?.focus({ preventScroll: true });
-      if (section.current && section.current.getBoundingClientRect().bottom > window.innerHeight) {
-        section.current.scrollIntoView({ block: "start" });
+  useEffect(() => {
+    const dialog = section.current!;
+    return enhanceSearchPage(dialog.closest<HTMLElement>("[data-platform]")!);
+  }, []);
+
+  useEffect(() => {
+    const dialog = section.current!;
+    const page = dialog.closest<HTMLElement>("[data-platform]")!;
+    function openRequest(event: MouseEvent) {
+      const next = (event.target as Element).closest<HTMLElement>("[data-offer]")?.dataset.offer;
+      if (next !== "launch" && next !== "existing") return;
+      if (!state.ok) {
+        setStage(next);
+        setToken("");
+        if (!started.current) {
+          started.current = true;
+          track("audit_form_start", { label: `search:${platform}:${next}` });
+        }
       }
-    });
-  }
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      dialog.querySelector("h2")?.focus({ preventScroll: true });
+    }
+    page.addEventListener("click", openRequest);
+    return () => page.removeEventListener("click", openRequest);
+  }, [platform, state.ok]);
 
   return (
-    <div id="request" className={styles.request} ref={section} data-clarity-mask="true">
+    <dialog id="lead-dialog" className={styles.request} ref={section} data-clarity-mask="true" aria-labelledby="request-title"
+      data-lenis-prevent="" onClose={() => { if (!state.ok) setStage(null); setToken(""); }}
+      onCancel={e => { if (pending) e.preventDefault(); }}
+      onClick={e => {
+        if (pending || e.target !== e.currentTarget) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) e.currentTarget.close();
+      }}>
+      <button className={styles.dismiss} type="button" data-dismiss="" aria-label="Close" disabled={pending} onClick={() => section.current?.close()}><X size={20} aria-hidden /></button>
       {state.ok ? (
         <div className={styles.success}>
           {state.eventId && <ConfirmedSearchConversion eventId={state.eventId} platform={platform} />}
           <CircleCheck size={42} aria-hidden="true" />
-          <h2 tabIndex={-1}>We received your request.</h2>
+          <h2 id="request-title" tabIndex={-1}>We received your request.</h2>
           <p>Our team will follow up about your free {service} {offer}. You can also choose a time to speak with us now.</p>
           <a className={styles.primary} href={siteConfig.booking.url} target="_blank" rel="noopener noreferrer"
             onClick={() => track("booking_click", { label: `search:${platform}:${stage}` })}>
@@ -84,33 +101,16 @@ export function SearchRequest({ platform }: { platform: "google" | "meta" }) {
           </a>
           <p>Questions? {reachUs}</p>
         </div>
-      ) : !stage ? (
-        <>
-          <p className={styles.label}>100% free · No obligation</p>
-          <h2 tabIndex={-1}>Where are you now?</h2>
-          <div className={styles.choices}>
-            {offers.map(({ stage: choice, title, action, icon: Icon }) => (
-              <button type="button" key={choice} onClick={() => select(choice)} data-track={`search-${platform}-${choice}`}>
-                <Icon size={23} aria-hidden="true" />
-                <span><strong>{title}</strong><small>{action}</small></span>
-                <ArrowRight size={21} aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-          <p className={styles.note}><LockKeyhole size={14} aria-hidden="true" /> No passwords or payment details needed.</p>
-        </>
       ) : (
         <>
-          <button className={styles.back} type="button" disabled={pending} onClick={() => select(null)}>
-            <ArrowLeft size={15} aria-hidden="true" /> Change my choice
-          </button>
-          <h2 tabIndex={-1}>Free {service} {offer}</h2>
-          <p className={styles.explain}>{stage === "existing" ? "Get three priority fixes and a tracking check." : "See what to test first and how much to budget."}</p>
+          <p className={styles.label}>100% free · No obligation</p>
+          <h2 id="request-title" data-request-title="" tabIndex={-1}>Free {service} {offer}</h2>
+          <p className={styles.explain} data-request-hint="">{stage === "existing" ? "Get three priority fixes and a tracking check." : "See what to test first and how much to budget."}</p>
           <form action={submit} aria-busy={pending} onSubmit={(event) => {
-            if (pending || verify) event.preventDefault();
+            if (pending || verify || !stage) event.preventDefault();
           }}>
             <input type="hidden" name="platform" value={platform} />
-            <input type="hidden" name="stage" value={stage} />
+            <input type="hidden" name="stage" value={stage ?? ""} />
             <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden />
             <SessionField />
             <div className={styles.fields}>
@@ -134,15 +134,15 @@ export function SearchRequest({ platform }: { platform: "google" | "meta" }) {
                 </select>
               </label>
             </div>
-            <TurnstileField resetKey={attempt} onToken={setToken} className={styles.human} />
+            {stage && <TurnstileField resetKey={attempt} onToken={setToken} className={styles.human} />}
             {state.message && <p role="alert" tabIndex={-1} className={styles.error}>{state.message} You can also reach us at {reachUs}.</p>}
-            <button className={styles.primary} type="submit" disabled={pending || verify}>
+            <button className={styles.primary} type="submit" disabled={pending || verify || !stage}>
               {pending ? "Sending…" : verify ? "Verifying…" : `Get my free ${offer}`} <ArrowRight aria-hidden="true" />
             </button>
             <p className={styles.privacy}>We’ll contact you about this request. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a>{verify && <> · Need help? {reachUs}</>}</p>
           </form>
         </>
       )}
-    </div>
+    </dialog>
   );
 }
