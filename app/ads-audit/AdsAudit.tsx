@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Logo } from "@/components/shared/logo";
 import { TurnstileField } from "@/components/shared/turnstile-field";
 import { consentState, sendEvent, trackLead, leadEventId } from "@/lib/analytics";
 import { GOOGLE_META_GA4_ID, googleMetaTag } from "@/components/landing/google-meta-analytics";
@@ -38,13 +39,14 @@ function Clip(){
 function Pencil(){
   return <svg viewBox="0 0 34 339" className="lr-pencil" aria-hidden="true">
     <defs><linearGradient id="lrBand"><stop stopColor="#74716c"/><stop offset=".22" stopColor="#f5f5f5"/><stop offset=".5" stopColor="#acb0ad"/><stop offset=".84" stopColor="#6e7071"/><stop offset="1" stopColor="#e6e7e4"/></linearGradient>
-    <linearGradient id="lrRub"><stop stopColor="#f4a598"/><stop offset=".37" stopColor="#f49183"/><stop offset=".85" stopColor="#c76455"/><stop offset="1" stopColor="#ba5d50"/></linearGradient></defs>
+    <linearGradient id="lrRub"><stop stopColor="#e6fda8"/><stop offset=".37" stopColor="#ceff3a"/><stop offset=".85" stopColor="#95b42b"/><stop offset="1" stopColor="#ba5d50"/></linearGradient></defs>
     <path fill="url(#lrRub)" d="M2 10Q2 3 8 3h18q6 0 6 7v17H2z"/>
     <path d="M2 28h30v259l-15 49L2 287z" fill="#edc18b"/><path d="M17 333L8 287l7-4z" fill="#ffe0ab"/><path d="M17 333l6-50 9 4z" fill="#bd885b"/>
-    <path d="M2 40h30v248q-5-7-9-1q-6-8-13 0q-4-6-8 1z" fill="#fca000"/><path d="M2 41h8v246q-4-6-8 1z" fill="#ffca31"/><path d="M23 41h9v247q-5-7-9-1z" fill="#d77a01"/>
-    <path d="M12 320q5-3 10 0l-5 17z" fill="#282624"/>
+    <path d="M2 40h30v248q-5-7-9-1q-6-8-13 0q-4-6-8 1z" fill="#22271b"/><path d="M2 41h8v246q-4-6-8 1z" fill="#434939"/><path d="M23 41h9v247q-5-7-9-1z" fill="#0b0d09"/>
+    <path d="M12 320q5-3 10 0l-5 17z" fill="#14170e"/>
     <rect x="1.4" y="22" width="31.2" height="23" rx="2" fill="url(#lrBand)"/><path d="M2 25h30M2 28h30M2 39h30M2 42h30" stroke="#575552" opacity=".55" strokeWidth="1.2"/>
-    <text x="14" y="91" transform="rotate(90 14 91)" fontSize="7.5" fontWeight="800" fill="#673d05" letterSpacing="1.8">PPC GURU   ✦   HB</text>
+    <path d="M9 47h1v237H9z" fill="#ceff3a"/>
+    <text x="14" y="91" transform="rotate(90 14 91)" fontSize="7.5" fontWeight="800" fill="#ceff3a" letterSpacing="1.8">PPC GURU   ✦   HB</text>
   </svg>
 }
 function Testimonial({idx}:{idx:number}) {
@@ -155,7 +157,7 @@ export default function AdsAudit({focus}:{focus:Focus}) {
  const title=stage==="fit"?"Get your free audit":stage==="contact"?"Where can we reach you?":"Set up your audit";
  return <div className={"lr lr-"+focus}>
   <header className="lr-bar"><div className="lr-wrap lr-head">
-   <img className="lr-brand" src={files+"ppc-guru-logo-420.webp"} alt="PPC Guru.ca" width="176" height="61"/>
+   <Logo className="lr-brand" variant="dark" size={48} />
    <div className="lr-badges"><a href={googlePartner} target="_blank" rel="noopener noreferrer" aria-label="PPC Guru's Google Partner profile"><img src={files+"google-partner-official.svg"} alt="Google Partner"/></a>
    <span aria-hidden="true"></span><a href={metaPartner} target="_blank" rel="noopener noreferrer" aria-label="PPC Guru's Meta Business Partner credentials"><img src={files+"meta-business-partner.svg"} alt="Meta Business Partner"/></a></div>
   </div></header>
