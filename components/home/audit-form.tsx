@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { captureLead } from "@/app/actions/lead";
-import { trackLead, leadEventId } from "@/lib/analytics";
+import { recordConfirmedLead } from "@/components/landing/confirmed-search-conversion";
+import { consentState, sessionId, leadEventId } from "@/lib/analytics";
 import { TurnstileField } from "@/components/shared/turnstile-field";
 import { SERVICE_OPTIONS, BUDGET_OPTIONS } from "@/lib/data/form-options";
 
@@ -93,12 +94,17 @@ export function AuditForm() {
     fd.set("detail", `Main issue: ${issue || "—"} · Preferred contact: ${contact}`);
     fd.set("turnstileToken", token);
     fd.set("renderedAt", renderedAt);
-    fd.set("event_id", leadEventId());
+    if (consentState() === "accepted") {
+      fd.set("measurement_consent", "accepted");
+      fd.set("event_id", leadEventId());
+      fd.set("session_id", sessionId() ?? "");
+    }
     const res = await captureLead({ ok: false, message: "" }, fd);
     setSubmitting(false);
     if (res.ok) {
-      track("audit_form_submit", { needs: needs.join(", "), spend, issue });
-      trackLead();
+      if (recordConfirmedLead(res.eventId, "home_audit")) {
+        track("audit_form_submit", { needs: needs.join(", "), spend, issue });
+      }
       setDone(true);
     } else {
       // Spent token → force a fresh challenge before they retry.

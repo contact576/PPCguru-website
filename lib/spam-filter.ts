@@ -6,14 +6,13 @@
  * be near-zero-false-positive for a GTA/Canada/USA small-business audience:
  * a real plumber filling in the audit form must never be blocked.
  *
- * Rules are additive; `SPAM_THRESHOLD` decides. Blocked submissions are dropped
- * silently (returned as success) so bots don't learn what tripped the filter.
+ * Rules are additive. Each form decides how to respond to a blocked submission.
  */
 
 export const SPAM_THRESHOLD = 5;
 
-/** Minimum time a human plausibly needs between the form rendering and submitting. */
-const MIN_FILL_MS = 2_500;
+/** Autofill can finish a real form this fast. Only combine speed with a disposable address. */
+const FAST_FILL_MS = 2_500;
 /**
  * Beyond this the page was almost certainly scraped and replayed rather than
  * filled in a live session. Scored as a *contributing* signal, never fatal on
@@ -34,12 +33,14 @@ const PITCH_PHRASES = [
 
 /** Off-topic verticals that never legitimately contact a PPC agency via the audit form. */
 const OFFTOPIC_TERMS = [
-  "casino", "betting", "bet365", "slot online", "judi", "togel", "poker online", "gambling",
+  "casino", "betting", "bet365", "slot online", "togel", "poker online", "gambling",
   "crypto investment", "bitcoin investment", "forex signals", "binary option", "trading bot",
-  "escort", "viagra", "cialis", "porn", "xxx", "payday loan", "loan offer", "essay writing",
+  "escort", "viagra", "porn", "xxx", "payday loan", "loan offer", "essay writing",
   "replica watch", "counterfeit", "hacking service", "recover your lost", "bulk email",
-  "cheap followers", "buy followers", "telegram @", "whatsapp +7", "sex",
+  "cheap followers", "buy followers", "telegram @", "whatsapp +7",
 ];
+// Substring checks here would block Essex, Sussex, Judith and specialist.
+const OFFTOPIC_WORD = /(?<![\p{L}\p{M}])(?:sex|judi|cialis)(?![\p{L}\p{M}])/u;
 
 /** Throwaway-mailbox domains. Not fatal on their own — just a strong signal. */
 const DISPOSABLE_DOMAINS = new Set([
@@ -78,16 +79,18 @@ export function scoreSubmission(input: SpamInput): SpamVerdict {
   const name = (input.name ?? "").trim();
   const email = (input.email ?? "").trim().toLowerCase();
   const message = (input.message ?? "").trim();
+  const domain = email.split("@")[1] ?? "";
+  const disposable = DISPOSABLE_DOMAINS.has(domain);
   const phone = (input.phone ?? "").trim();
   const website = (input.website ?? "").trim();
   const haystack = `${name} ${message} ${website}`.toLowerCase();
 
-  /* ── Timing: humans don't fill a form in under 2.5s ─────────────────────── */
+  /* ── Timing and email quality                      ─────────────────────── */
   if (input.renderedAt) {
     const started = Number(input.renderedAt);
     if (Number.isFinite(started) && started > 0) {
       const elapsed = Date.now() - started;
-      if (elapsed >= 0 && elapsed < MIN_FILL_MS) add(5, `submitted in ${elapsed}ms`);
+      if (disposable && elapsed >= 0 && elapsed < FAST_FILL_MS) add(1, `submitted in ${elapsed}ms`);
       if (elapsed > MAX_FILL_MS) add(4, "stale form timestamp (replay)");
     }
   }
@@ -104,8 +107,8 @@ export function scoreSubmission(input: SpamInput): SpamVerdict {
   else if (msgLinks === 2) add(2, "2 URLs in the message");
 
   /* ── Content ────────────────────────────────────────────────────────────── */
-  const offtopic = OFFTOPIC_TERMS.filter((t) => haystack.includes(t));
-  if (offtopic.length) add(6, `off-topic term: ${offtopic[0]}`);
+  const offtopic = OFFTOPIC_WORD.exec(haystack)?.[0] ?? OFFTOPIC_TERMS.find((t) => haystack.includes(t));
+  if (offtopic) add(6, `off-topic term: ${offtopic}`);
 
   const pitches = PITCH_PHRASES.filter((t) => haystack.includes(t));
   if (pitches.length >= 2) add(5, `agency pitch: ${pitches.slice(0, 2).join(", ")}`);
@@ -121,9 +124,8 @@ export function scoreSubmission(input: SpamInput): SpamVerdict {
   if (name && name === name.toUpperCase() && name.length > 12) add(1, "all-caps name");
 
   /* ── Email shape ────────────────────────────────────────────────────────── */
-  const domain = email.split("@")[1] ?? "";
   const local = email.split("@")[0] ?? "";
-  if (domain && DISPOSABLE_DOMAINS.has(domain)) add(4, `disposable domain: ${domain}`);
+  if (disposable) add(4, `disposable domain: ${domain}`);
   // Random-string mailboxes: 12+ chars, no separator, mixed digits+letters.
   if (local.length >= 12 && !/[._-]/.test(local) && /\d/.test(local) && /[a-z]/.test(local)
       && !/^[a-z]+\d{1,4}$/i.test(local)) add(2, "random-looking email local part");

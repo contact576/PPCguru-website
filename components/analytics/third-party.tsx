@@ -1,29 +1,9 @@
 /**
- * Third-party analytics: Google Tag Manager + Microsoft Clarity + Meta Pixel +
- * OpenAI (ChatGPT Ads) Measurement Pixel.
- *
- * Rendered once in the root layout, so both load on EVERY page.
- *
- * These are deliberately PLAIN inline <script> tags in the server-rendered HTML
- * — the standard vendor snippets, byte for byte. Both Google Tag Assistant and
- * Clarity's "is it installed?" check read the raw HTML, so a client-injected
- * tag (next/script in a client component) reports as NOT INSTALLED even though
- * it works in a real browser. Don't move these behind a client component.
- *
- * Consent: the cookie notice is a notice, not a gate — tags load for everyone,
- * which is the PIPEDA-aligned implied-consent posture already used by the
- * first-party beacon (lib/analytics.ts) and disclosed in /privacy. If a visitor
- * explicitly DECLINES, <ConsentSignal> tells both vendors to stop (Consent Mode
- * v2 denial for GTM, clarity('consent', false) for Clarity).
- *
- * IDs are env-overridable so a staging deploy can point elsewhere:
- *   NEXT_PUBLIC_GTM_ID / NEXT_PUBLIC_CLARITY_ID / NEXT_PUBLIC_META_PIXEL_ID
- *
- * Meta: the Pixel sends PageView (first load here, client navigations from
- * <VisitorTracker>); the Lead goes server-side via the Conversions API
- * (lib/meta-capi.ts), so each lead is counted once.
+ * Keep the vendor IDs in server-rendered markup, but create neither a vendor
+ * queue nor a third-party request before the visitor accepts measurement.
+ * Without JavaScript we cannot establish consent, so there is no tracking
+ * fallback pixel or iframe.
  */
-
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NRX9BRWF";
 export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "xpxkvrbt7j";
 /** "PPC Pixels" dataset in the PPC Guru business (ad account 978235853371610). */
@@ -32,88 +12,34 @@ export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "813865793
  *  here (first load) + <VisitorTracker> (navigations), lead_created by trackLead(). */
 export const OPENAI_PIXEL_ID = process.env.NEXT_PUBLIC_OPENAI_PIXEL_ID || "VaW8hbc5GLhy5y8FWYNcYt";
 
-/** GTM + Clarity + Meta Pixel + OpenAI pixel loaders. Render inside <head>. */
+/** Render once in the head, before hydration and before any form can send. */
 export function AnalyticsScripts() {
-  return (
-    <>
-      {/*
-        Tag loader gate. Every vendor snippet below still runs INLINE and in
-        full (dataLayer / fbq / oaiq stubs, init + PageView calls), so events
-        queue from the first millisecond and the IDs stay in the raw HTML for
-        Tag Assistant / Pixel Helper. Only the vendor LIBRARY download
-        (gtm.js, fbevents.js, oaiq.min.js) waits for __ppcgAfterLoad: window
-        load + idle (max 2s), or the visitor's first interaction, whichever
-        comes first. Measured 2026-09-18: fetching and running those libraries
-        during first paint cost ~15-20 mobile Lighthouse points and ~4s of LCP.
-        Must stay ABOVE the snippets that call it.
-      */}
-      <script
-        id="ppcg-after-load"
-        dangerouslySetInnerHTML={{
-          __html: `(function(w,d){var q=[],done=0;
-function run(){if(done)return;done=1;for(var i=0;i<q.length;i++){try{q[i]()}catch(e){}}q=[];}
-w.__ppcgAfterLoad=function(f){done?f():q.push(f);};
-var idle=function(){if(w.requestIdleCallback){w.requestIdleCallback(run,{timeout:2000});}else{w.setTimeout(run,1);}};
-if(d.readyState==="complete"){idle();}else{w.addEventListener("load",idle,{once:true});}
-["pointerdown","keydown","touchstart"].forEach(function(e){w.addEventListener(e,run,{once:true,passive:true});});
-})(window,document);`,
-        }}
-      />
-      {GTM_ID && (
-        <script
-          id="gtm-init"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  const js = `(function(w,d){
+var active=false,started=false,ready=false,pending=[];
+function flush(){
+  ready=true;
+  if(!active)return;
+  var batch=pending;
+  pending=[];
+  batch.forEach(function(fn){try{fn();}catch(e){}});
+}
+w.__ppcgAfterLoad=function(fn){if(ready&&active)fn();else pending.push(fn);};
+function idle(){if(w.requestIdleCallback)w.requestIdleCallback(flush,{timeout:2000});else w.setTimeout(flush,1);}
+if(d.readyState==="complete")idle();else w.addEventListener("load",idle,{once:true});
+["pointerdown","keydown","touchstart"].forEach(function(e){w.addEventListener(e,flush,{once:true,passive:true});});
+function start(){
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;w.__ppcgAfterLoad(function(){f.parentNode.insertBefore(j,f);});
-})(window,document,'script','dataLayer','${GTM_ID}');`,
-          }}
-        />
-      )}
-
-      {/*
-        Clarity, deferred off the critical path.
-
-        The vendor snippet injects the tag immediately, which on mobile costs a
-        ~50KB download plus its recorder setup while the page is still trying to
-        paint and hydrate — for a session recorder, the least time-critical tag
-        on the page. This is the same snippet with the injection moved behind
-        whichever comes first: window load (+ a beat), or the visitor's first
-        real interaction. Nothing is lost — the `clarity()` stub is installed
-        synchronously exactly as before, so calls made before the tag arrives
-        (notably ConsentSignal's opt-out) queue and replay on load, and any
-        session with an interaction is still recorded from its start.
-      */}
-      {CLARITY_ID && (
-        <script
-          id="clarity-init"
-          dangerouslySetInnerHTML={{
-            __html: `(function(c,l,a,r,i){
+})(window,document,'script','dataLayer','${GTM_ID}');
+(function(c,l,a,r,i){
 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-var loaded=0,load=function(){if(loaded)return;loaded=1;
+c.__ppcgAfterLoad(function(){
 var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);};
-var idle=function(){if(c.requestIdleCallback){c.requestIdleCallback(load,{timeout:3000});}else{c.setTimeout(load,1200);}};
-if(l.readyState==="complete"){idle();}else{c.addEventListener("load",idle,{once:true});}
-["pointerdown","keydown","touchstart"].forEach(function(e){c.addEventListener(e,load,{once:true,passive:true});});
-})(window,document,"clarity","script","${CLARITY_ID}");`,
-          }}
-        />
-      )}
-      {/*
-        Meta Pixel: Meta's standard base code. fbevents.js is fetched at window
-        load via __ppcgAfterLoad — NOT on first interaction like Clarity: Meta
-        Pixel Helper and Events Manager's website check look right after load,
-        and an interaction-gated fbevents.js made them report "No pixel found"
-        on the landing pages. A visitor who declined the cookie notice gets
-        consent revoked before init, so nothing is sent.
-      */}
-      {META_PIXEL_ID && (
-        <script
-          id="meta-pixel-init"
-          dangerouslySetInnerHTML={{
-            __html: `!function(f,b,e,v,n,t,s)
+var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);});
+})(window,document,"clarity","script","${CLARITY_ID}");
+!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
@@ -121,78 +47,42 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 f.__ppcgAfterLoad(function(){s.parentNode.insertBefore(t,s)})}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-try{if(localStorage.getItem('ppcg_cookie_consent')==='declined'){fbq('consent','revoke');}}catch(e){}
 fbq('init', '${META_PIXEL_ID}');
-fbq('track', 'PageView');`,
-          }}
-        />
-      )}
-
-      {/* OpenAI Measurement Pixel: vendor snippet verbatim, then consent + page_viewed. */}
-      {OPENAI_PIXEL_ID && (
-        <script
-          id="openai-pixel-init"
-          dangerouslySetInnerHTML={{
-            __html: `!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];w.__ppcgAfterLoad(function(){f.parentNode.insertBefore(j,f)})}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
-try{if(localStorage.getItem('ppcg_cookie_consent')==='declined'){oaiq("consent",false);}}catch(e){}
-oaiq("init",{pixelId:"${OPENAI_PIXEL_ID}",debug:true});
-oaiq("measure","page_viewed",{type:"contents",contents:[{id:location.pathname,name:document.title,content_type:"page"}]});`,
-          }}
-        />
-      )}
-    </>
-  );
+fbq('track', 'PageView');
+!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];w.__ppcgAfterLoad(function(){f.parentNode.insertBefore(j,f)})}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init",{pixelId:"${OPENAI_PIXEL_ID}"});
+oaiq("measure","page_viewed",{type:"contents",contents:[{id:location.pathname,name:document.title,content_type:"page"}]});
 }
-
-/** GTM + Meta Pixel <noscript> fallbacks — must be the first element inside <body>. */
-export function GtmNoScript() {
-  return (
-    <noscript>
-      {META_PIXEL_ID && (
-        // eslint-disable-next-line @next/next/no-img-element -- Meta's standard noscript beacon
-        <img height="1" width="1" style={{ display: "none" }} alt="" src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`} />
-      )}
-      {GTM_ID && (
-        <iframe
-          src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-          height="0"
-          width="0"
-          style={{ display: "none", visibility: "hidden" }}
-          title="Google Tag Manager"
-        />
-      )}
-    </noscript>
-  );
+function update(){
+  var value=null,allow=false;
+  try{value=localStorage.getItem("ppcg_cookie_consent");}catch(e){}
+  try{
+    var choice=value==="accepted"||value==="declined"?value:"";
+    d.cookie="ppcg_consent="+choice+"; Path=/; SameSite=Lax; Max-Age="+(choice?31536000:0)+(location.protocol==="https:"?"; Secure":"");
+    allow=choice==="accepted"&&d.cookie.split("; ").includes("ppcg_consent=accepted");
+  }catch(e){}
+  if(!allow){
+    try{sessionStorage.removeItem("ppcg_lead_eid");localStorage.removeItem("ppcg_sid");}catch(e){}
+    try{d.cookie="ppcg_touch=; Path=/; SameSite=Lax; Max-Age=0";}catch(e){}
+  }
+  if(allow===active)return;
+  active=allow;
+  var status=active?"granted":"denied";
+  w.dataLayer=w.dataLayer||[];
+  function gtag(){w.dataLayer.push(arguments);}
+  gtag("consent",started?"update":"default",{ad_storage:status,ad_user_data:status,ad_personalization:status,analytics_storage:status});
+  if(!started){started=true;start();return;}
+  if(w.clarity){if(active)w.clarity("consent");else w.clarity("consent",false);}
+  if(w.fbq)w.fbq("consent",active?"grant":"revoke");
+  if(w.oaiq)w.oaiq("consent",active);
+  if(active&&ready)flush();
 }
-
-/**
- * Honours an explicit "Decline" on the cookie notice: denies GTM's Consent Mode
- * v2 storage signals and revokes Clarity's cookie consent. Runs before the
- * loaders above have finished fetching, so a returning visitor who previously
- * declined is covered on first paint.
- */
-export function ConsentSignal() {
-  const js = `(function(){try{
-var v=localStorage.getItem('ppcg_cookie_consent');
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-function mark(x){document.cookie='ppcg_consent='+x+';path=/;max-age=31536000;SameSite=Lax';}
-function deny(){
-  gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-  if(window.clarity){window.clarity('consent',false);}
-  if(window.fbq){window.fbq('consent','revoke');}
-  if(window.oaiq){window.oaiq('consent',false);}
-  mark('declined');
-}
-if(v==='declined'){deny();}
-window.addEventListener('ppcg:consent',function(e){
-  if(e.detail==='declined'){deny();}
-  else{gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
-       if(window.clarity){window.clarity('consent');}
-       if(window.fbq){window.fbq('consent','grant');}
-       if(window.oaiq){window.oaiq('consent',true);}
-       mark('accepted');}
+w.addEventListener("ppcg:consent",update);
+w.addEventListener("storage",function(e){
+  if(e.key===null||e.key==="ppcg_cookie_consent")w.dispatchEvent(new Event("ppcg:consent"));
 });
-}catch(e){}})();`;
+w.addEventListener("pageshow",function(e){if(e.persisted)w.dispatchEvent(new Event("ppcg:consent"));});
+update();
+})(window,document);`;
   return <script id="ppcg-consent-signal" dangerouslySetInnerHTML={{ __html: js }} />;
 }

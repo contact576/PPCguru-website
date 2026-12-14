@@ -340,6 +340,20 @@ const C = { ink: "#14170e", lime: "#ceff3a", cream: "#f1efe3", olive: "#5f6f17",
 
 /** Sources select fixed, first-party destinations; form input cannot supply a URL. */
 function autoresponderCopy(source?: string) {
+  const search = /^landing:(google|meta)-ads-management-canada:(existing|launch)$/.exec(source || "");
+  if (search) {
+    const platform = search[1] === "google" ? "Google Ads" : "Meta Ads";
+    const audit = search[2] === "existing";
+    const intro = "A strategist will review your request. The " + (audit ? "audit" : "launch plan") + " is 100% free.";
+    const review = audit ? "We review your campaigns and lead tracking" : "We review your service area, goals and media budget";
+    return {
+      request: platform + (audit ? " audit request" : " launch plan request"),
+      htmlIntro: intro, textIntro: intro, reviewHtml: review, reviewText: review,
+      plan: audit ? "You get three prioritized fixes and a tracking check" : "You get a tailored launch plan with fees and ad spend shown separately",
+      bookingUrl: "https://api.leadconnectorhq.com/widget/booking/zbrJAxyqqqT6te57YdYU",
+      ctaLabel: "Choose a time to talk",
+    };
+  }
   if (source === "landing:google-meta-ads") {
     return {
       request: "Google Ads eligibility-review request",

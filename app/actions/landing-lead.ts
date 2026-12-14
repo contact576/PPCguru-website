@@ -25,7 +25,7 @@ import { GTA_LANDING_ID, GTA_LANDING_SERVICE_LABEL, GTA_LANDING_SOURCE, GTA_LAND
 import { GOOGLE_META_LANDING_ID, GOOGLE_META_LANDING_SERVICE_LABEL, GOOGLE_META_LANDING_SOURCE, GOOGLE_META_LANDING_THANK_YOU_PATH } from "@/lib/data/landing-google-meta";
 import { GTA_EXTRA_BUSINESS_TYPE_IDS, GTA_EXTRA_BUDGET_IDS, LANDING_CHANNEL_IDS, MULTISELECT_LANDING_CHANNELS, MULTISELECT_LANDING_CHANNEL_IDS, isValidLeadPhone, landingChannelLabel, normaliseWebOrSocial } from "@/lib/landing-lead-fields";
 import { setLandingConversionReceipt } from "@/lib/landing-conversion";
-import { cleanEventId, readConversionContext } from "@/lib/conversion-context";
+import { cleanEventId, internalQa, readConversionContext } from "@/lib/conversion-context";
 import { withGoogleMetaAttempt, type GoogleMetaAttempt } from "@/lib/google-meta-submission";
 
 /** Pages that share this form, keyed by their hidden `source` value. */
@@ -130,6 +130,7 @@ export async function submitLandingLead(_prev: LandingLeadState, formData: FormD
     return { ok: false, message: errors.source || "Please fix the highlighted fields.", errors };
   }
   const data = parsed.data;
+  if (internalQa(data.email, data.company)) return { ok: false, message: "Internal test held. No lead was sent." };
   const source = data.source || LANDING_SOURCE;
   const page = PAGES[source as keyof typeof PAGES] ?? PAGES[LANDING_SOURCE];
   const website = normaliseWebOrSocial(data.website) ?? "";
@@ -170,11 +171,12 @@ export async function submitLandingLead(_prev: LandingLeadState, formData: FormD
     console.info(`[spam] allowed landing lead with score ${verdict.score}: ${verdict.reasons.join(" | ")}`);
   }
 
-  const utm = parseUtm(data.utm);
-  const eventId = cleanEventId(formData.get("event_id"));
+  const conversionContext = await readConversionContext(formData);
+  const utm: Record<string, string> = conversionContext.accepted ? parseUtm(data.utm) : {};
+  const eventId = conversionContext.accepted ? cleanEventId(formData.get("event_id")) : undefined;
   // Keep the raw OpenAI click reference out of email, CRM and analytics state.
   const postedClickReference = formData.get("openai_click_reference");
-  const openAiClickReference = source === LANDING_SOURCE && typeof postedClickReference === "string"
+  const openAiClickReference = conversionContext.accepted && source === LANDING_SOURCE && typeof postedClickReference === "string"
     && postedClickReference.length <= 2048 && postedClickReference.trim()
     ? postedClickReference : undefined;
   const isChatGptLead = source === LANDING_SOURCE && (utm.utm_source?.toLowerCase() === "chatgpt" || Boolean(openAiClickReference));
@@ -196,8 +198,7 @@ export async function submitLandingLead(_prev: LandingLeadState, formData: FormD
 
   // The canonical mirror in `leads` — keeps /admin/leads, CRM delivery, the
   // identity stitch and email exactly as they are for every other form.
-  const conversionContext = await readConversionContext();
-  const measurementLine = isChatGptLead && eventId && !conversionContext.declined ? `OpenAI event ID: ${eventId}` : "";
+  const measurementLine = isChatGptLead && eventId ? `OpenAI event ID: ${eventId}` : "";
   const record = {
     name: data.name,
     email: data.email,
@@ -248,7 +249,7 @@ export async function submitLandingLead(_prev: LandingLeadState, formData: FormD
     // A stale tab may still post its old session id after the visitor opts out.
     // Enforce consent at the server before linking browsing history or setting
     // the identity cookie; the enquiry itself is still saved and delivered.
-    if (!conversionContext.declined && !attempt?.identified) {
+    if (conversionContext.accepted && !attempt?.identified) {
       await identifyVisitor({ sessionId: data.session_id, leadId, email: data.email, name: data.name });
       if (attempt) attempt.identified = true;
     }
@@ -256,7 +257,7 @@ export async function submitLandingLead(_prev: LandingLeadState, formData: FormD
     // Google + Meta waits for all team recipients and GHL, even when stored.
     // Existing funnels retain their deferred post-save delivery behavior.
     const delivery = await deliverLead({
-      eventId: formData.get("event_id"),
+      eventId,
       conversionContext,
       openAiClickReference,
       openAiAudit: isChatGptLead,
@@ -297,11 +298,11 @@ export async function submitLandingLead(_prev: LandingLeadState, formData: FormD
   };
 
   const result = source === GOOGLE_META_LANDING_SOURCE
-    ? await withGoogleMetaAttempt(record, formData.get("event_id"), persistAndDeliver)
+    ? await withGoogleMetaAttempt(record, eventId, persistAndDeliver)
     : await persistAndDeliver();
   if (!result.ok) return result;
 
-  if (source === LANDING_SOURCE && !conversionContext.declined) {
+  if (source === LANDING_SOURCE && conversionContext.accepted) {
     const progress = leadOfferFormEvent(formData.get("funnel_attempt_id"), "submitted", utm);
     if (progress) after(async () => {
       if (!(await saveVisitorEvent(progress))) console.warn("[landing-lead] Unable to save form completion.");
@@ -310,7 +311,8 @@ export async function submitLandingLead(_prev: LandingLeadState, formData: FormD
 
   if (source === LANDING_SOURCE || source === GTA_LANDING_SOURCE || source === GOOGLE_META_LANDING_SOURCE) {
     try {
-      await setLandingConversionReceipt(formData.get("event_id"), source);
+      // Keep the thank-you confirmation working without an ad identifier.
+      await setLandingConversionReceipt(conversionContext.accepted ? eventId : "request-saved", source);
     } catch {
       // A missing analytics receipt must never undo an already accepted lead.
       console.warn("[landing-lead] Unable to set the confirmed conversion receipt.");

@@ -1,4 +1,69 @@
-# Google Ads + Meta Ads landing page
+# Paid search forms and conversion tracking
+
+## Canada Search rebuild
+
+The local project includes `/google-ads-management-canada` and
+`/meta-ads-management-canada`. Neither page is a live destination until the
+reviewed build is deployed. Existing advertisers can request a free account
+audit. New advertisers can request a free launch plan.
+
+1. The server validates the form, checks spam controls and reserves a stable
+   receipt in `leads` before contacting HighLevel. Duplicates reuse the same
+   database row, including when separate workers receive the same retry.
+   Without a tab ID, identical submissions use a 30-minute time bucket.
+2. Each saved request goes to HighLevel with the `website-lead` tag. The
+   HighLevel workflow owns salesperson assignment and opportunity creation.
+   API acceptance alone cannot verify either of those later steps.
+3. A saved request stays successful for the visitor even if the CRM is down.
+   Review `landing_page_leads.answers.ghl_delivery` for `pending` or
+   `retry_required`, reconcile the canonical `leads` row with HighLevel and
+   check for an existing opportunity before replay. The team notice flags
+   failed delivery. There is no background replay service. An email failure
+   never invalidates a received CRM request.
+4. Only after HighLevel acknowledges the request can the server send Meta and
+   OpenAI conversions. The browser additionally requires its own matching,
+   unconsumed event ID for Google Ads, GA4, Meta and OpenAI. Meta and OpenAI
+   share IDs across browser and server. Google Ads uses the ID as its
+   transaction ID. Refreshes, direct visits and button taps are excluded.
+   GA4 uses `google_ads_management` or `meta_ads_management` as the form name.
+
+### Consent on all website forms
+
+Measurement is optional. With no choice, a decline, unavailable storage or
+inconsistent signals, deliver the request to the CRM and team as usual.
+Do not send visitor or conversion data to ad platforms. The website waits for
+an affirmative choice before starting GTM, Clarity, Meta or OpenAI, enabling
+first-party events, or populating session and campaign fields. The server
+requires both `measurement_consent=accepted` on the form and
+`ppcg_consent=accepted` on the request before reading click IDs, associating
+browsing history or sending conversion API events. The cookie and browser
+choice must also agree for client events. A decline clears the attribution
+cookie and pending browser event. Fraud prevention and sales delivery remain
+active in every case.
+
+Consenting visits can carry the first and latest acquisition details across
+internal navigation for 30 minutes. The campaign fields and available
+GCLID, GBRAID or WBRAID go to the corresponding HighLevel fields. An
+unavailable custom field must not block the contact. A request without
+consent can still carry operational details such as the requested service,
+form name and city. Count these in sales totals. Ad-platform numbers will
+cover a smaller group and can be lower than CRM intake.
+
+### Release checks
+
+- Recheck Ads primary action **7824827732** and the campaign's selected goal.
+  Use this confirmed website lead once. Keep phone clicks, form starts, page
+  views and duplicate GA4 imports out of lead bidding.
+- On a private test environment, check unanswered, declined and accepted
+  choices. Inspect cookie state, vendor network requests and CRM fields.
+  Confirm one contact, one owner, one opportunity and team delivery. On an
+  opted-in submission verify one event per platform after deduplication.
+  Retry and reload to confirm no extra conversion.
+- The offline suite simulates provider responses. It does not verify deployed
+  GTM tags, live ad attribution, owner assignment, inbox receipt or conversion
+  acceptance. Qualified and won lead imports are a separate implementation.
+
+## Original combined Google and Meta page
 
 Routes: `/google-ads-and-meta-ads` and `/google-ads-and-meta-ads/thank-you`.
 Both are paid-traffic destinations with noindex metadata and their own header/footer.
@@ -81,7 +146,7 @@ Do not use the ChatGPT captures in `public/landing/proof` as campaign evidence.
 
 ## Measurement
 
-The existing root scripts install GTM `GTM-NRX9BRWF`, Clarity `xpxkvrbt7j`, and
+After opt-in the existing root scripts install GTM `GTM-NRX9BRWF`, Clarity `xpxkvrbt7j`, and
 Meta Pixel `813865793503374` once. This page does not duplicate the loaders.
 
 The published GTM container still watches an obsolete form success selector.
@@ -96,16 +161,14 @@ Dedicated Google Ads action created 2026-10-06:
 - Action: `7824827732`, “PPC Guru | Google + Meta Growth Plan | Confirmed Lead”.
 - Destination: `AW-18496471261/CysrCNTKlZMdEN2B5_NE`.
 - Website / submit lead form / one per click / 30-day click window.
-- **Secondary measurement action**, not an automatic bidding goal. Select the
-  intended conversion goal when configuring a campaign. No campaigns or budgets
-  were changed.
+- **Primary confirmed website lead** as verified in the Ads account on 14 December 2026. This is shared by the combined offer and the two Canada Search forms.
 
 The Ads destination is configured on funnel entry through the existing Google
 tag. The Ads conversion, GA4 lead, Clarity `google_meta_lead_submitted`, and Meta
 Lead run only after the receipt/session check. Google Ads uses the event ID as
 `transaction_id`; Meta uses the same event ID as the server event for deduplication.
 No contact details or made-up revenue values are sent in these browser events.
-Declined analytics consent suppresses them and visitor identity linking. Session
+Missing or declined consent suppresses them and visitor identity linking. Session
 fields respond to consent changes and clear the identifier on opt-out.
 Refreshing or directly opening the
 thank-you route is not a new lead.
@@ -113,9 +176,8 @@ thank-you route is not a new lead.
 ## Verification and release
 
 Run `npm run check:landing-lead`, `npm run check:team-email`,
-`npm run check:ghl`, `npm run typecheck` and `npm run build`. The offline suite
-covers lead/conversion checks, 16 email checks, 12 routing checks and 16 GHL
-contract checks.
+`npm run check:ghl`, `npm run typecheck` and `npm run build`. Also run `npm run check:lead-routing`, `npm run check:spam` and
+`node scripts/check-phone-tracking.mjs` for the shared controls.
 On the Windows workspace junction, Next.js must run from the resolved physical
 project path; this is a local environment issue, not a deployment configuration.
 Production `ppcguru.ca` is hosted on Hostinger and deploys `master`.

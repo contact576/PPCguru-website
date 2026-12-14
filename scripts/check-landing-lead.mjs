@@ -37,7 +37,8 @@ const fields = load("lib/landing-lead-fields.ts");
 const hundred = load("lib/data/landing-100-leads.ts", { "@/lib/landing-lead-fields": fields });
 const gta = load("lib/data/landing-gta.ts");
 const googleMeta = load("lib/data/landing-google-meta.ts");
-const conversion = load("lib/conversion-context.ts");
+const touch = load("lib/lead-attribution.ts");
+const conversion = load("lib/conversion-context.ts", { "@/lib/lead-attribution": touch });
 const formFunnel = load("lib/lead-offer-funnel.ts");
 const LEAD_ID = "00000000-0000-4000-8000-000000000001";
 const EVENT_ID = "offline-event-0001";
@@ -61,7 +62,7 @@ function validForm(source = gta.GTA_LANDING_SOURCE) {
 }
 
 function harness(overrides = {}) {
-  const config = { supabase: true, storedId: LEAD_ID, rate: true, turnstile: true, spam: false, ghl: true, ghlResult: true, email: true, emailResult: true, structuredId: "landing-row", declined: false, ...overrides };
+  const config = { supabase: true, storedId: LEAD_ID, rate: true, turnstile: true, spam: false, ghl: true, ghlResult: true, email: true, emailResult: true, structuredId: "landing-row", accepted: true, ...overrides };
   const calls = { store: [], landing: [], identify: [], ghl: [], zoho: [], email: [], autoresponder: [], meta: [], openai: [], receipt: [], funnel: [] };
   const after = [];
   const spy = (name, value) => async (...args) => {
@@ -101,12 +102,18 @@ function harness(overrides = {}) {
     "@/lib/zoho": { zohoConfigured: () => false, sendLeadToZoho: spy("zoho", false) },
     "@/lib/meta-capi": { sendMetaLead: spy("meta", true) },
     "@/lib/openai-capi": { sendOpenAiLead: spy("openai", true) },
-    "@/lib/conversion-context": { cleanEventId: conversion.cleanEventId, readConversionContext: async () => ({ declined: config.declined, oppref: config.cookieOppref, sourceUrl: "https://example.invalid/gta-marketing-agency" }) },
+    "@/lib/conversion-context": { ...conversion, readConversionContext: async () => ({ accepted: config.accepted, attribution: config.attribution, oppref: config.cookieOppref, sourceUrl: "https://example.invalid/gta-marketing-agency" }) },
   };
   deps["@/lib/google-meta-submission"] = load("lib/google-meta-submission.ts", { ...deps, "node:crypto": require("node:crypto") });
   deps["@/lib/lead-delivery"] = load("lib/lead-delivery.ts", deps);
+  deps["@/lib/search-receipt"] = {
+    reserveSearchReceipt: spy("store", config.storedId ? { id: config.storedId, inserted: !config.duplicate } : null),
+    markSearchDelivery: async (_id, _answers, delivered) => { config.marked = delivered; },
+  };
+  deps["@/lib/data/form-options"] = load("lib/data/form-options.ts");
   const action = load("app/actions/landing-lead.ts", deps).submitLandingLead;
-  return { config, calls, after, run: (form = validForm()) => action({ ok: false, message: "" }, form), flush: async () => { for (const job of after) await job(); } };
+  const search = load("app/actions/search-lead.ts", deps).submitSearchLead;
+  return { config, calls, after, search: (form) => search({ ok: false, message: '' }, form), run: (form = validForm()) => action({ ok: false, message: "" }, form), flush: async () => { for (const job of after) await job(); } };
 }
 
 async function check(name, run) {
@@ -183,7 +190,7 @@ await check("100-leads records one accepted ChatGPT attempt without copying cont
   await expectRedirect(h, form, hundred.LANDING_THANK_YOU_PATH + "?n=Test&c=Offline%20Heating");
   await h.flush();
   assert.deepEqual(h.calls.funnel, [[{ event: "lead_offer_form", path: "/100-leads", target: "submitted", session_id: attemptId, utm }]]);
-  const optedOut = harness({ declined: true });
+  const optedOut = harness({ accepted: false });
   await expectRedirect(optedOut, form, hundred.LANDING_THANK_YOU_PATH + "?n=Test&c=Offline%20Heating");
   await optedOut.flush();
   assert.equal(optedOut.calls.funnel.length, 0);
@@ -205,27 +212,28 @@ await check("form funnel groups ads, deduplicates attempts, and counts preceding
 });
 
 await check("100-leads honours opt-out without losing the enquiry", async () => {
-  const h = harness({ declined: true, cookieOppref: "previous-click" });
+  const h = harness({ accepted: false, cookieOppref: "previous-click" });
   const form = validForm(hundred.LANDING_SOURCE);
   form.set("utm", JSON.stringify({ utm_source: "chatgpt" }));
   form.set("openai_click_reference", "offline-click");
   await expectRedirect(h, form, `${hundred.LANDING_THANK_YOU_PATH}?n=Test&c=Offline%20Heating`);
   await h.flush();
   assert.equal(h.calls.ghl.length, 1);
-  assert.equal(h.calls.openai[0][1].declined, true);
-  assert.equal(h.calls.openai[0][1].oppref, undefined);
+  assert.equal(h.calls.openai.length, 0);
+  assert.equal(h.calls.meta.length, 0);
   assert.doesNotMatch(h.calls.ghl[0][0].message, /OpenAI event ID/);
 });
 
 await check("declined consent still delivers a Google + Meta enquiry but never stitches its stale session", async () => {
-  const h = harness({ declined: true });
+  const h = harness({ accepted: false });
   await expectRedirect(h, validForm(googleMeta.GOOGLE_META_LANDING_SOURCE), googleMeta.GOOGLE_META_LANDING_THANK_YOU_PATH);
   assert.equal(h.calls.store.length, 1);
   assert.equal(h.calls.identify.length, 0, "no identity cookie or browsing-history linking after opt-out");
   await h.flush();
   assert.equal(h.calls.ghl.length, 1);
   assert.equal(h.calls.email.length, 1);
-  assert.equal(h.calls.meta[0][1].declined, true, "CAPI boundary receives the opt-out");
+  assert.equal(h.calls.meta.length, 0);
+  assert.equal(h.calls.openai.length, 0);
 });
 
 await check("Google + Meta keeps its own accepted lead, source, receipt and PII-free thank-you route", async () => {
@@ -635,6 +643,10 @@ function browserHarness(consent = "accepted", googleTagReady = false) {
   }, globals).ConfirmedLandingConversion;
   return {
     storage, events, window, listeners,
+    search: load("components/landing/confirmed-search-conversion.tsx", {
+      react, "@/lib/analytics": { ...analytics, sendEvent: (...args) => events.push(["first-party", ...args]) },
+      "@/components/landing/google-meta-analytics": googleMetaAnalytics,
+    }, globals).ConfirmedSearchConversion,
     mountLanding: googleMetaAnalytics.GoogleMetaAnalytics,
     unmount: () => cleanups.forEach((cleanup) => cleanup()),
     setConsent: (value) => { consent = value; for (const listener of listeners) listener(); },
@@ -829,13 +841,14 @@ await check("sitewide tracker leaves confirmed funnels to their receipts and pre
   for (const pathname of [gta.GTA_LANDING_THANK_YOU_PATH, googleMeta.GOOGLE_META_LANDING_THANK_YOU_PATH, hundred.LANDING_THANK_YOU_PATH]) {
     const leads = [];
     const VisitorTracker = load("components/analytics/tracker.tsx", {
+      "@/lib/lead-attribution": touch,
       react: { useEffect: (fn) => fn(), useRef: (value) => ({ current: value }) },
       "next/navigation": { usePathname: () => pathname },
-      "@/lib/analytics": { sendEvent() {}, trackPageViewed() {}, trackLead: (...args) => leads.push(args) },
+      "@/lib/analytics": { consentState: () => "accepted", sendEvent() {}, trackPageViewed() {}, trackLead: (...args) => leads.push(args) },
       "@/lib/data/landing-gta": gta,
       "@/lib/data/landing-google-meta": googleMeta,
       "@/lib/data/landing-100-leads": hundred,
-    }, { document: { addEventListener() {}, removeEventListener() {} } }).VisitorTracker;
+    }, { window: { addEventListener() {}, removeEventListener() {} }, document: { addEventListener() {}, removeEventListener() {} } }).VisitorTracker;
     VisitorTracker();
     assert.equal(leads.length, 0);
   }
@@ -899,10 +912,10 @@ function descendants(node) {
 await check("session field responds to consent changes and removes its listeners on unmount", () => {
   let consent = "accepted";
   let stateIndex = 0;
-  let first = true;
   const states = [];
   const listeners = new Map();
-  let cleanup;
+  const effects = [];
+  let effectIndex = 0;
   const SessionField = load("components/shared/session-field.tsx", {
     "react/jsx-runtime": jsxRuntime,
     react: {
@@ -911,21 +924,37 @@ await check("session field responds to consent changes and removes its listeners
         if (!(index in states)) states[index] = initial;
         return [states[index], (value) => { states[index] = value; }];
       },
-      useEffect: (fn) => { if (first) cleanup = fn(); },
+      useEffect: (fn, deps) => {
+        const i = effectIndex++;
+        const prev = effects[i];
+        if (prev && deps.every((d, j) => prev.deps[j] === d)) return;
+        prev?.cleanup();
+        effects[i] = { deps, cleanup: fn() };
+      },
     },
+    "@/lib/lead-attribution": touch,
     "@/lib/analytics": { consentState: () => consent, sessionId: () => "offline-session", leadEventId: () => EVENT_ID },
   }, { window: { addEventListener: (name, fn) => listeners.set(name, fn), removeEventListener: (name) => listeners.delete(name) } }).SessionField;
-  const render = () => { stateIndex = 0; const tree = SessionField(); first = false; return descendants(tree).filter((n) => n.type === "input"); };
+  const render = () => {
+    for (let i = 0; i < 2; i++) { stateIndex = effectIndex = 0; SessionField(); }
+    stateIndex = effectIndex = 0;
+    const tree = SessionField();
+    return descendants(tree).filter((n) => n.type === "input"); };
   render();
   assert.equal(render().find((n) => n.props.name === "session_id").props.value, "offline-session");
   consent = "declined";
   listeners.get("ppcg:consent")();
   assert.equal(render().find((n) => n.props.name === "session_id").props.value, "");
-  assert.equal(render().find((n) => n.props.name === "event_id").props.value, EVENT_ID);
+  assert.equal(render().find((n) => n.props.name === "event_id").props.value, "");
+  consent = null;
+  listeners.get("storage")();
+  for (const field of render()) assert.equal(field.props.value, "");
   consent = "accepted";
   listeners.get("storage")();
   assert.equal(render().find((n) => n.props.name === "session_id").props.value, "offline-session");
-  cleanup();
+  assert.equal(render().find((n) => n.props.name === "event_id").props.value, EVENT_ID);
+  assert.equal(render().find((n) => n.props.name === "measurement_consent").props.value, "accepted");
+  for (const e of effects) e.cleanup();
   assert.equal(listeners.size, 0);
 });
 
@@ -996,7 +1025,7 @@ await check("service selections survive Back and server errors, can be deselecte
     "lucide-react": new Proxy({}, { get: (_target, name) => String(name) }),
     "@/app/actions/landing-lead": { submitLandingLead() { throw new Error("No real submission in UI check"); } },
     "@/components/shared/turnstile-field": { TurnstileField: "TurnstileField" },
-    "@/components/shared/session-field": { SessionField: "SessionField" },
+    "@/components/shared/session-field": { SessionField: "SessionField", useLeadAttribution: () => ({ utm: "", oppref: "" }) },
     "@/lib/analytics": { track() {} }, "@/lib/data/landing-100-leads": hundred,
     "@/lib/lead-offer-funnel": formFunnel,
     "@/components/shared/partner-pair": {}, "@/components/landing/landing-chrome": {},
@@ -1065,6 +1094,333 @@ await check("service selections survive Back and server errors, can be deselecte
   response = { ok: false, message: "Please try again." };
   render();
   assert.equal(focus.at(-1), "summary", "a new failure with the same text still receives focus");
+});
+
+function searchForm(platform = "google", stage = "launch") {
+  const form = validForm();
+  form.set("platform", platform);
+  form.set("stage", stage);
+  form.set("city", "Toronto");
+  form.set("budget", "Not sure");
+  form.delete("phone");
+  form.delete("website");
+  return form;
+}
+
+for (const platform of ["google", "meta"]) for (const stage of ["launch", "existing"]) {
+  await check(platform + " " + stage + " joins one durable receipt, GHL and team email to both CAPI calls", async () => {
+    const t = touch.newTouch(new URL("https://ppcguru.ca/" + platform + "-ads-management-canada?gbraid=braid123&private=ignore"));
+    const h = harness({ attribution: { first: t, last: t } });
+    const [a, b] = await Promise.all([h.search(searchForm(platform, stage)), h.search(searchForm(platform, stage))]);
+    assert.equal(a.eventId, EVENT_ID);
+    assert.equal(a.ok && b.ok, true);
+    assert.equal(h.calls.store.length, 1);
+    assert.equal(h.calls.landing.length, 1);
+    assert.equal(h.calls.landing[0][0].utm.gbraid, "braid123");
+    assert.equal(h.calls.landing[0][0].utm.private, undefined);
+    assert.equal(h.calls.ghl[0][0].attribution.last.gbraid, "braid123");
+    assert.equal(h.calls.ghl[0][0].source, "landing:" + platform + "-ads-management-canada:" + stage);
+    assert.equal(h.calls.ghl[0][0].submissionId, LEAD_ID);
+    assert.equal(h.calls.email.length, 0);
+    assert.equal(h.calls.ghl.length, 1);
+    assert.equal(h.calls.meta.length, 0);
+    await h.flush();
+    assert.equal(h.calls.email.length, 1);
+    assert.equal(h.calls.meta.length, 1);
+    assert.equal(h.calls.meta[0][0].eventId, EVENT_ID);
+    assert.equal(h.calls.openai[0][0].eventId, EVENT_ID);
+    assert.equal(h.calls.autoresponder.length, 1);
+  });
+}
+
+await check("search rejects invalid, internal QA, spam and unavailable storage", async () => {
+  for (const [k, value] of [["stage", "other"], ["platform", "other"], ["company_website", "bot"], ["phone", "123"], ["email", "x"]]) {
+    const h = harness();
+    const form = searchForm();
+    form.set(k, value);
+    assert.equal((await h.search(form)).ok, false);
+    noAcceptedLead(h);
+  }
+  const qa = harness(), form = searchForm();
+  form.set("email", "contact+qa@ppcguru.ca");
+  form.set("company", "PPC Guru QA TEST DO NOT CONTACT");
+  assert.equal((await qa.search(form)).ok, false);
+  noAcceptedLead(qa);
+  for (const overrides of [{ spam: true }, { rate: false }, { turnstile: false }, { storedId: null }]) {
+    const h = harness(overrides);
+    const result = await h.search(searchForm());
+    assert.equal(result.ok, false);
+    assert.equal(result.eventId, undefined);
+    await h.flush();
+    for (const key of ["meta", "autoresponder", "openai"]) assert.equal(h.calls[key].length, 0);
+  }
+});
+
+await check("search retries missing CRM delivery without resending email, storing a second lead or duplicating CAPI", async () => {
+  const h = harness({ ghlResult: false });
+  const pending = await h.search(searchForm());
+  assert.equal(pending.ok, true);
+  assert.equal(pending.eventId, undefined);
+  assert.equal(h.config.marked, false);
+  h.config.ghlResult = true;
+  assert.equal((await h.search(searchForm())).ok, true);
+  await h.flush();
+  assert.equal(h.calls.ghl.length, 2);
+  for (const key of ["store", "landing", "email", "meta", "openai", "autoresponder"]) assert.equal(h.calls[key].length, 1);
+});
+
+await check("concurrent workers use the existing primary key, no overwrite, distinct event accepted", async () => {
+  const ids = new Set();
+  const db = { from(table) {
+    assert.equal(table, "leads");
+    return { upsert(row, opts) {
+      assert.equal(opts.ignoreDuplicates, true);
+      assert.equal(opts.onConflict, "id");
+      const inserted = !ids.has(row.id);
+      ids.add(row.id);
+      return { select: () => ({ data: inserted ? [{ id: row.id }] : [], error: null }) };
+    }};
+  }};
+  const reserve = () => load("lib/search-receipt.ts", {
+    "node:crypto": require("node:crypto"),
+    "@/lib/supabase": { supabaseAdmin: () => db },
+  }).reserveSearchReceipt;
+  const record = { source: "landing:test", email: "nobody@example.invalid" };
+  const a = await reserve()(record, EVENT_ID);
+  const b = await reserve()(record, EVENT_ID);
+  const c = await reserve()(record, EVENT_ID + "-2");
+  assert.match(a.id, /^[a-f0-9-]{36}$/);
+  assert.equal(a.id, b.id);
+  assert.equal(a.inserted, true);
+  assert.equal(b.inserted, false);
+  assert.equal(c.inserted, true);
+  const h = harness({ duplicate: true });
+  const result = await h.search(searchForm());
+  assert.equal(result.ok, true);
+  assert.equal(result.eventId, undefined);
+  await h.flush();
+  for (const key of ["landing", "email", "ghl", "meta", "autoresponder"]) assert.equal(h.calls[key].length, 0);
+});
+
+await check("optional inbox failure cannot undo an accepted lead or duplicate delivery", async () => {
+  const h = harness({ emailResult: false });
+  const saved = await h.search(searchForm());
+  assert.equal(saved.eventId, EVENT_ID);
+  assert.equal(h.config.marked, true);
+  await h.flush();
+  assert.equal(h.calls.ghl.length, 1);
+  assert.equal(h.calls.meta.length, 1);
+  assert.equal((await h.search(searchForm())).eventId, undefined);
+  assert.equal(h.calls.ghl.length, 1);
+});
+
+for (const accepted of [false, undefined]) {
+  for (const platform of ["google", "meta"]) {
+    await check(platform + " form keeps a sales request but drops ad identity with " + (accepted === false ? "declined" : "missing") + " consent", async () => {
+      const old = { path: "/", gclid: "stale-click", gbraid: "stale-gbraid", wbraid: "stale-wbraid", utm_campaign: "stale-campaign" };
+      const h = harness({ accepted, attribution: { first: old, last: old }, cookieOppref: "stale-oppref" });
+      const form = searchForm();
+      form.set("platform", platform);
+      const result = await h.search(form);
+      await h.flush();
+      assert.equal(result.ok, true);
+      assert.equal(result.eventId, undefined);
+      for (const key of ["store", "landing", "ghl", "email", "autoresponder"]) assert.equal(h.calls[key].length, 1, key);
+      for (const key of ["identify", "meta", "openai"]) assert.equal(h.calls[key].length, 0, key);
+      assert.equal(h.calls.ghl[0][0].attribution, undefined);
+      assert.equal(h.calls.landing[0][0].utm, undefined);
+      assert.equal(h.calls.landing[0][0].answers.event_id, undefined);
+      assert.doesNotMatch(JSON.stringify(h.calls), /stale-/);
+    });
+  }
+}
+
+await check("acquisition history survives internal navigation and never mixes different click IDs", () => {
+  const first = touch.newTouch(new URL("https://ppcguru.ca/google-ads-management-canada?gclid=click1&email=x%40x.com&campaignSecret=none"), "https://www.google.ca/private");
+  assert.equal(first.referrer, "www.google.ca");
+  assert.equal(first.email, undefined);
+  assert.equal(first.campaignSecret, undefined);
+  const start = touch.nextTouch(undefined, first);
+  const saved = touch.parseTouch(encodeURIComponent(JSON.stringify(start)));
+  assert.equal(saved.first.gclid, "click1");
+  const direct = touch.nextTouch(saved, touch.newTouch(new URL("https://ppcguru.ca/contact")));
+  assert.equal(direct.last.gclid, "click1");
+  const updated = touch.nextTouch(direct, touch.newTouch(new URL("https://ppcguru.ca/?wbraid=click2")));
+  assert.equal(updated.last.gclid, undefined);
+  assert.equal(updated.last.wbraid, "click2");
+  assert.equal(updated.first.gclid, "click1");
+  assert.equal(touch.parseTouch("%bad"), undefined);
+});
+
+await check("browser emits one Google, GA4 and Meta event only for a matching new search receipt", () => {
+  for (const consent of ["accepted", "declined", null, "invalid"]) {
+    const h = browserHarness(consent, true);
+    h.storage.set("ppcg_lead_eid", EVENT_ID);
+    h.search({ platform: "google" });
+    h.search({ platform: "google", eventId: "different-id" });
+    assert.equal(h.events.length, 0);
+    h.search({ platform: "google", eventId: EVENT_ID });
+    h.search({ platform: "google", eventId: EVENT_ID });
+    const expected = consent === "accepted" ? 1 : 0;
+    for (const event of ["generate_lead", "conversion"]) {
+      const rows = h.events.filter((r) => r[0] === "gtag" && r[2] === event);
+      assert.equal(rows.length, expected);
+      if (expected) assert.equal(rows[0][3][event === "conversion" ? "transaction_id" : "event_id"], EVENT_ID);
+    }
+    assert.equal(h.events.filter((r) => r[0] === "meta" && r[4]?.eventID === EVENT_ID).length, expected);
+  }
+});
+
+await check("one server Lead shares a non-PII event id and reports only confirmed Meta acceptance", async () => {
+  const sent = [];
+  const { sendMetaLead } = load("lib/meta-capi.ts", {
+    "node:crypto": require("node:crypto"),
+    "@/components/analytics/third-party": { META_PIXEL_ID: "offline-pixel" },
+  }, {
+    process: { env: { META_CAPI_ACCESS_TOKEN: "offline-only" } },
+    AbortSignal,
+    fetch: async (_url, request) => {
+      sent.push(JSON.parse(request.body));
+      return { ok: true, json: async () => ({ events_received: sent.length === 1 ? 1 : 0 }) };
+    },
+  });
+  const lead = { name: "Test User", email: "qa@example.invalid", eventId: EVENT_ID };
+  assert.equal(await sendMetaLead(lead, { accepted: false }), false);
+  assert.equal(await sendMetaLead(lead, {}), false);
+  assert.equal(sent.length, 0);
+  assert.equal(await sendMetaLead(lead, { accepted: true }), true);
+  assert.equal(sent[0].data[0].event_id, EVENT_ID);
+  assert.equal(sent[0].data[0].event_name, "Lead");
+  assert.doesNotMatch(JSON.stringify(sent[0]), /qa@example.invalid|Test User/);
+  assert.equal(await sendMetaLead(lead, { accepted: true }), false);
+});
+
+await check("server requires an accepted request cookie and form choice before accessing any click or ad identity", async () => {
+  for (const cookie of [undefined, "invalid", "declined", "accepted"]) {
+    for (const field of [null, "declined", "accepted"]) {
+      const form = new FormData();
+      if (field) form.set("measurement_consent", field);
+      let headerReads = 0;
+      const values = { ppcg_consent: cookie, _fbp: "fb-browser", __oppref: "oa-ref" };
+      const { readConversionContext } = load("lib/conversion-context.ts", {
+        "@/lib/lead-attribution": touch,
+        "next/headers": {
+          cookies: async () => ({ get: (key) => values[key] ? { value: values[key] } : undefined }),
+          headers: async () => {
+            headerReads++;
+            const h = new Map([["referer", "https://ppcguru.ca/meta-ads-management-canada?gclid=old-click&wbraid=device"], ["host", "ppcguru.ca"], ["x-real-ip", "192.0.2.1"]]);
+            return h;
+          },
+        },
+      });
+      const ctx = await readConversionContext(form);
+      if (cookie === "accepted" && field === "accepted") {
+        assert.equal(ctx.accepted, true);
+        assert.equal(ctx.attribution.last.gclid, "old-click");
+        assert.equal(ctx.attribution.last.wbraid, "device");
+        assert.equal(ctx.fbp, "fb-browser");
+        assert.equal(ctx.oppref, "oa-ref");
+        assert.equal(ctx.sourceUrl, "https://ppcguru.ca/meta-ads-management-canada");
+      } else {
+        assert.deepEqual(structuredClone(ctx), { accepted: false });
+        assert.equal(headerReads, 0);
+      }
+    }
+  }
+});
+
+await check("server-side OpenAI measurement never receives an unconsented lead", async () => {
+  const sent = [];
+  const { sendOpenAiLead } = load("lib/openai-capi.ts", {
+    "node:crypto": require("node:crypto"),
+    "@/components/analytics/third-party": { OPENAI_PIXEL_ID: "test" },
+  }, {
+    process: { env: { OPENAI_ADS_API_KEY: "offline" } },
+    AbortSignal,
+    fetch: async (_url, request) => { sent.push(JSON.parse(request.body)); return { ok: true }; },
+  });
+  const lead = { name: "Example", eventId: EVENT_ID };
+  for (const ctx of [{}, { accepted: false }]) assert.equal(await sendOpenAiLead(lead, ctx), false);
+  assert.equal(sent.length, 0);
+  assert.equal(await sendOpenAiLead(lead, { accepted: true }), true);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].events[0].id, EVENT_ID);
+});
+
+await check("shared vendor loader waits for valid consent even on idle, interaction, broken storage and stale cookies", () => {
+  const script = load("components/analytics/third-party.tsx", { "react/jsx-runtime": jsxRuntime }).AnalyticsScripts();
+  for (const initial of [null, "invalid", "declined", "accepted", "storage-error", "cookie-blocked"]) {
+    let choice = initial;
+    const requests = [];
+    const listeners = new Map();
+    const cookies = new Map([["ppcg_touch", "stale-click"], ["ppcg_consent", "accepted"]]);
+    if (initial === "cookie-blocked") cookies.clear();
+    const sandbox = {
+      location: new URL("https://ppcguru.ca/google-ads-management-canada?gclid=stale-click"),
+      localStorage: {
+        getItem: () => { if (choice === "storage-error") throw Error("blocked"); return choice === "cookie-blocked" ? "accepted" : choice; },
+        removeItem() {},
+      },
+      sessionStorage: { removeItem() {} },
+      document: {
+        readyState: "complete", title: "Offline check",
+        createElement: () => ({}),
+        getElementsByTagName: () => [{ parentNode: { insertBefore: (node) => requests.push(node.src) } }],
+        get cookie() { return [...cookies].map(([k, v]) => k + "=" + v).join("; "); },
+        set cookie(value) {
+          if (choice === "cookie-blocked") return;
+          const [k, v] = value.split(";")[0].split("=");
+          if (v) cookies.set(k, v); else cookies.delete(k);
+        },
+      },
+      setTimeout: (fn) => fn(),
+      addEventListener: (name, fn) => listeners.set(name, fn),
+    };
+    sandbox.window = sandbox;
+    vm.runInNewContext(script.props.dangerouslySetInnerHTML.__html, sandbox);
+    listeners.get("pointerdown")();
+    if (initial !== "accepted") {
+      assert.equal(requests.length, 0);
+      assert.equal(sandbox.fbq, undefined);
+      assert.equal(sandbox.oaiq, undefined);
+      assert.equal(sandbox.dataLayer, undefined);
+      assert.equal(cookies.has("ppcg_touch"), false);
+      choice = "accepted";
+      listeners.get("ppcg:consent")();
+    }
+    assert.equal(cookies.get("ppcg_consent"), "accepted");
+    assert.equal(new Set(requests).size, 4);
+    assert.equal(sandbox.dataLayer[0][2].ad_storage, "granted");
+    listeners.get("ppcg:consent")();
+    assert.equal(requests.length, 4);
+    choice = "declined";
+    listeners.get("ppcg:consent")();
+    assert.equal(cookies.get("ppcg_consent"), "declined");
+    assert.equal(sandbox.dataLayer.at(-1)[2].ad_storage, "denied");
+    assert.equal(sandbox.fbq.queue.at(-1)[1], "revoke");
+    assert.equal(sandbox.oaiq.q.at(-1)[1], false);
+  }
+});
+
+await check("first-party collector rejects missing consent without storing an event or resolving a visitor", async () => {
+  const jobs = [];
+  const { POST } = load("app/api/track/route.ts", {
+    zod,
+    "next/server": { NextResponse: Response, after: (fn) => jobs.push(fn) },
+    "@/lib/lead-offer-funnel": formFunnel,
+    "@/lib/tracking": {}, "@/lib/identity": {}, "@/lib/journeys": {},
+  });
+  for (const cookie of [undefined, "declined", "invalid", "accepted"]) {
+    for (const consent of [false, true]) {
+      const req = {
+        text: async () => JSON.stringify({ event: "pageview", consent, session_id: "stale-session", utm: { gclid: "stale-click" } }),
+        headers: new Map(), cookies: { get: () => cookie && { value: cookie } },
+      };
+      const result = await POST(req);
+      assert.equal(result.status, 204);
+      assert.equal(jobs.length, cookie === "accepted" && consent ? 1 : 0);
+    }
+  }
 });
 
 console.log(`\n${checks} offline landing form, delivery and conversion checks passed. No credentials or real services used.`);

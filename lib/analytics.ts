@@ -10,19 +10,16 @@ import { leadOfferFormEvent, type LeadOfferFormStage } from "@/lib/lead-offer-fu
  * our own /api/track endpoint, which writes them to Supabase. Business phone
  * clicks also expose a consent-aware GTM data-layer event below.
  *
- * PRIVACY MODEL (PIPEDA/CASL-aligned, disclosed in /privacy):
- *  - If the visitor explicitly DECLINED the cookie notice → we send nothing.
- *  - Before a choice / after "Accept" → we send anonymous events (path, a random
- *    first-party session id, UTM tags). These carry no personal data.
- *  - The server attaches technical/identifying fields (IP, coarse geo, user-agent)
- *    ONLY when `consent === "accepted"`.
+ * A missing or invalid choice, unavailable storage and an explicit decline
+ * all suppress measurement. Sales forms stay independent of these helpers.
  */
 
 const CONSENT_KEY = "ppcg_cookie_consent";
 const SID_KEY = "ppcg_sid";
 
-/** Stable, first-party anonymous session id (localStorage). Not a tracking cookie. */
+/** First-party session identifier for opted-in visits. */
 export function sessionId(): string | undefined {
+  if (consentState() !== "accepted") return;
   try {
     let id = localStorage.getItem(SID_KEY);
     if (!id) {
@@ -39,6 +36,7 @@ export function sessionId(): string | undefined {
 export function consentState(): "accepted" | "declined" | null {
   try {
     const v = localStorage.getItem(CONSENT_KEY);
+    if (v === "accepted" && typeof document !== "undefined" && !document.cookie.split("; ").includes("ppcg_consent=accepted")) return null;
     return v === "accepted" || v === "declined" ? v : null;
   } catch {
     return null;
@@ -49,7 +47,7 @@ function readUtm(): Record<string, string> {
   try {
     const p = new URLSearchParams(location.search);
     const out: Record<string, string> = {};
-    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"]) {
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid", "msclkid", "gad_campaignid", "adgroupid", "matchtype", "device"]) {
       const v = p.get(k);
       if (v) out[k] = v.slice(0, 200);
     }
@@ -59,19 +57,19 @@ function readUtm(): Record<string, string> {
   }
 }
 
-/** Fire a first-party event. No-ops entirely if the visitor declined cookies. */
+/** Fire a first-party event. Only accepted traffic reaches the first-party collector. */
 export function sendEvent(event: string, extra: { target?: string; path?: string } = {}) {
   if (typeof window === "undefined") return;
   const consent = consentState();
-  if (consent === "declined") return; // honour the opt-out completely
+  if (consent !== "accepted") return;
   try {
     postEvent({
       event,
       path: extra.path ?? location.pathname,
-      referrer: document.referrer || undefined,
+      referrer: document.referrer ? new URL(document.referrer).hostname : undefined,
       target: extra.target,
       session_id: sessionId(),
-      consent: consent === "accepted",
+      consent: true,
       utm: readUtm(),
     });
   } catch {
@@ -87,7 +85,7 @@ function postEvent(payload: object) {
 }
 
 export function trackLeadOfferProgress(attemptId: string, stage: Exclude<LeadOfferFormStage, "submitted">) {
-  if (consentState() === "declined") return;
+  if (consentState() !== "accepted") return;
   try {
     const event = leadOfferFormEvent(attemptId, stage, readUtm());
     if (event) postEvent(event);
@@ -115,7 +113,7 @@ export function trackBusinessPhoneClick({ href, linkText, source, isBusinessLink
   // Marked links remain identifiable when Google replaces the dial string with
   // a forwarding number. Always report the actual URL that opens the dialer.
   if (!isBusinessLink && nationalNumber(href) !== phoneNumber) return false;
-  if (consentState() === "declined") return true;
+  if (consentState() !== "accepted") return true;
 
   sendEvent("phone_click", { target: href });
   try {
@@ -152,6 +150,7 @@ type Oaiq = (...args: unknown[]) => void;
 
 /** OpenAI (ChatGPT Ads) page_viewed — the pixel doesn't auto-track page views. */
 export function trackPageViewed(path: string) {
+  if (consentState() !== "accepted") return;
   (window as { oaiq?: Oaiq }).oaiq?.("measure", "page_viewed", {
     type: "contents",
     contents: [{ id: path, name: document.title, content_type: "page" }],
@@ -167,6 +166,7 @@ const EID_KEY = "ppcg_lead_eid";
  * id, so the platforms count the lead once.
  */
 export function leadEventId(): string {
+  if (consentState() !== "accepted") return "";
   try {
     let id = sessionStorage.getItem(EID_KEY);
     if (!id) {
@@ -181,11 +181,11 @@ export function leadEventId(): string {
 
 /**
  * A lead form succeeded: OpenAI Measurement Pixel `lead_created`, deduped with
- * the server-side event. Consent is enforced inside the pixel (ConsentSignal).
+ * the server-side event. Verify consent again before consuming an ID.
  * `requireId` (thank-you pages) skips reloads/direct visits that had no submit.
  */
 export function trackLead({ requireId = false, expectedEventId }: { requireId?: boolean; expectedEventId?: string } = {}): boolean {
-  if (typeof window === "undefined") return false;
+  if (typeof window === "undefined" || consentState() !== "accepted") return false;
   let id: string | null = null;
   try {
     id = sessionStorage.getItem(EID_KEY);
@@ -196,6 +196,8 @@ export function trackLead({ requireId = false, expectedEventId }: { requireId?: 
   }
   if (expectedEventId && id !== expectedEventId) return false;
   if (requireId && !id) return false;
+  // Any other forms mounted on this page must rotate away from the consumed ID.
+  window.dispatchEvent?.(new Event("ppcg:receipt-consumed"));
   (window as { oaiq?: Oaiq }).oaiq?.("measure", "lead_created", { type: "customer_action" }, id ? { event_id: id } : undefined);
   return true;
 }

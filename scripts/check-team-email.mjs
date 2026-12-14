@@ -183,6 +183,23 @@ await check("Google + Meta acknowledgement matches the eligibility offer and lin
   assert.equal(url.hash, "#book");
 });
 
+await check("search offers match the requested service without requiring a Google baseline", async () => {
+  for (const platform of ["google", "meta"]) for (const stage of ["existing", "launch"]) {
+    const h = harness();
+    await h.mail.sendLeadAutoresponder(
+      { name: "Offline Person", email: "offline.person@example.invalid" },
+      { source: "landing:" + platform + "-ads-management-canada:" + stage },
+    );
+    for (const body of [h.calls.smtp[0].html, h.calls.smtp[0].text]) {
+      assert.match(body, platform === "google" ? /Google Ads/ : /Meta Ads/);
+      assert.match(body, stage === "existing" ? /three prioritized fixes/ : /tailored launch plan/);
+      assert.match(body, /100% free/);
+      assert.doesNotMatch(body, /baseline|eligibility|guarantee/i);
+      assert.match(body, /api\.leadconnectorhq\.com\/widget\/booking/);
+    }
+  }
+});
+
 await check("existing and unknown sources retain the original acknowledgement and audit CTA", async () => {
   const lead = { name: "Offline Person", email: "offline.person@example.invalid" };
   const baseline = harness();

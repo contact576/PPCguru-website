@@ -4,6 +4,7 @@ import { z } from "zod";
 import { redirect } from "next/navigation";
 import { saveLeadReturning, hasSupabase } from "@/lib/supabase";
 import { saveLandingLead } from "@/lib/landing-leads";
+import { internalQa, readConversionContext } from "@/lib/conversion-context";
 import { deliverLead } from "@/lib/lead-delivery";
 import { identifyVisitor } from "@/lib/identity";
 import { verifyTurnstile, turnstileConfigured } from "@/lib/turnstile";
@@ -29,7 +30,7 @@ import {
  * On success it REDIRECTS to the thank-you page (the ad-platform conversion URL).
  */
 
-const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "msclkid", "referrer", "path"] as const;
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid", "msclkid", "referrer", "path"] as const;
 
 const schema = z.object({
   website: z.string().min(3, "Please enter your website.").max(200),
@@ -90,6 +91,7 @@ export async function submitSeoLead(_prev: SeoLeadState, formData: FormData): Pr
     return { ok: false, message: "Please fix the highlighted fields.", errors };
   }
   const data = parsed.data;
+  if (internalQa(data.email, data.company)) return { ok: false, message: "Internal test held. No lead was sent." };
   const source = data.source || SEO_LANDING_SOURCE;
   const website = normaliseWebsite(data.website);
   const thankYou = `${SEO_LANDING_THANK_YOU_PATH}?n=${encodeURIComponent(firstName(data.name))}&c=${encodeURIComponent(data.company)}&q=${encodeURIComponent(data.search)}`;
@@ -128,7 +130,8 @@ export async function submitSeoLead(_prev: SeoLeadState, formData: FormData): Pr
     console.info(`[spam] allowed SEO landing lead with score ${verdict.score}: ${verdict.reasons.join(" | ")}`);
   }
 
-  const utm = parseUtm(data.utm);
+  const conversionContext = await readConversionContext(formData);
+  const utm = conversionContext.accepted ? parseUtm(data.utm) : {};
   const goalText = seoGoalLabel(data.goal);
   const investmentText = seoInvestmentLabel(data.investment);
   const attribution = Object.entries(utm).map(([k, v]) => `${k}=${v}`).join(" ");
@@ -167,10 +170,11 @@ export async function submitSeoLead(_prev: SeoLeadState, formData: FormData): Pr
     utm,
   });
 
-  await identifyVisitor({ sessionId: data.session_id, leadId, email: data.email, name: data.name });
+  if (conversionContext.accepted) await identifyVisitor({ sessionId: data.session_id, leadId, email: data.email, name: data.name });
 
   const delivery = await deliverLead({
-    eventId: formData.get("event_id"),
+    eventId: conversionContext.accepted ? formData.get("event_id") : undefined,
+    conversionContext,
     record,
     leadId,
     lead: { name: data.name, email: data.email },

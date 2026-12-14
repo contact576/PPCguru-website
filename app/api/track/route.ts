@@ -54,6 +54,7 @@ function clientIp(req: NextRequest): string {
 }
 
 export async function POST(req: NextRequest) {
+  if (req.cookies.get("ppcg_consent")?.value !== "accepted") return new NextResponse(null, { status: 204 });
   let body: unknown;
   try {
     const text = await req.text();
@@ -71,7 +72,6 @@ export async function POST(req: NextRequest) {
 
   const data = parsed.data;
   if (data.event === LEAD_OFFER_FORM_EVENT) {
-    if (req.cookies.get("ppcg_consent")?.value === "declined") return new NextResponse(null, { status: 204 });
     const stage = data.target;
     if (stage !== "started" && stage !== "business_completed" && stage !== "campaign_completed") {
       return NextResponse.json({ ok: false }, { status: 400 });
@@ -83,6 +83,7 @@ export async function POST(req: NextRequest) {
     });
     return new NextResponse(null, { status: 204 });
   }
+  if (data.consent !== true) return new NextResponse(null, { status: 204 });
   const consent = data.consent === true;
   const geo = (h: string) => (consent ? req.headers.get(h) || null : null);
 

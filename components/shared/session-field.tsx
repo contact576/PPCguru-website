@@ -2,42 +2,59 @@
 
 import { useEffect, useState } from "react";
 import { sessionId, consentState, leadEventId } from "@/lib/analytics";
+import { newTouch } from "@/lib/lead-attribution";
 
-/**
- * Hidden field carrying this browser's first-party device id (`ppcg_sid`) into
- * a form submission. That id is what lets the server retro-stitch everything
- * the visitor read *before* they filled anything in — see lib/identity.ts.
- *
- * Drop it inside any <form> that posts to a lead action.
- *
- * Two deliberate behaviours:
- *  - It resolves in an effect, so the id never appears in server-rendered HTML.
- *  - If the visitor DECLINED the cookie banner, it stays empty. They can still
- *    submit the form and we still get their enquiry — we just don't tie it back
- *    to their browsing history. Declining has to mean something.
- */
-export function SessionField() {
-  const [sid, setSid] = useState("");
-  // Conversion event id (not personal data, so sent even when declined): the
-  // server's conversion-API events and the browser pixels share it.
-  const [eid, setEid] = useState("");
-
+function useMeasurementConsent() {
+  const [accepted, setAccepted] = useState(false);
   useEffect(() => {
-    setEid(leadEventId());
-    const syncConsent = () => setSid(consentState() === "declined" ? "" : sessionId() ?? "");
-    syncConsent();
-    window.addEventListener("ppcg:consent", syncConsent);
-    window.addEventListener("storage", syncConsent);
+    const sync = () => setAccepted(consentState() === "accepted");
+    sync();
+    window.addEventListener("ppcg:consent", sync);
+    window.addEventListener("storage", sync);
     return () => {
-      window.removeEventListener("ppcg:consent", syncConsent);
-      window.removeEventListener("storage", syncConsent);
+      window.removeEventListener("ppcg:consent", sync);
+      window.removeEventListener("storage", sync);
     };
   }, []);
+  return accepted;
+}
 
+/** Only opted-in legacy forms may include campaign values in their hidden fields. */
+export function useLeadAttribution(isLeadOffer: boolean) {
+  const accepted = useMeasurementConsent();
+  const empty = { utm: "", oppref: "" };
+  if (!accepted) return empty;
+  try {
+    const url = new URL(window.location.href);
+    const oppref = isLeadOffer ? url.searchParams.get("oppref") || "" : "";
+    return {
+      utm: JSON.stringify(newTouch(url, document.referrer)),
+      oppref: oppref.length <= 2048 ? oppref : "",
+    };
+  } catch {
+    return empty;
+  }
+}
+
+/** Keep a request functional even when all optional measurement fields are empty. */
+export function SessionField() {
+  const accepted = useMeasurementConsent();
+  const [sid, setSid] = useState("");
+  const [eid, setEid] = useState("");
+  useEffect(() => {
+    const refresh = () => {
+      setSid(accepted ? sessionId() ?? "" : "");
+      setEid(accepted ? leadEventId() : "");
+    };
+    refresh();
+    window.addEventListener("ppcg:receipt-consumed", refresh);
+    return () => window.removeEventListener("ppcg:receipt-consumed", refresh);
+  }, [accepted]);
   return (
     <>
-      <input type="hidden" name="session_id" value={sid} readOnly />
-      <input type="hidden" name="event_id" value={eid} readOnly />
+      <input type="hidden" name="measurement_consent" value={accepted ? "accepted" : ""} readOnly />
+      <input type="hidden" name="session_id" value={accepted ? sid : ""} readOnly />
+      <input type="hidden" name="event_id" value={accepted ? eid : ""} readOnly />
     </>
   );
 }

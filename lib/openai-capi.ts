@@ -12,7 +12,7 @@ import type { ConversionContext } from "@/lib/conversion-context";
  * pixel + type + id, so a lead is counted once even when both arrive.
  *
  * Env: OPENAI_ADS_API_KEY (required), NEXT_PUBLIC_OPENAI_PIXEL_ID.
- * Never throws; no-op without a key or when the visitor declined cookies.
+ * Never throws; no-op without a key or without affirmative consent.
  */
 
 export function openAiCapiConfigured(): boolean {
@@ -33,7 +33,7 @@ export type OpenAiLead = {
 };
 
 export async function sendOpenAiLead(lead: OpenAiLead, ctx: ConversionContext): Promise<boolean> {
-  if (ctx.declined) return false;
+  if (ctx.accepted !== true) return false;
   const audit = (status: string) => {
     if (lead.audit) console.info("[openai-capi] 100-leads measurement", {
       eventId: lead.eventId, status, hasClickReference: Boolean(ctx.oppref),

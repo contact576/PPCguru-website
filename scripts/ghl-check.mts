@@ -195,6 +195,36 @@ try {
   done(); // Retries are bounded, and thrown upstream data stays out of logs.
   assert.ok(warnings.length > 0);
   assert.equal(warnings.some((warning) => warning.includes("SECRET_TOKEN") || warning.includes("lead@example.invalid")), false);
+  // Real PPC Guru field keys, completely mocked boundary. Click IDs on one touch must stay together.
+  process.env.GHL_LOCATION_ID = "sysCvxGsTZmg5a2Z4aZi";
+  const web = { ...lead, budget: "$5,000 – $10,000", attribution: { first: { path: "/" }, last: { path: "/google-ads-management-canada", gbraid: "braid1", gad_campaignid: "54321" } } };
+  steps = [contact, updateFields,
+    { ...updateFields, inspect: (body) => {
+      const fields = body.customFields as Array<{ id: string; fieldValue: string }>;
+      assert.equal(fields.find((f) => f.id === "1XCnZF2PZLqlA65lQol9")?.fieldValue, "Google");
+      assert.equal(fields.find((f) => f.id === "vlbycGDS1xoKavh9TkEq")?.fieldValue, "CAD $5,000–$9,999");
+      assert.equal(fields.find((f) => f.id === "BpIFMDqZWyWjydO8ZgEE")?.fieldValue, "google");
+      assert.equal(fields.find((f) => f.id === "Ja7gILhtnjhklXVL4DAf")?.fieldValue, "cpc");
+      assert.equal(fields.find((f) => f.id === "iRmP0XdOqrHLd5ZY1hpp")?.fieldValue, "54321");
+      assert.equal(fields.find((f) => f.id === "x0jOsThTktImmYtsVJfJ")?.fieldValue, "https://ppcguru.ca/google-ads-management-canada");
+    }},
+    { ...updateFields, inspect: (body) => {
+      assert.deepEqual(body.customFields, [
+        { id: "sCjrwnzsjQTHXdUuPbP6", fieldValue: "" },
+        { id: "W4fiFdQDDxtniCvfXF6v", fieldValue: "braid1" },
+        { id: "PWU7JuxMjxic13F5omMu", fieldValue: "" },
+      ]);
+    }},
+    emptyNotes, { ...createNote, inspect: (body) => assert.ok(String(body.body).includes("braid1")) }, addTags,
+  ];
+  assert.equal((await syncLeadToGhl(web)).attributionSynced, true);
+  done();
+  steps = [contact, updateFields, updateFields, { ...updateFields, status: 422 }, emptyNotes, createNote, addTags];
+  const partialSync = await syncLeadToGhl(web);
+  assert.equal(partialSync.ok, true);
+  assert.equal(partialSync.attributionSynced, false);
+  done();
+  process.env.GHL_LOCATION_ID = "offline-location";
   // Exercise the actual backfill entry point in dry-run mode with a server row cap of one.
   // A short first page must not terminate pagination or collapse repeat contacts.
   process.env.NEXT_PUBLIC_SUPABASE_URL = "https://supabase.example.invalid";
@@ -223,7 +253,7 @@ try {
   assert.ok(backfillLogs.some((line) => line.includes("DRY RUN")));
   assert.equal(backfillLogs.some((line) => line.includes("same@example.invalid")), false);
   console.log = realLog;
-  console.log("PASS: 16 offline checks (GHL delivery, custom-field discovery/creation/caching, fields never gating a lead, preserved tags, note identity, failure/retry behavior, private logs, paginated dry-run backfill).");
+  console.log("PASS: 18 offline checks (GHL delivery, custom-field discovery/creation/caching, fields never gating a lead, preserved tags, note identity, failure/retry behavior, private logs, paginated dry-run backfill).");
 } finally {
   globalThis.fetch = realFetch;
   console.warn = realWarn;

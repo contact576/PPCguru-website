@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { submitSeoLead, type SeoLeadState } from "@/app/actions/seo-lead";
 import { TurnstileField } from "@/components/shared/turnstile-field";
-import { SessionField } from "@/components/shared/session-field";
+import { SessionField, useLeadAttribution } from "@/components/shared/session-field";
 import { track } from "@/lib/analytics";
 import { LandingHeader, LandingFooter } from "@/components/landing/landing-chrome";
 import { ClientLogoWall, TrustSection } from "@/components/landing/trust";
@@ -44,26 +44,6 @@ const PROOF = "/landing/proof";
 const GOAL_ICONS: Record<string, LucideIcon> = { google: Search, maps: MapPin, ai: Bot, all: Sparkles };
 const steps = ["Search", "Goal", "Contact"];
 const initial: SeoLeadState = { ok: false, message: "" };
-
-function useAttribution() {
-  const [utm, setUtm] = useState("");
-  useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const out: Record<string, string> = {};
-      for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "msclkid"]) {
-        const v = params.get(k);
-        if (v) out[k] = v;
-      }
-      if (document.referrer) out.referrer = document.referrer;
-      out.path = window.location.pathname + window.location.search;
-      setUtm(JSON.stringify(out));
-    } catch {
-      /* attribution is a nice-to-have */
-    }
-  }, []);
-  return utm;
-}
 
 function scrollToForm() {
   document.getElementById("visibility-check")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -93,7 +73,7 @@ function VisibilityForm() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({ website: "", search: "", goal: "", investment: "", company: "", name: "", email: "", phone: "" });
   const [state, action, pending] = useActionState(submitSeoLead, initial);
-  const utm = useAttribution();
+  const { utm } = useLeadAttribution(false);
 
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {

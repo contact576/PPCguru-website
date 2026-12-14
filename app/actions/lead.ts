@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { saveLeadReturning, hasSupabase } from "@/lib/supabase";
+import { cleanEventId, internalQa, readConversionContext } from "@/lib/conversion-context";
 import { deliverLead } from "@/lib/lead-delivery";
 import { identifyVisitor } from "@/lib/identity";
 import { verifyTurnstile, turnstileConfigured } from "@/lib/turnstile";
@@ -59,6 +60,7 @@ export type LeadState = {
   ok: boolean;
   message: string;
   errors?: Record<string, string>;
+  eventId?: string;
 };
 
 /** Silent drop: bots are told "thanks" so they can't probe the filter. */
@@ -86,6 +88,7 @@ export async function captureLead(_prev: LeadState, formData: FormData): Promise
     return { ok: false, message: "Please fix the highlighted fields.", errors };
   }
   const data = parsed.data;
+  if (internalQa(data.email, data.company || "")) return { ok: false, message: "Internal test held. No lead was sent." };
 
   // 1) Honeypot triggered → silently accept.
   if (data.company_website) return SILENT_OK;
@@ -151,7 +154,8 @@ export async function captureLead(_prev: LeadState, formData: FormData): Promise
   // and any other device that used this email), and set the recognition cookie
   // so future visits arrive already identified. Best-effort — never throws.
   // Stays in the request (it sets a cookie); everything below can run after.
-  await identifyVisitor({
+  const conversionContext = await readConversionContext(formData);
+  if (conversionContext.accepted) await identifyVisitor({
     sessionId: data.session_id,
     leadId,
     email: data.email,
@@ -160,8 +164,10 @@ export async function captureLead(_prev: LeadState, formData: FormData): Promise
 
   // CRM + team notification + autoresponder — in parallel, and AFTER the
   // response once the row is safe in Supabase (see lib/lead-delivery.ts).
+  const eventId = conversionContext.accepted ? cleanEventId(formData.get("event_id")) : undefined;
   const delivery = await deliverLead({
-    eventId: formData.get("event_id"),
+    eventId,
+    conversionContext,
     record,
     leadId,
     lead: { name: data.name, email: data.email },
@@ -185,5 +191,5 @@ export async function captureLead(_prev: LeadState, formData: FormData): Promise
     return { ok: false, message: "We couldn't submit that right now. Please email us directly." };
   }
 
-  return { ok: true, message: "Thanks — your report is unlocked and we'll be in touch shortly." };
+  return { ok: true, eventId, message: "Thanks — your report is unlocked and we'll be in touch shortly." };
 }

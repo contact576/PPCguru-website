@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { saveLeadReturning, hasSupabase } from "@/lib/supabase";
+import { cleanEventId, internalQa, readConversionContext } from "@/lib/conversion-context";
 import { deliverLead } from "@/lib/lead-delivery";
 import { identifyVisitor } from "@/lib/identity";
 import { verifyTurnstile } from "@/lib/turnstile";
@@ -36,6 +37,7 @@ export type ContactState = {
   ok: boolean;
   message: string;
   errors?: Record<string, string>;
+  eventId?: string;
 };
 
 /** Silent drop: bots are told "thanks" so they can't probe the filter. */
@@ -59,6 +61,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     return { ok: false, message: "Please fix the highlighted fields.", errors };
   }
   const data = parsed.data;
+  if (internalQa(data.email, data.company || "")) return { ok: false, message: "Internal test held. No lead was sent." };
 
   // Anti-spam: honeypot → per-IP rate limit → Turnstile → heuristics. Runs
   // before any delivery so a bot can never trigger the autoresponder (which
@@ -118,7 +121,8 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
 
   // Retro-stitch their anonymous browsing to this identity + set the
   // recognition cookie. See lib/identity.ts. Best-effort — never throws.
-  await identifyVisitor({
+  const conversionContext = await readConversionContext(formData);
+  if (conversionContext.accepted) await identifyVisitor({
     sessionId: data.session_id,
     leadId,
     email: data.email,
@@ -127,8 +131,10 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
 
   // CRM + team notification + autoresponder — parallel, and deferred past the
   // response once the row is stored (lib/lead-delivery.ts).
+  const eventId = conversionContext.accepted ? cleanEventId(formData.get("event_id")) : undefined;
   const delivery = await deliverLead({
-    eventId: formData.get("event_id"),
+    eventId,
+    conversionContext,
     record,
     leadId,
     lead: { name: data.name, email: data.email },
@@ -152,5 +158,5 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     return { ok: false, message: "We couldn't send your message right now. Please email us directly." };
   }
 
-  return { ok: true, message: "Thanks — we've received your request and will be in touch within one business day." };
+  return { ok: true, eventId, message: "Thanks — we've received your request and will be in touch within one business day." };
 }

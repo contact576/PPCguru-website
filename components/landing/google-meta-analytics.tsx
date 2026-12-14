@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { consentState } from "@/lib/analytics";
 
-// Verified PPC Guru destinations; the Ads action is secondary (measurement only).
+// Verified PPC Guru destinations; the primary Ads action is the confirmed website lead.
 export const GOOGLE_META_GA4_ID = "G-MKBLW76L2Z";
 export const GOOGLE_META_ADS_ID = "AW-18496471261";
 export const GOOGLE_META_ADS_CONVERSION = "AW-18496471261/CysrCNTKlZMdEN2B5_NE";
@@ -23,7 +23,7 @@ export function googleMetaTag(...args: unknown[]) {
 }
 
 export function configureGoogleMetaAds() {
-  if (typeof window === "undefined" || consentState() === "declined") return;
+  if (typeof window === "undefined" || consentState() !== "accepted") return;
   const win = window as GoogleTagWindow;
   if (win.__ppcgGoogleMetaAdsConfigured) return;
   // Configure on entry to this funnel so the ad click is available at conversion.
@@ -32,7 +32,7 @@ export function configureGoogleMetaAds() {
   win.__ppcgGoogleMetaAdsConfigured = true;
 }
 
-/** Mounted only on the Google + Meta landing page; this never sends a lead. */
+/** Mounted on the combined and platform-specific paid pages. No lead on entry. */
 export function GoogleMetaAnalytics() {
   useEffect(() => {
     configureGoogleMetaAds();

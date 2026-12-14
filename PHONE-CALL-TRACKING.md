@@ -9,7 +9,7 @@ All public business phone links use `siteConfig.contact`:
 
 The published `GTM-NRX9BRWF` container inspected on 2026-10-08 (version 6) has a Google Ads Calls from Website tag configured for exactly `(519) 992-9567`, plus its conversion linker, on all pages. The visible number now matches that setting. Google recommends national formatting without a plus sign for this GTM tag: https://support.google.com/google-ads/answer/6095883.
 
-The shared visitor tracker also pushes one `phone_click` event for each public business-phone click, unless the visitor declined tracking. Its parameters are `click_url`, `link_url`, `phone_number`, `page_path`, `link_text` and `source`. `phone_number` identifies the business as `5199929567`; both URL fields retain the actual clicked link, including a Google forwarding number when present. `data-phone-link="business"` preserves recognition after number replacement. Admin/customer phone links are excluded.
+The shared visitor tracker also pushes one `phone_click` event for each public business-phone click, only when the visitor has accepted measurement. Its parameters are `click_url`, `link_url`, `phone_number`, `page_path`, `link_text` and `source`. `phone_number` identifies the business as `5199929567`; both URL fields retain the actual clicked link, including a Google forwarding number when present. `data-phone-link="business"` preserves recognition after number replacement. Admin/customer phone links are excluded.
 
 The handler does not cancel navigation or delay dialing. This event measures a click to call, not a connected call or a completed lead. Google Ads' existing forwarding-number tag remains responsible for eligible website call conversions. No extra Google Ads or Meta conversion is fired by this handler.
 

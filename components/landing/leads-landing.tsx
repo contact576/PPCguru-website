@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import { submitLandingLead, type LandingLeadState } from "@/app/actions/landing-lead";
 import { TurnstileField } from "@/components/shared/turnstile-field";
-import { SessionField } from "@/components/shared/session-field";
+import { SessionField, useLeadAttribution } from "@/components/shared/session-field";
 import { track, trackLeadOfferProgress } from "@/lib/analytics";
 import { LEAD_OFFER_FORM_STAGES, type LeadOfferFormStage } from "@/lib/lead-offer-funnel";
 import { BUSINESS_TYPES, LANDING_BUDGETS, LANDING_SOURCE, campaignResults } from "@/lib/data/landing-100-leads";
@@ -80,28 +80,6 @@ function useReducedMotion() {
     return () => query.removeEventListener("change", update);
   }, []);
   return reduced;
-}
-
-/** utm_* / click ids / referrer from the landing URL → one hidden JSON field. */
-function useAttribution(isLeadOffer: boolean) {
-  const [attribution, setAttribution] = useState({ utm: "", oppref: "" });
-  useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const out: Record<string, string> = {};
-      for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid", "msclkid"]) {
-        const v = params.get(k);
-        if (v) out[k] = v.slice(0, 300);
-      }
-      if (document.referrer) out.referrer = document.referrer.slice(0, 300);
-      out.path = window.location.pathname;
-      const oppref = isLeadOffer ? params.get("oppref") || "" : "";
-      setAttribution({ utm: JSON.stringify(out), oppref: oppref.length <= 2048 ? oppref : "" });
-    } catch {
-      /* attribution is a nice-to-have */
-    }
-  }, [isLeadOffer]);
-  return attribution;
 }
 
 function scrollToForm() {
@@ -167,7 +145,7 @@ export function QualificationForm({ copy = DEFAULT_COPY }: { copy?: Qualificatio
   const feedbackRef = useRef<HTMLParagraphElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef(1);
-  const { utm, oppref } = useAttribution(copy.source === LANDING_SOURCE);
+  const { utm, oppref } = useLeadAttribution(copy.source === LANDING_SOURCE);
 
   useEffect(() => { setRenderedAt(String(Date.now())); }, []);
   useEffect(() => {

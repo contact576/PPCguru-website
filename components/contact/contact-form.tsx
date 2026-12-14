@@ -6,7 +6,7 @@ import { submitContact, type ContactState } from "@/app/contact/actions";
 import { TurnstileField } from "@/components/shared/turnstile-field";
 import { SessionField } from "@/components/shared/session-field";
 import { SERVICE_OPTIONS, BUDGET_OPTIONS } from "@/lib/data/form-options";
-import { trackLead } from "@/lib/analytics";
+import { recordConfirmedLead } from "@/components/landing/confirmed-search-conversion";
 
 const initial: ContactState = { ok: false, message: "" };
 
@@ -15,8 +15,8 @@ export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.ok) { formRef.current?.reset(); trackLead(); }
-  }, [state.ok]);
+    if (state.ok) { formRef.current?.reset(); recordConfirmedLead(state.eventId, "contact"); }
+  }, [state.ok, state.eventId]);
 
   // Tokens are single-use — issue a fresh challenge after a rejected submit.
   const [attempt, setAttempt] = useState(0);

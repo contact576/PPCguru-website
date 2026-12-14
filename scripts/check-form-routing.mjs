@@ -68,8 +68,20 @@ function harness(action, overrides = {}) {
     events.push(key);
     return result;
   };
+  const jobs = [];
   const imports = {
     zod,
+    'next/server': { after: (job) => jobs.push(job) },
+    '@/lib/data/landing-google-meta': compileModule('lib/data/landing-google-meta.ts'),
+    '@/lib/data/landing-100-leads': compileModule('lib/data/landing-100-leads.ts', {
+      '@/lib/landing-lead-fields': compileModule('lib/landing-lead-fields.ts'),
+    }),
+    '@/lib/meta-capi': { sendMetaLead: async () => false },
+    '@/lib/openai-capi': { sendOpenAiLead: async () => false },
+    '@/lib/conversion-context': {
+      ...compileModule('lib/conversion-context.ts', { '@/lib/lead-attribution': compileModule('lib/lead-attribution.ts') }),
+      readConversionContext: async () => ({ accepted: true }),
+    },
     '@/lib/data/form-options': options,
     '@/lib/email': {
       leadRecipients: () => ['offline-only@example.invalid'],
@@ -110,8 +122,13 @@ function harness(action, overrides = {}) {
       clientIpFromHeaders: async () => '192.0.2.1',
     },
   };
+  imports['@/lib/lead-delivery'] = compileModule('lib/lead-delivery.ts', imports);
   const fn = compileModule(action.file, imports)[action.exportName];
-  return { config, calls, persisted, events, run: (form) => fn({ ok: false, message: '' }, form) };
+  return { config, calls, persisted, events, run: async (form) => {
+    const response = await fn({ ok: false, message: '' }, form);
+    for (const job of jobs.splice(0)) await job();
+    return response;
+  } };
 }
 
 function validForm(action) {

@@ -52,7 +52,7 @@ function harness() {
     navigator: { sendBeacon: (_url, body) => { beacons.push(JSON.parse(body.text)); return true; } },
     Blob: class { constructor(parts) { this.text = parts.join(""); } },
     document: {
-      referrer: "", title: "Offline phone tracking test",
+      cookie: "ppcg_consent=accepted", referrer: "", title: "Offline phone tracking test",
       addEventListener: (name, handler) => { assert.equal(name, "click"); listeners.add(handler); },
       removeEventListener: (name, handler) => { assert.equal(name, "click"); listeners.delete(handler); },
     },
@@ -63,6 +63,7 @@ function harness() {
     react: { useEffect: (effect) => effects.push(effect), useRef: (value) => ({ current: value }) },
     "next/navigation": { usePathname: () => location.pathname },
     "@/lib/analytics": analytics,
+    "@/lib/lead-attribution": load("lib/lead-attribution.ts"),
     "@/lib/data/landing-100-leads": { LANDING_THANK_YOU_PATH: "/100-leads/thank-you" },
     "@/lib/data/landing-gta": { GTA_LANDING_THANK_YOU_PATH: "/gta/thank-you" },
     "@/lib/data/landing-google-meta": { GOOGLE_META_LANDING_THANK_YOU_PATH: "/google-meta/thank-you" },
@@ -81,6 +82,10 @@ function harness() {
 const h = harness();
 const header = new Element("HEADER");
 const phone = new Anchor("tel:5199929567", {}, header);
+h.click(phone);
+assert.equal(h.events().length, 0, "Unanswered consent suppresses the GTM event");
+assert.equal(h.beacons.length, 0, "Unanswered consent suppresses the first-party event");
+h.storage.set("ppcg_cookie_consent", "accepted");
 h.click(new Element("PATH", {}, new Element("SVG", {}, phone)));
 assert.equal(h.events().length, 1, "Nested SVG tap emits one phone event");
 assert.equal(h.beacons.length, 1, "Phone tap does not also emit a generic click");
@@ -117,6 +122,7 @@ cleanupAgain();
 const thanks = readFileSync(path.join(root, "components/landing/thank-you-actions.tsx"), "utf8");
 assert.ok(!thanks.includes('track("phone_click"'), "Thank-you buttons do not have a second phone handler");
 const dni = harness();
+dni.storage.set("ppcg_cookie_consent", "accepted");
 const forwardingLink = new Anchor("tel:+18005550123", { "data-phone-link": "business", text: "(800) 555-0123" });
 dni.click(forwardingLink);
 assert.equal(dni.events().length, 1, "Marked business links survive forwarding-number insertion");

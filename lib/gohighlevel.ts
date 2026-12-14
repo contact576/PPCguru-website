@@ -1,3 +1,5 @@
+import type { LeadAttribution } from "./lead-attribution";
+
 /** Server-side GoHighLevel delivery. Supabase retains the submission for retries. */
 const DEFAULT_API_BASE = "https://services.leadconnectorhq.com";
 const TIMEOUT_MS = 6000;
@@ -16,6 +18,7 @@ export type GhlLead = {
   /** Stable Supabase lead row ID. Reuse it when retrying this submission. */
   submissionId?: string;
   createdAt?: string;
+  attribution?: LeadAttribution;
 };
 
 export type GhlSyncResult = {
@@ -30,6 +33,7 @@ export type GhlSyncResult = {
    * a delivered lead, exactly as it did before fields existed.
    */
   fieldsSynced: boolean;
+  attributionSynced?: boolean;
   contactId?: string;
   noteId?: string;
 };
@@ -96,6 +100,7 @@ function tagsFor(lead: GhlLead, backfill: boolean): string[] {
   const tags = backfill
     ? ["website-backfill"]
     : (process.env.GHL_LEAD_TAGS || "website-lead").split(",").map((tag) => tag.trim()).filter(Boolean);
+  if (!backfill) tags.push("website-lead");
   const source = slugTag(lead.source || "website");
   tags.push((backfill ? "form-backfill-" : "form-") + (source || "website"));
   return [...new Set(tags)];
@@ -123,7 +128,9 @@ function contactPayload(lead: GhlLead): Record<string, unknown> {
   if (lead.phone?.trim()) payload.phone = lead.phone.trim();
   if (lead.company?.trim()) payload.companyName = lead.company.trim();
   if (lead.website?.trim()) payload.website = lead.website.trim();
-  if (process.env.GHL_ASSIGNED_USER_ID?.trim()) payload.assignedTo = process.env.GHL_ASSIGNED_USER_ID.trim();
+  // PPC Guru assigns unowned contacts in HighLevel. A repeated website
+  // submission must never overwrite an existing salesperson.
+  if (payload.locationId !== PPC_LOCATION && process.env.GHL_ASSIGNED_USER_ID?.trim()) payload.assignedTo = process.env.GHL_ASSIGNED_USER_ID.trim();
   // Custom fields are NOT sent here on purpose. They are applied in a separate
   // update after the contact exists (see syncCustomFields), so a field the
   // location rejects can never take the whole contact down with it — the lead
@@ -302,7 +309,7 @@ async function syncCustomFields(contactId: string, lead: GhlLead): Promise<boole
   const path = "/contacts/" + encodeURIComponent(contactId);
   for (const key of ["field_value", "fieldValue"] as const) {
     const result = await request(path, "PUT", {
-      customFields: values.map((entry) => ({ id: entry.id, [key]: entry.value })),
+      customFields: values.map((entry) => ({ ...ghlCustomFieldReference(entry.id), [key]: entry.value })),
     }, true);
     if (result.ok) return true;
     // Only a schema complaint is worth re-trying with the other spelling.
@@ -313,6 +320,65 @@ async function syncCustomFields(contactId: string, lead: GhlLead): Promise<boole
   }
   warn("custom field update", 422);
   return false;
+}
+
+/** Verified PPC Guru custom field IDs, scoped to this one subaccount. */
+const PPC_LOCATION = "sysCvxGsTZmg5a2Z4aZi";
+const CONTACT_FIELDS = {
+  platform: "1XCnZF2PZLqlA65lQol9",
+  budget: "vlbycGDS1xoKavh9TkEq",
+  campaign: "iRmP0XdOqrHLd5ZY1hpp",
+  medium: "Ja7gILhtnjhklXVL4DAf",
+  source: "BpIFMDqZWyWjydO8ZgEE",
+  landing: "x0jOsThTktImmYtsVJfJ",
+  gclid: "sCjrwnzsjQTHXdUuPbP6",
+  gbraid: "W4fiFdQDDxtniCvfXF6v",
+  wbraid: "PWU7JuxMjxic13F5omMu",
+};
+const BUDGET_RANGES: Record<string, string> = {
+  "Under $1,000": "Under CAD $1,000",
+  "$1,000 – $2,000": "CAD $1,000–$1,999",
+  "$2,000 – $5,000": "CAD $2,000–$4,999",
+  "$5,000 – $10,000": "CAD $5,000–$9,999",
+  "$10,000+": "CAD $10,000+",
+};
+
+/** The source is the acquisition channel, not the service a prospect selected. */
+async function syncAttribution(contactId: string, lead: GhlLead): Promise<boolean> {
+  const last = lead.attribution?.last;
+  const googleClick = Boolean(last?.gclid || last?.gbraid || last?.wbraid);
+  const source = last?.utm_source?.toLowerCase();
+  const origin = googleClick || source === "google" || /(^|\.)google\.(ca|com)$/.test(last?.referrer || "")
+    ? "Google" : /^(meta|facebook|instagram|fb|ig)$/.test(source || "") ? "Meta" : "Website";
+  // Only map compatible ranges. An older "Under $2,500" bucket cannot be
+  // truthfully assigned to one of the narrower options. Preserve the note.
+  const range = lead.budget?.replace(/ \/ month \(ad budget\)$/, "").replace(/\s*–\s*/g, " – ");
+  const values = {
+    [CONTACT_FIELDS.platform]: origin,
+    [CONTACT_FIELDS.budget]: range && Object.hasOwn(BUDGET_RANGES, range) ? BUDGET_RANGES[range] : undefined,
+    [CONTACT_FIELDS.source]: last?.utm_source || (googleClick ? "google" : undefined),
+    [CONTACT_FIELDS.medium]: last?.utm_medium || (googleClick ? "cpc" : undefined),
+    [CONTACT_FIELDS.campaign]: last?.utm_campaign || last?.gad_campaignid,
+    [CONTACT_FIELDS.landing]: last?.path ? "https://ppcguru.ca" + last.path : undefined,
+  };
+  const path = "/contacts/" + encodeURIComponent(contactId);
+  const write = async (fields: Record<string, string | undefined>) => {
+    const customFields = Object.entries(fields).filter(([, value]) => value !== undefined)
+      .map(([key, fieldValue]) => ({ ...ghlCustomFieldReference(key), fieldValue }));
+    if (!customFields.length) return true;
+    const saved = await request(path, "PUT", { customFields }, true);
+    if (!saved.ok) warn("website attribution", saved.status);
+    return saved.ok;
+  };
+  const marketing = await write(values);
+  // Never pair a new braid with a previous click. Historical fields alone do
+  // not prove a particular submission originated from a Google ad.
+  const ids = !googleClick || await write({
+    [CONTACT_FIELDS.gclid]: last?.gclid || "",
+    [CONTACT_FIELDS.gbraid]: last?.gbraid || "",
+    [CONTACT_FIELDS.wbraid]: last?.wbraid || "",
+  });
+  return marketing && ids;
 }
 
 function markerFor(lead: GhlLead): string | undefined {
@@ -332,6 +398,8 @@ function noteBodyFor(lead: GhlLead): string {
     lead.website ? "Website: " + lead.website : undefined,
     lead.service ? "Interested in: " + lead.service : undefined,
     lead.budget ? "Budget: " + lead.budget : undefined,
+    lead.attribution ? "First touch: " + JSON.stringify(lead.attribution.first) : undefined,
+    lead.attribution ? "Submission touch: " + JSON.stringify(lead.attribution.last) : undefined,
     lead.message ? "Message:\n" + lead.message : undefined,
   ].filter(Boolean).join("\n");
 }
@@ -383,7 +451,10 @@ export async function syncLeadToGhl(lead: GhlLead, options: { backfill?: boolean
     result.contactId = contactId;
     // Budget / services / message onto the contact itself. Best-effort and
     // deliberately after the upsert: the lead is already safe at this point.
-    result.fieldsSynced = await syncCustomFields(contactId, lead);
+    result.fieldsSynced = await syncCustomFields(contactId, lead).catch(() => false);
+    if (!options.backfill && process.env.GHL_LOCATION_ID?.trim() === PPC_LOCATION) {
+      result.attributionSynced = await syncAttribution(contactId, lead).catch(() => false);
+    }
     const note = await syncNote(contactId, lead);
     result.noteSynced = note.ok;
     result.noteId = note.noteId;
@@ -407,4 +478,3 @@ export async function syncLeadToGhl(lead: GhlLead, options: { backfill?: boolean
 export async function sendLeadToGhl(lead: GhlLead): Promise<boolean> {
   return (await syncLeadToGhl(lead)).ok;
 }
-

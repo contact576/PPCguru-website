@@ -11,6 +11,7 @@
 import { scoreSubmission } from "../lib/spam-filter.ts";
 
 const now = Date.now();
+const autofill = String(now - 300);
 const human = String(now - 45_000); // filled over 45 seconds
 
 const cases: Array<[string, boolean, Parameters<typeof scoreSubmission>[0]]> = [
@@ -22,12 +23,26 @@ const cases: Array<[string, boolean, Parameters<typeof scoreSubmission>[0]]> = [
   ["real: outlook + numbers in email", false, { name: "Jen Okafor", email: "jenokafor88@outlook.com", phone: "289-555-0110", message: "Can you look at our account?", renderedAt: human }],
   ["real: no renderedAt (cached page)", false, { name: "Chris Bell", email: "chris@bellmoving.ca", message: "Interested in the free audit please." }],
 
+  // The paid search forms pass business + city as one message. Simulate a phone autofill.
+  ["real: fast Toronto launch form", false, { name: "Jon Lam", email: "jon@example.org", message: "Lake Heating Toronto", renderedAt: autofill }],
+  ["real: Essex, Ontario", false, { name: "Chris Bell", email: "chris@example.org", message: "Bell Plumbing Essex", renderedAt: human }],
+  ["real: fast Sussex, New Brunswick", false, { name: "Alex", email: "alex@example.org", message: "Heating Co Sussex", renderedAt: autofill }],
+  ["real: fast Essex domain and Sussex name", false, { name: "Evelyn Sussex", website: "https://essexplumbing.ca", message: "Essex Plumbing", renderedAt: autofill }],
+  ["real: fast non-Latin name", false, { name: "陳文", email: "chen@example.org", message: "Dentistry Toronto", renderedAt: autofill }],
+  ["real: Judith, a specialist", false, { name: "Judith", email: "judith@example.org", message: "Skin Specialist London", renderedAt: autofill }],
+  ["real: fast short enquiry", false, { name: "John Smith", email: "john@example.com", message: "Great website! Contact me.", renderedAt: autofill }],
+
   // ── Spam that MUST be blocked ───────────────────────────────────────────
   ["spam: SEO backlink pitch", true, { name: "Rahul", email: "seoexpert4529@gmail.com", message: "I came across your website and noticed your website is not ranking. We offer seo services and quality backlink packages to get you on the first page of google.", renderedAt: human }],
   ["spam: link drop", true, { name: "buy now", email: "x@mailinator.com", message: "check http://a.co and http://b.co and www.c.co", renderedAt: human }],
   ["spam: URL in name", true, { name: "https://cheap-pills.ru", email: "a@b.com", message: "hello", renderedAt: human }],
   ["spam: casino", true, { name: "Agen Slot", email: "slot@x.com", message: "judi bola slot online terpercaya", renderedAt: human }],
-  ["spam: instant submit (bot speed)", true, { name: "John Smith", email: "john@example.com", message: "Great website! Contact me.", renderedAt: String(now - 300) }],
+  ["spam: fast disposable email", true, { name: "John Smith", email: "john@mailinator.com", message: "Great website! Contact me.", renderedAt: autofill }],
+  ["spam: stand-alone explicit term", true, { name: "Jon", message: "Essex - SEX! Click now", renderedAt: human }],
+  ["spam: pills domain", true, { name: "Sam", website: "https://buy-cialis.example", renderedAt: human }],
+  ["spam: gambling term", true, { name: "Sam", message: "JUDI", renderedAt: human }],
+  ["spam: fast link drop in Sussex", true, { name: "Sam", message: "Sussex https://a.example https://b.example https://c.example", renderedAt: autofill }],
+  ["spam: casino domain", true, { name: "Sam", website: "https://onlinecasino.example", renderedAt: human }],
   ["spam: BBCode", true, { name: "Viktor", email: "v@mail.ru", message: "[url=http://x.ru]click[/url]", renderedAt: human }],
   ["spam: cyrillic + pitch", true, { name: "Алексей Петров", email: "temp@yopmail.com", message: "we are a leading offshore outsourcing company, hire developers cheap", renderedAt: human }],
   ["spam: keyboard mash + disposable", true, { name: "asdfghjkl", email: "zzz@guerrillamail.com", message: "test test", renderedAt: human }],

@@ -7,8 +7,6 @@ import Link from "next/link";
  * Lightweight cookie/consent notice. Shows once until a choice is stored in
  * localStorage. Bottom-left compact card so it never collides with the
  * bottom-right floating CTA / offer pop-up. Reduced-motion safe (no animation).
- * Analytics hooks (lib/analytics) stay no-ops until a key is added — this records
- * intent so consent is captured before any tracking is wired.
  */
 const KEY = "ppcg_cookie_consent";
 
@@ -17,7 +15,8 @@ export function CookieConsent() {
 
   useEffect(() => {
     try {
-      if (!localStorage.getItem(KEY)) setShow(true);
+      const choice = localStorage.getItem(KEY);
+      if (choice !== "accepted" && choice !== "declined") setShow(true);
     } catch {
       /* localStorage unavailable — don't block the page */
     }
@@ -47,7 +46,7 @@ export function CookieConsent() {
       }}
     >
       <p style={{ fontSize: 13, lineHeight: 1.55, color: "#3a3c30" }}>
-        We use cookies to run this site and understand traffic. See our{" "}
+        Accept analytics and ad measurement? We use cookies and share ad clicks and hashed contact details with ad platforms to measure enquiries. You can decline and still contact us. See our{" "}
         <Link href="/privacy" style={{ color: "#5d6b1a", textDecoration: "underline" }}>Privacy Policy</Link>.
       </p>
       <div style={{ display: "flex", gap: 9, marginTop: 14 }}>

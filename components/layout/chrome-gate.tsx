@@ -11,6 +11,7 @@ export function ChromeGate({ children }: { children: React.ReactNode }) {
   if (pathname === "/seo-visibility" || pathname.startsWith("/seo-visibility/")) return null;
   if (pathname === "/gta-marketing-agency" || pathname.startsWith("/gta-marketing-agency/")) return null;
   if (pathname === "/google-ads-and-meta-ads" || pathname.startsWith("/google-ads-and-meta-ads/")) return null;
+  if (pathname === "/google-ads-management-canada" || pathname === "/meta-ads-management-canada") return null;
   // The agency overview has its own compact navigation and contact footer.
   if (pathname === "/overview") return null;
   return <>{children}</>;

@@ -9,9 +9,8 @@ import type { ConversionContext } from "@/lib/conversion-context";
  * goes through (contact, pop-up/tools, homepage audit, /100-leads, /seo-visibility),
  * so there is no per-form wiring.
  *
- * The browser Pixel (components/analytics/third-party.tsx) sends PageView; the
- * Lead is sent from HERE only, so there is nothing to double-count and no
- * browser/server event_id dedupe to keep in sync. Match quality comes from the
+ * A matching confirmed browser Lead must use this same event_id so Meta
+ * can deduplicate the pair. Match quality comes from the
  * Pixel's own _fbp/_fbc cookies plus hashed email/phone/name, IP and user-agent.
  *
  * Env:
@@ -20,7 +19,7 @@ import type { ConversionContext } from "@/lib/conversion-context";
  *   NEXT_PUBLIC_META_PIXEL_ID  dataset id (defaults to "PPC Pixels")
  *   META_CAPI_TEST_CODE     optional; routes events to Events Manager → Test events
  *
- * Never throws; no-op without a token or when the visitor declined cookies.
+ * Never throws; no-op without a token or without affirmative consent.
  */
 
 const GRAPH_VERSION = process.env.META_GRAPH_VERSION || "v23.0";
@@ -47,7 +46,7 @@ export type MetaLead = {
 };
 
 export async function sendMetaLead(lead: MetaLead, ctx: ConversionContext): Promise<boolean> {
-  if (!metaCapiConfigured() || ctx.declined) return false;
+  if (!metaCapiConfigured() || ctx.accepted !== true) return false;
 
   const [first, ...rest] = (lead.name || "").trim().toLowerCase().split(/\s+/);
   const last = rest.pop();
@@ -86,12 +85,15 @@ export async function sendMetaLead(lead: MetaLead, ctx: ConversionContext): Prom
       { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(5000) },
     );
     if (!res.ok) {
-      console.error(`[meta-capi] ${res.status}:`, (await res.text()).slice(0, 300));
+      console.error(`[meta-capi] Delivery rejected, HTTP ${res.status}`);
       return false;
     }
-    return true;
-  } catch (err) {
-    console.error("[meta-capi] failed:", err instanceof Error ? err.message : err);
+    const result = await res.json() as { events_received?: number };
+    if (result.events_received === 1) return true;
+    console.warn("[meta-capi] Lead acceptance was not confirmed.");
+    return false;
+  } catch {
+    console.error("[meta-capi] Delivery failed.");
     return false;
   }
 }

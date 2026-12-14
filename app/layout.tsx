@@ -10,7 +10,7 @@ import { FloatingCta } from "@/components/shared/floating-cta";
 import { OfferPopup } from "@/components/shared/offer-popup";
 import { CookieConsent } from "@/components/shared/cookie-consent";
 import { VisitorTracker } from "@/components/analytics/tracker";
-import { AnalyticsScripts, GtmNoScript, ConsentSignal } from "@/components/analytics/third-party";
+import { AnalyticsScripts } from "@/components/analytics/third-party";
 import { CursorGlow } from "@/components/ui/cursor-glow";
 import { SiteGraphJsonLd } from "@/components/seo/json-ld";
 import { ChromeGate } from "@/components/layout/chrome-gate";
@@ -93,8 +93,6 @@ export default function RootLayout({
         <AnalyticsScripts />
       </head>
       <body className="min-h-screen antialiased">
-        {/* GTM noscript must be the first thing in <body>. */}
-        <GtmNoScript />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-[var(--color-ink)] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[var(--color-lime)]">Skip to content</a>
         <SiteGraphJsonLd />
         <CursorGlow />
@@ -111,8 +109,6 @@ export default function RootLayout({
           <OfferPopup />
           <CookieConsent />
           <VisitorTracker />
-          {/* Applies a "Decline" choice to GTM (Consent Mode v2) + Clarity. */}
-          <ConsentSignal />
           {/*
             PRE-LAUNCH VERIFICATION CHECKLIST (search the codebase for "[VERIFY]"):
             [ ] Real phone number + WhatsApp (siteConfig.contact) — currently blank, shows "Book a call"
@@ -122,8 +118,7 @@ export default function RootLayout({
             [ ] Review rating + count (none published yet; no Review schema until real)
             [ ] Replace representative case studies & testimonials with approved, real ones
             [ ] Pricing ranges & free-website-audit scope; no-long-term-contract policy
-            [x] GTM (GTM-NRX9BRWF) + Microsoft Clarity (xpxkvrbt7j) live sitewide — see
-                components/analytics/third-party.tsx. GA4 / Meta Pixel now belong INSIDE GTM, not in code.
+            [x] GTM, Clarity, Meta and OpenAI wait for opt-in in components/analytics/third-party.tsx.
             [ ] CRM/email wiring for forms (app/contact/actions.ts, offer popup)
             [ ] Privacy / Terms reviewed by counsel; verify schema validity
           */}

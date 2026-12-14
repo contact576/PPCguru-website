@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { sendEvent, trackBusinessPhoneClick, trackLead, trackPageViewed } from "@/lib/analytics";
+import { rememberTouch } from "@/lib/lead-attribution";
+import { consentState, sendEvent, trackBusinessPhoneClick, trackLead, trackPageViewed } from "@/lib/analytics";
 import { GTA_LANDING_THANK_YOU_PATH } from "@/lib/data/landing-gta";
 import { GOOGLE_META_LANDING_THANK_YOU_PATH } from "@/lib/data/landing-google-meta";
 import { LANDING_THANK_YOU_PATH } from "@/lib/data/landing-100-leads";
@@ -23,15 +24,25 @@ export function VisitorTracker() {
 
   // Pageview on first load + every client navigation.
   useEffect(() => {
+    rememberTouch(consentState(), firstLoad.current);
+    let previous = consentState();
+    const updateConsent = () => {
+      const next = consentState();
+      rememberTouch(next, true);
+      if (next === "accepted" && previous !== next) sendEvent("pageview", { path: pathname });
+      previous = next;
+    };
+    window.addEventListener("ppcg:consent", updateConsent);
     sendEvent("pageview", { path: pathname });
     // Meta + OpenAI pixels: their base code already tracked the first load.
     if (firstLoad.current) firstLoad.current = false;
-    else {
+    else if (consentState() === "accepted") {
       (window as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "PageView");
       trackPageViewed(pathname);
     }
     // Paid landing funnels use ConfirmedLandingConversion with a server receipt.
     if (pathname.endsWith("/thank-you") && pathname !== LANDING_THANK_YOU_PATH && pathname !== GTA_LANDING_THANK_YOU_PATH && pathname !== GOOGLE_META_LANDING_THANK_YOU_PATH) trackLead({ requireId: true });
+    return () => window.removeEventListener("ppcg:consent", updateConsent);
   }, [pathname]);
 
   // Delegated click capture across the whole document.

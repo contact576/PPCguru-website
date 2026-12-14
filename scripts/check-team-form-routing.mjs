@@ -42,7 +42,8 @@ const hundred = load("lib/data/landing-100-leads.ts", { "@/lib/landing-lead-fiel
 const gta = load("lib/data/landing-gta.ts");
 const googleMeta = load("lib/data/landing-google-meta.ts");
 const seo = load("lib/data/landing-seo.ts");
-const conversion = load("lib/conversion-context.ts");
+const touch = load("lib/lead-attribution.ts");
+const conversion = load("lib/conversion-context.ts", { "@/lib/lead-attribution": touch });
 class Redirect extends Error {
   constructor(url) { super(url); this.url = url; }
 }
@@ -90,7 +91,7 @@ function formFor(route) {
   return form;
 }
 
-function harness(route, stored) {
+function harness(route, stored, accepted = true) {
   const calls = { store: [], landing: [], identify: [], mail: [], autoresponder: [], crm: [], meta: [], openai: [], receipt: [] };
   const jobs = [];
   const spy = (name, result) => async (...args) => {
@@ -109,6 +110,8 @@ function harness(route, stored) {
     "next/navigation": { redirect: (url) => { throw new Redirect(url); } },
     "next/server": { after: (job) => jobs.push(job) },
     "@/lib/data/form-options": options,
+    "@/lib/lead-offer-funnel": load("lib/lead-offer-funnel.ts"),
+    "@/lib/tracking": { saveVisitorEvent: async () => true },
     "@/lib/landing-lead-fields": fields,
     "@/lib/data/landing-100-leads": hundred,
     "@/lib/data/landing-gta": gta,
@@ -132,8 +135,8 @@ function harness(route, stored) {
     "@/lib/meta-capi": { sendMetaLead: spy("meta", true) },
     "@/lib/openai-capi": { sendOpenAiLead: spy("openai", true) },
     "@/lib/conversion-context": {
-      cleanEventId: conversion.cleanEventId,
-      readConversionContext: async () => ({ declined: false, sourceUrl: "https://example.invalid/form" }),
+      ...conversion,
+      readConversionContext: async () => ({ accepted, sourceUrl: "https://example.invalid/form" }),
     },
   };
   imports["@/lib/google-meta-submission"] = load("lib/google-meta-submission.ts", { ...imports, "node:crypto": require("node:crypto") });
@@ -147,6 +150,23 @@ function harness(route, stored) {
 }
 
 for (const route of routes) {
+  const privateRun = harness(route, true, false);
+  if (route.thankYou) {
+    await assert.rejects(privateRun.run(), (error) => error instanceof Redirect && error.url.split("?")[0] === route.thankYou);
+  } else {
+    const result = await privateRun.run();
+    assert.equal(result.ok, true);
+    assert.equal(result.eventId, undefined);
+  }
+  await privateRun.flush();
+  for (const key of ["store", "crm", "mail", "autoresponder"]) assert.equal(privateRun.calls[key].length, 1, key);
+  for (const key of ["identify", "meta", "openai"]) assert.equal(privateRun.calls[key].length, 0, key);
+  assert.doesNotMatch(JSON.stringify(privateRun.calls), /offline-campaign/);
+  assert.equal(privateRun.calls.crm[0][0].attribution, undefined);
+  assert.deepEqual(privateRun.calls.mail[0][0].to, EXPECTED_RECIPIENTS);
+  checks++;
+  console.log("PASS " + route.label + " delivers without measurement permission");
+
   for (const stored of [true, false]) {
     const h = harness(route, stored);
     if (route.thankYou) {
