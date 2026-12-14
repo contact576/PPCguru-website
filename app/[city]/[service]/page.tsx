@@ -89,7 +89,7 @@ export default async function LocationServicePage({ params }: { params: Promise<
 
       <PageHero
         eyebrow={`${c.name}, ${c.region}`}
-        title={<>{s.name} in <span className="text-gradient">{c.name}</span></>}
+        title={<>{city === "vaughan" && service === "google-ads" ? "Google Ads Agency" : s.name} in <span className="text-gradient">{c.name}</span></>}
         intro={localContent?.heroIntro ?? `We help ${c.name} service businesses ${s.verb} that turn into qualified leads and booked jobs. ${c.context}`}
         breadcrumbs={crumbs}
         accent={getAccent(service)}
