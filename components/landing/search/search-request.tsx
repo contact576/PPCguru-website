@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, CircleCheck, X } from "lucide-react";
 import { submitSearchLead, type SearchLeadState } from "@/app/actions/search-lead";
 import { ConfirmedSearchConversion } from "@/components/landing/confirmed-search-conversion";
@@ -22,7 +22,7 @@ const fields = [
 ] as const;
 
 
-export function SearchRequest({ platform }: { platform: "google" | "meta" }) {
+export function SearchRequest({ platform, launchNote }: { platform: "google" | "meta"; launchNote?: ReactNode }) {
   const [stage, setStage] = useState<Stage | null>(null);
   const [values, setValues] = useState({ company: "", city: "", name: "", email: "", phone: "", budget: "" });
   const [attempt, setAttempt] = useState(0);
@@ -105,7 +105,8 @@ export function SearchRequest({ platform }: { platform: "google" | "meta" }) {
         <>
           <p className={styles.label}>100% free · No obligation</p>
           <h2 id="request-title" data-request-title="" tabIndex={-1}>Free {service} {offer}</h2>
-          <p className={styles.explain} data-request-hint="">{stage === "existing" ? "Get three priority fixes and a tracking check." : "See what to test first and how much to budget."}</p>
+          {launchNote && <div data-launch-credit="" hidden={stage !== "launch"}>{launchNote}</div>}
+          <p className={styles.explain} data-request-hint="" hidden={Boolean(launchNote) && stage === "launch"}>{stage === "existing" ? "Get three priority fixes and a tracking check." : "See what to test first and how much to budget."}</p>
           <form action={submit} aria-busy={pending} onSubmit={(event) => {
             if (pending || verify || !stage) event.preventDefault();
           }}>

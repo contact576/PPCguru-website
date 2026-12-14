@@ -336,6 +336,68 @@
   .fields label:nth-last-child(-n+2){grid-column:1/-1}
   .request .label{font-size:9px}
 }
+/* Credit is a secondary launch benefit. Keep the audit and launch actions above it. */
+.credit {
+  max-width:540px;
+  text-align:left;
+  margin-top:22px;
+  border:1px solid #d4ff793d;
+  border-radius:18px;
+  background:linear-gradient(115deg,#ceff3912,transparent 75%),#121b19;
+  position:relative;
+}
+.credit summary {
+  list-style:none;display:grid;gap:5px;
+  padding:17px 20px;border-radius:inherit;
+}
+.credit summary::-webkit-details-marker {display:none}
+.creditLabel,.creditToggle,.creditLinks {display:flex;align-items:center;gap:7px}
+.creditLabel {
+  color:#c7d4c6;text-transform:uppercase;letter-spacing:.07em;
+  font:600 11px/1.35 var(--font-jetbrains),monospace;
+}
+.creditLabel svg {color:var(--lime);transform:rotate(-12deg);flex:none}
+.credit summary strong {font:700 clamp(19px,1.7vw,24px)/1.14 var(--type);letter-spacing:-.033em;text-wrap:balance}
+.credit summary strong span,.creditToggle,.creditBody td+td {color:var(--lime)}
+.creditSpend,.creditBody {color:#d7ded7;font-size:14px;line-height:1.45}
+.creditSpend {max-width:56ch;text-wrap:pretty}
+.creditToggle {font:650 14px/1.25 var(--type);margin-top:3px;width:fit-content}
+.creditToggle svg {transition:transform .22s}
+.credit[open] .creditToggle svg {transform:rotate(180deg)}
+.credit:not([open]) .creditToggle span:nth-child(2),.credit[open] .creditToggle span:first-child {display:none}
+.credit summary:hover .creditToggle {text-decoration:underline;text-underline-offset:3px}
+.creditBody {margin:0 20px;border-top:1px dashed #fff3;padding:15px 0 19px}
+.creditBody p+p {margin-top:9px}
+.creditBody b {color:white}
+.creditBody table {width:100%;margin:12px 0 16px;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.creditBody :is(th,td) {padding:6px 0;border-bottom:1px solid #ffffff19}
+.creditBody th {color:#becac4;font-size:13px;font-weight:550}
+.creditBody td {color:white;font-weight:600}
+.creditBody :is(th,td):last-child {text-align:right}
+.creditLinks {gap:18px;margin:12px 0 16px;flex-wrap:wrap}
+.creditLinks a,.creditNote a {text-decoration:underline;text-underline-offset:3px}
+.creditBody .primary {font-size:16px;min-height:48px;padding:12px 19px}
+.request:has([data-launch-credit]:not([hidden])) h2 {text-wrap:balance}
+.creditNote {margin-top:12px;border-left:3px solid #8aac2c;padding:10px 13px;background:#f4f9e8;border-radius:0 10px 10px 0;font-size:14px;line-height:1.4;color:#38433b}
+.creditNote strong {font:700 16px/1.25 var(--type);color:var(--ink);letter-spacing:-.015em}
+.creditNote p {margin-top:4px}
+.request:has([data-launch-credit]:not([hidden])) .fields {margin-top:14px}
+@media(max-width:920px) {
+  .credit {margin:18px auto 0;max-width:500px}
+}
+@media(max-width:520px) {
+  .credit {border-radius:14px}
+  .credit summary {padding:13px 15px;gap:4px}
+  .credit summary strong {font-size:clamp(17px,4.9vw,21px)}
+  .creditLabel {font-size:clamp(9px,2.55vw,11px);letter-spacing:.04em}
+  .creditSpend {font-size:13px}
+  .creditBody {margin:0 15px}
+  .creditBody .primary {width:100%;font-size:15px;padding-inline:10px;gap:7px}
+  .creditNote {font-size:13px;padding:9px 11px}
+  .creditNote strong {font-size:15px}
+  .request:has([data-launch-credit]:not([hidden])) {padding-block:21px}
+  .request:has([data-launch-credit]:not([hidden])) h2 {margin:15px 0 8px;font-size:28px}
+}
 @media(prefers-reduced-motion:reduce){
   .page *,.page *:before,.page *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }

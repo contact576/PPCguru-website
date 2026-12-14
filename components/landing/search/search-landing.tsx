@@ -7,6 +7,7 @@ import { GOOGLE_PARTNER_PROFILE_URL, META_PARTNER_URL } from "@/lib/data/certifi
 import { logoName } from "@/lib/data/landing-100-leads";
 import { siteConfig } from "@/lib/site-config";
 import { SearchRequest } from "./search-request";
+import { GoogleCreditOffers, GoogleLaunchNote } from "./google-credit";
 import styles from "./search.module.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--search-display", display: "swap" });
@@ -30,7 +31,7 @@ const google = {
   reports: googleAdsReports.filter(r => r.src.endsWith("-01.webp")),
   reviewers: ["Hunter Harris", "Niyati Gandhi", "Bhavani Darpan"],
   audit: ["Three fixes ranked by priority", "Searches to exclude from your campaign", "A check of your call and form tracking"],
-  launch: ["Buyer searches and keywords to avoid", "A service area and starting budget", "A plan to track calls and enquiries"],
+  launch: ["Buyer searches and keywords to avoid", "A service area and starting budget", "A plan to track calls and enquiries", "A Google Ads credit eligibility check"],
   management: "We build campaigns around the services you want to sell. We review search terms, adjust bids and compare calls and forms with your sales team’s feedback.",
   specific: ["Can you review my current agency’s work?", "Yes. We can review a campaign together before you make any changes. We’ll explain what to keep, what to change and where we need more evidence."],
 };
@@ -106,7 +107,8 @@ export function SearchLanding({ platform }: { platform: "google" | "meta" }) {
               <h1>Get better leads<br/>from <em>{copy.name}.</em></h1>
               <p className={styles.summary}>{copy.summary}</p>
               <OfferButtons platform={platform}/>
-              <p className={styles.noRisk}><Check size={15} aria-hidden/>100% free <i/> No obligation <i/> No credit card</p>
+              <p className={styles.noRisk}><Check size={15} aria-hidden/>{platform === "google" ? "Free review" : "100% free"} <i/> No obligation <i/> No credit card</p>
+              {platform === "google" && <GoogleCreditOffers />}
             </div>
             <div className={styles.showcase}>
               <Waves/>
@@ -229,7 +231,7 @@ export function SearchLanding({ platform }: { platform: "google" | "meta" }) {
           <button type="button" data-shift="1" aria-label="Next report"><ChevronRight aria-hidden/></button>
         </div>
       </dialog>
-      <SearchRequest platform={platform} />
+      <SearchRequest platform={platform} launchNote={platform === "google" ? <GoogleLaunchNote /> : null} />
     </div>
   );
 }

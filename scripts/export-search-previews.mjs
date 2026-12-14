@@ -134,6 +134,11 @@ function demoForm(page) {
     const button = e.target.closest("button[data-offer]");
     if (!button) return;
     const audit = button.dataset.offer === "existing";
+    const credit = dialog.querySelector("[data-launch-credit]");
+    if (credit) {
+      credit.hidden = audit;
+      hint.hidden = !audit;
+    }
     const offer = audit ? "account audit" : "launch plan";
     title.textContent = "Free " + name + " " + offer;
     hint.textContent = audit ? "Get three priority fixes and a tracking check." : "See what to test first and how much to budget.";

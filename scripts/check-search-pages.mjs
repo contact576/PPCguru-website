@@ -53,6 +53,36 @@ try {
         return {doc:document.documentElement.scrollWidth,ctas:Math.round(rect("[data-offer=launch]").bottom),logos:Math.round(rect("[data-belt=logos]").top),title:Math.round(rect("h1").height),maxOverflow:[...document.querySelectorAll("h1,h2,h3,p,summary,button[data-offer]")].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.innerText.slice(0,30))};
       });
       await shot('hero');
+      const credit = page.locator('#google-ads-credit');
+      assert.equal(await credit.count(),platform==='google'?1:0);
+      if (platform === 'google') {
+        const summary = credit.locator('summary');
+        await summary.click();
+        const rows = await credit.locator('tbody tr').evaluateAll(list => list.map(r =>
+          [...r.cells].map(c=>c.innerText.trim())));
+        assert.deepEqual(rows,[
+          ['CA$520','CA$520'],['CA$700','CA$640'],['CA$1,350','CA$925'],
+          ['CA$2,800','CA$1,650'],['CA$3,900','CA$2,200'],['CA$7,200','CA$3,600'],['CA$8,500','CA$4,000'],
+        ]);
+        const terms = await credit.innerText();
+        assert(terms.includes('20 days') && terms.includes('60 days') && terms.includes('future'));
+        assert(await credit.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+        if (interactive) await credit.screenshot({path:path.join(out,platform+"-"+width+"-credits.png")});
+        await credit.locator('button[data-offer=launch]').click();
+        const note = page.locator('#lead-dialog[open] [data-launch-credit]');
+        await note.waitFor({state:'visible'});
+        const copy = await note.innerText();
+        for (const s of ['CA$4,000','CA$8,500','60 days','20 days','CA$520']) assert(copy.includes(s),s);
+        assert(await note.evaluate(el=>el.closest('dialog').scrollWidth<=el.closest('dialog').clientWidth+1));
+        if (!offline) assert.equal(await page.locator('#lead-dialog [name=stage]').inputValue(),'launch');
+        await page.evaluate(()=>Promise.allSettled(document.getAnimations().filter(a=>a.effect.getTiming().iterations===1).map(a=>a.finished)));
+        if(interactive || width===320) await shot('launch-credit');
+        await page.keyboard.press('Escape');
+        await note.waitFor({state:'hidden'});
+        await summary.click();
+        await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+        metrics.creditTiers = rows.length;
+      }
       if (width===390||width===1440) {
         await page.locator('[data-view-report="0"]').first().click();
         const viewer=page.locator("[data-lightbox]");
@@ -72,6 +102,7 @@ try {
           await dialog.waitFor({state:'visible'});
           if(!offline) await page.waitForFunction(s=>document.querySelector('#lead-dialog input[name="stage"]').value===s,stage);
           if(!offline) assert.equal(await dialog.locator("input[required]").count(),4);
+          assert.equal(await dialog.locator('[data-launch-credit]').isVisible(),platform==='google' && stage==='launch');
           assert(await dialog.locator('[data-request-title]').innerText().then(t=>t.includes(stage==='launch'?'launch plan':'account audit')));
           if(offline){
             assert(await dialog.locator('[data-preview-cta]').isDisabled());
