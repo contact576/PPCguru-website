@@ -71,6 +71,8 @@ Two businesses in the same city, same budget, can get wildly different results. 
 - **Geography.** Bidding across the entire GTA when you only service Vaughan and north is paying for clicks you can never close.
 - **Tracking.** If you are not tracking calls and form fills as conversions, Google is optimizing blind - and so are you.
 
+If Vaughan is part of your service area, see how PPC Guru approaches [Google Ads management in Vaughan](/vaughan/google-ads).
+
 ## The cost most owners forget
 
 The ad budget is not the whole bill. You also have:
