@@ -36,6 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 (function(c,l,a,r,i){
 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 c.__ppcgAfterLoad(function(){
+if(c.location.pathname.replace(/\\/$/,"")==="/ads-audit")c.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});
 var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);});
 })(window,document,"clarity","script","${CLARITY_ID}");
@@ -72,7 +73,10 @@ function update(){
   function gtag(){w.dataLayer.push(arguments);}
   gtag("consent",started?"update":"default",{ad_storage:status,ad_user_data:status,ad_personalization:status,analytics_storage:status});
   if(!started){started=true;start();return;}
-  if(w.clarity){if(active)w.clarity("consent");else w.clarity("consent",false);}
+  if(w.clarity){
+    if(w.location.pathname.replace(/\\/$/,"")==="/ads-audit")w.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:status});
+    else if(active)w.clarity("consent");else w.clarity("consent",false);
+  }
   if(w.fbq)w.fbq("consent",active?"grant":"revoke");
   if(w.oaiq)w.oaiq("consent",active);
   if(active&&ready)flush();

@@ -103,6 +103,9 @@ function tagsFor(lead: GhlLead, backfill: boolean): string[] {
   if (!backfill) tags.push("website-lead");
   const source = slugTag(lead.source || "website");
   tags.push((backfill ? "form-backfill-" : "form-") + (source || "website"));
+  if (!backfill && lead.source === "landing:ads-audit" && /\butm_source=chatgpt\b/.test(lead.message||"") && /\butm_medium=paid\b/.test(lead.message||"")) {
+    tags.push("ppcg-chatgpt-paid");
+  }
   return [...new Set(tags)];
 }
 
@@ -130,7 +133,7 @@ function contactPayload(lead: GhlLead): Record<string, unknown> {
   if (lead.website?.trim()) payload.website = lead.website.trim();
   // PPC Guru assigns unowned contacts in HighLevel. A repeated website
   // submission must never overwrite an existing salesperson.
-  if (payload.locationId !== PPC_LOCATION && process.env.GHL_ASSIGNED_USER_ID?.trim()) payload.assignedTo = process.env.GHL_ASSIGNED_USER_ID.trim();
+  if (payload.locationId !== PPC_LOCATION && lead.source !== "landing:ads-audit" && process.env.GHL_ASSIGNED_USER_ID?.trim()) payload.assignedTo = process.env.GHL_ASSIGNED_USER_ID.trim();
   // Custom fields are NOT sent here on purpose. They are applied in a separate
   // update after the contact exists (see syncCustomFields), so a field the
   // location rejects can never take the whole contact down with it — the lead
@@ -452,7 +455,7 @@ export async function syncLeadToGhl(lead: GhlLead, options: { backfill?: boolean
     // Budget / services / message onto the contact itself. Best-effort and
     // deliberately after the upsert: the lead is already safe at this point.
     result.fieldsSynced = await syncCustomFields(contactId, lead).catch(() => false);
-    if (!options.backfill && process.env.GHL_LOCATION_ID?.trim() === PPC_LOCATION) {
+    if (!options.backfill && lead.source !== "landing:ads-audit" && process.env.GHL_LOCATION_ID?.trim() === PPC_LOCATION) {
       result.attributionSynced = await syncAttribution(contactId, lead).catch(() => false);
     }
     const note = await syncNote(contactId, lead);
