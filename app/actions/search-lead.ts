@@ -1,7 +1,6 @@
 "use server";
 
 import { z } from "zod";
-import { createHash } from "node:crypto";
 import { BUDGET_OPTIONS } from "@/lib/data/form-options";
 import { isValidLeadPhone, normaliseWebOrSocial } from "@/lib/landing-lead-fields";
 import { verifyTurnstile } from "@/lib/turnstile";
@@ -46,17 +45,7 @@ export async function submitSearchLead(_previous: SearchLeadState, form: FormDat
     return { ok: false, message: "Please check the highlighted fields.", errors };
   }
   const data = parsed.data;
-  // Short-lived release checks. Only the two pre-authorized, non-public
-  // mailboxes can exercise delivery. No phone, reply, identity or conversion.
-  const internal = internalQa(data.email, data.company);
-  const check = internal && Date.now() < Date.parse("2026-12-16T00:00:00Z") &&
-    !data.phone && !data.website && data.company === "PPC Guru QA TEST - DO NOT CONTACT" &&
-    data.name === (data.platform === "google" ? "Google QA Do Not Contact" : "Meta QA Do Not Contact") &&
-    data.stage === (data.platform === "google" ? "existing" : "launch") &&
-    createHash("sha256").update(data.email.toLowerCase()).digest("hex") ===
-      (data.platform === "google" ? "78696d1689fe346b649b5bba2deb8e27a4a605efa6de69a8d8186cea88b24db3" :
-       "6d75e9f2795f57101668578fd4e7e5cd3baa8742eb1ff2209965b5b4377b295a");
-  if (internal && !check) return { ok: false, message: "Internal test held. No lead was sent." };
+  if (internalQa(data.email, data.company)) return { ok: false, message: "Internal test held. No lead was sent." };
   const ip = await clientIpFromHeaders();
   if (!rateLimit("search-lead:" + ip, 5, 10 * 60_000).ok) {
     return { ok: false, message: "Please wait 10 minutes before trying again, or call us directly." };
@@ -69,14 +58,14 @@ export async function submitSearchLead(_previous: SearchLeadState, form: FormDat
   const verdict = scoreSubmission({ name, email, phone, website, renderedAt: data.renderedAt, message: company + " " + city });
   if (verdict.spam) return { ok: false, message: "We couldn't verify your details. Please check them or contact us directly." };
 
-  const ctx = check ? { accepted: false, attribution: undefined } : await readConversionContext(form);
+  const ctx = await readConversionContext(form);
   const eventId = ctx.accepted ? cleanEventId(form.get("event_id")) : undefined;
   const landing = platform + "-ads-management-canada";
   const source = "landing:" + landing + ":" + stage;
   const service = platform === "google" ? "Google Ads" : "Meta Ads";
   const request = stage === "existing" ? "Free account audit" : "Free launch plan";
   const budget = data.budget || "Not sure";
-  const message = [check ? "INTERNAL QA TEST - DO NOT CONTACT OR QUALIFY" : request, ...(check ? [request] : []), "Service area: " + city, "Monthly media budget: " + budget].join("\n");
+  const message = [request, "Service area: " + city, "Monthly media budget: " + budget].join("\n");
   const record = { name, email, phone, company, website, source, service, budget, message };
   const utm = ctx.accepted ? ctx.attribution?.last : undefined;
 
@@ -102,10 +91,10 @@ export async function submitSearchLead(_previous: SearchLeadState, form: FormDat
     }
     const delivery = await deliverLead({
       eventId, attempt, conversionContext: { ...ctx, sourceUrl: "https://ppcguru.ca/" + landing },
-      requireDelivery: true, requireGhl: true, record, leadId, lead: check ? {} : { name, email },
+      requireDelivery: true, requireGhl: true, record, leadId, lead: { name, email },
       notification: {
         replyTo: email,
-        subject: (check ? "[INTERNAL QA - DO NOT CONTACT] " : "") + request + " for " + service + " — " + company,
+        subject: request + " for " + service + " — " + company,
         text: [
           "Receipt: " + leadId, "Source: " + source, "Name: " + name,
           "Business: " + company, "Email: " + email, phone && "Phone: " + phone,

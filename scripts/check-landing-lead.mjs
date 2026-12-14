@@ -112,7 +112,7 @@ function harness(overrides = {}) {
   };
   deps["@/lib/data/form-options"] = load("lib/data/form-options.ts");
   const action = load("app/actions/landing-lead.ts", deps).submitLandingLead;
-  const search = load("app/actions/search-lead.ts", { ...deps, "node:crypto": require("node:crypto") }).submitSearchLead;
+  const search = load("app/actions/search-lead.ts", deps).submitSearchLead;
   return { config, calls, after, search: (form) => search({ ok: false, message: '' }, form), run: (form = validForm()) => action({ ok: false, message: "" }, form), flush: async () => { for (const job of after) await job(); } };
 }
 
