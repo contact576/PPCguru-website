@@ -368,9 +368,9 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "vaughan/google-ads": {
-    metaTitle: "Google Ads Agency Vaughan | PPC Management",
+    metaTitle: "Google Ads Agency in Vaughan",
     metaDescription:
-      "PPC Guru runs Google Ads for Vaughan's big-ticket home services and real estate — financing-forward, portfolio-driven. Free Vaughan PPC audit.",
+      "Need Google Ads management in Vaughan? PPC Guru audits, builds and optimizes campaigns to generate qualified leads. Get a free account audit.",
     metaKeywords: ["Google Ads agency Vaughan", "Vaughan PPC management", "Google Ads services Vaughan", "Woodbridge digital marketing"],
     knowsAbout: [
       "Woodbridge advertising",
