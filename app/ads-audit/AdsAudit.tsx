@@ -108,7 +108,7 @@ export default function AdsAudit({focus}:{focus:Focus}) {
  function next(e:FormEvent<HTMLFormElement>) {
    e.preventDefault();begin();
    if(!channel||!budget){setError(channel?"Choose your ad spend to continue.":budget?"Choose your ad platform to continue.":"Choose your ad platform and spend to continue.");return}
-   if(budget==="under-2500")record("lower_spend");
+
    record("details");change("contact");
  }
  async function submit(e:FormEvent<HTMLFormElement>){
@@ -181,12 +181,12 @@ export default function AdsAudit({focus}:{focus:Focus}) {
          <span>{key!=="both"&&<i className={"lr-icon lr-icon-"+key}><img src={files+(key==="google"?"google-ads-logo.svg":"meta-logo.svg")} alt=""/></i>}{name}</span></label>)}</div>
        </fieldset>
        <fieldset><legend>What did you spend in the last 30 days?</legend>
-        <p className="lr-sub">Ad spend in CAD, excluding agency fees.</p>
+        <p className="lr-sub">CAD, excluding agency fees. No minimum spend.</p>
         <div className="lr-budgets">{Object.entries(spend).map(([key,name])=><label key={key}><input type="radio" name="spend" value={key} checked={budget===key} onChange={()=>{begin();setBudget(key);setError("")}}/><span>{name}</span></label>)}</div>
        </fieldset>
        {error&&<p className="lr-error" role="alert">{error}</p>}
        <button type="submit" className="lr-submit">Get my free audit {arrow}</button>
-       <p className="lr-small">For existing accounts. Best fit at CA$2,500+/month in ad spend.</p>
+       <p className="lr-small">For existing accounts. You keep the written audit.</p>
      </form>}
      {stage==="contact"&&<form onSubmit={submit} onInput={()=>{if(error)setError("")}} method="post" className="lr-fields" data-clarity-mask="true">
        <p className="lr-sub">Step 2 of 2 · {platforms[channel as keyof typeof platforms]} · {spend[budget as keyof typeof spend]}</p>

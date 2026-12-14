@@ -22,7 +22,12 @@ export const angles = {
 } as const;
 export type Focus = keyof typeof angles;
 export const platforms = { google: "Google Ads", meta: "Meta Ads", both: "Both" } as const;
-export const spend = { "under-2500": "Under $2,500", "2500-5000": "$2,500 – $4,999", "5000-10000": "$5,000 – $9,999", "10000-plus": "$10,000+" } as const;
+export const spend = {
+  "under-1000": "Under $1,000",
+  "1000-2500": "$1,000 – $2,499",
+  "2500-5000": "$2,500 – $4,999",
+  "5000-plus": "$5,000+",
+} as const;
 export function focusFor(input: unknown): Focus {
   return typeof input === "string" && Object.hasOwn(angles,input) ? input as Focus : "google";
 }
