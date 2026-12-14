@@ -7,6 +7,7 @@ export function ChromeGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
   // Paid-traffic landing pages carry their own header/footer (components/landing).
+  if (pathname === "/ads-audit") return null;
   if (pathname === "/100-leads" || pathname.startsWith("/100-leads/")) return null;
   if (pathname === "/seo-visibility" || pathname.startsWith("/seo-visibility/")) return null;
   if (pathname === "/gta-marketing-agency" || pathname.startsWith("/gta-marketing-agency/")) return null;

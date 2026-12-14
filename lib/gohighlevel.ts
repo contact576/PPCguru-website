@@ -98,6 +98,9 @@ function tagsFor(lead: GhlLead, backfill: boolean): string[] {
     : (process.env.GHL_LEAD_TAGS || "website-lead").split(",").map((tag) => tag.trim()).filter(Boolean);
   const source = slugTag(lead.source || "website");
   tags.push((backfill ? "form-backfill-" : "form-") + (source || "website"));
+  if (!backfill && lead.source === "landing:ads-audit" && /\butm_source=chatgpt\b/.test(lead.message||"") && /\butm_medium=paid\b/.test(lead.message||"")) {
+    tags.push("ppcg-chatgpt-paid");
+  }
   return [...new Set(tags)];
 }
 
@@ -123,7 +126,8 @@ function contactPayload(lead: GhlLead): Record<string, unknown> {
   if (lead.phone?.trim()) payload.phone = lead.phone.trim();
   if (lead.company?.trim()) payload.companyName = lead.company.trim();
   if (lead.website?.trim()) payload.website = lead.website.trim();
-  if (process.env.GHL_ASSIGNED_USER_ID?.trim()) payload.assignedTo = process.env.GHL_ASSIGNED_USER_ID.trim();
+  // Audit requests use HighLevel's unassigned-only workflow. Preserve existing owners.
+  if (lead.source !== "landing:ads-audit" && process.env.GHL_ASSIGNED_USER_ID?.trim()) payload.assignedTo = process.env.GHL_ASSIGNED_USER_ID.trim();
   // Custom fields are NOT sent here on purpose. They are applied in a separate
   // update after the contact exists (see syncCustomFields), so a field the
   // location rejects can never take the whole contact down with it — the lead
@@ -407,4 +411,3 @@ export async function syncLeadToGhl(lead: GhlLead, options: { backfill?: boolean
 export async function sendLeadToGhl(lead: GhlLead): Promise<boolean> {
   return (await syncLeadToGhl(lead)).ok;
 }
-
