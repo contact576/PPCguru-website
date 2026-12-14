@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { CampaignEvidence } from "./CampaignEvidence";
 import { Logo } from "@/components/shared/logo";
 import { TurnstileField } from "@/components/shared/turnstile-field";
 import { consentState, sendEvent, trackLead, leadEventId } from "@/lib/analytics";
@@ -16,7 +17,6 @@ const reviews = [
   ["Hunter Harris","We're in the home renovation space in Brampton. Shrikaanth restructured our Google Ads campaigns in the first two weeks and the quality of leads improved noticeably after that."],
   ["Amy Ramirez","Shrikaanth rebuilt our Meta ads account from scratch because the previous setup had overlapping audiences and broken tracking. Took him about a week. Things are running cleaner now and we can actually trust the numbers in the reports."],
 ];
-const logos = [["mr-lube.png","Mr. Lube"],["boston-pizza.svg","Boston Pizza"],["gcad-construction.png","GCAD Construction"],["oxford-learning.svg","Oxford Learning"],["century-21-canada.png","Century 21 Canada"],["best-western.svg","Best Western"]];
 const googleProfile = "https://www.google.com/maps/search/?api=1&query=PPC%20Guru&query_place_id=ChIJlfQi4wjL1IkRTPpkOAwOs80";
 const googlePartner = "https://www.google.com/partners/agency?id=1117142019";
 const metaPartner = "https://drive.google.com/drive/folders/1iXDLvUEAtihzXgrjJdIwuXUL-Bs9NQxy?usp=sharing";
@@ -53,7 +53,13 @@ function Testimonial({idx}:{idx:number}) {
  const [author,quote] = reviews[idx];
  return <figure className="lr-test"><blockquote>“{quote}”</blockquote><figcaption><span className="lr-stars" aria-label="5 out of 5 stars">★★★★★</span><b>{author}</b><a href={googleProfile} rel="noopener noreferrer" target="_blank">Google review ↗</a></figcaption></figure>;
 }
-function Guide({meta}:{meta:boolean}){
+function Guide({focus}:{focus:Focus}){
+ if (focus === "agency") return <ol className="lr-checklist">
+   <li><b>What’s worth keeping?</b><p>We’ll flag campaigns and searches already bringing in the right enquiries, so a switch doesn’t undo what works.</p></li>
+   <li><b>Which leads turn into work?</b><p>We’ll compare what Google counts as a conversion with your calls and bookings where records allow.</p></li>
+   <li><b>What would we change first?</b><p>You’ll get a written list of priorities. If you want us to manage the account, we’ll explain our fee and what it covers.</p></li>
+ </ol>;
+ const meta = focus === "meta";
  return <ol className="lr-checklist">
    <li><b>{meta?"Who fills out your form?":"Which clicks are worth buying?"}</b><p>{meta?"We compare the offer in your ads with the questions in your forms and check for low-intent submissions.":"We check actual search terms and service areas for people looking for the wrong job, location or price."}</p></li>
    <li><b>What counts as a lead?</b><p>We look for duplicate conversions, short calls and clicks counted as enquiries. We compare them with booked work where records allow.</p></li>
@@ -216,17 +222,14 @@ export default function AdsAudit({focus}:{focus:Focus}) {
    </section>
    <div className="lr-featured"><Testimonial idx={angle.review}/></div>
   </section>
-  <section className="lr-logos" aria-label="Selected clients"><div className="lr-wrap">
-   <p>Brands we’ve worked with</p>
-   <div className="lr-marks">{logos.map(([path,company])=><img key={path} src={files+path} alt={company}/>)}</div>
-  </div></section>
+  <CampaignEvidence initial={angle.platform} onInspect={network => record("dashboard_" + network)}/>
   <section className="lr-details"><div className="lr-wrap lr-columns">
     <div><p className="lr-label">Inside your free audit</p>
-    <h2>Better leads.<br/><em>Where to start?</em></h2>
+    <h2>{focus==="agency" ? <>Before you sign.<br/><em>What would change?</em></> : <>Better leads.<br/><em>Where to start?</em></>}</h2>
     <p>Start with a 10-minute call about your goals. Then we’ll review your account with read-only access or on a screen share. You keep the written recommendations, even if you never hire us.</p>
-    <p>Considering ongoing management? We’ll quote the fee separately. You keep your ad account and pay the platform directly.</p>
+    <p>{focus==="agency" ? "You keep control of your account. You can get a second opinion without leaving your current agency." : "Considering ongoing management? We’ll quote the fee separately. You keep your ad account and pay the platform directly."}</p>
     <button className="lr-jump" onClick={()=>change(stage)}> {stage==="book"?"Choose a time":"Get my free audit"} {arrow}</button></div>
-    <Guide meta={focus==="meta"}/>
+    <Guide focus={focus}/>
   </div></section>
   <section className="lr-wrap lr-proof">
    <p className="lr-label">Client reviews</p>
