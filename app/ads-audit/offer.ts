@@ -1,8 +1,8 @@
 export const angles = {
  google: {
-  first: "Google Ads leads", accent: "going nowhere?", end: "", platform: "google",
-  line: "Getting calls outside your service area or quoting jobs that never book?",
-  scope: "We’ll check your search terms, service area and tracking, then show you what to fix first.", review: 0
+  first: "Google Ads leads", accent: "but no bookings?", end: "", platform: "google",
+  line: "Paying for calls outside your service area?",
+  scope: "Get a written plan covering search terms, locations and call tracking.", review: 0
  },
  meta: {
   first: "Meta leads that", accent: "never reply?", end: "", platform: "meta",
@@ -16,8 +16,8 @@ export const angles = {
  },
  agency: {
   first: "Choosing a new", accent: "Google Ads", end: " agency?", platform: "google",
-  line: "See how we’d manage your current campaigns before you sign.",
-  scope: "We’ll show you what to keep, what to change and why.", review: 3
+  line: "Get a second opinion before you switch.",
+  scope: "Your written plan explains what we’d keep, what we’d change and why.", review: 3
  }
 } as const;
 export type Focus = keyof typeof angles;

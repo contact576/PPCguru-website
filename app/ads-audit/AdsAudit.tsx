@@ -68,6 +68,7 @@ function Guide({focus}:{focus:Focus}){
 }
 export default function AdsAudit({focus}:{focus:Focus}) {
  const angle=angles[focus];
+ const specialistReview = focus === "google" || focus === "agency";
  const [channel,setChannel]=useState<string>(angle.platform);
  const [budget,setBudget]=useState("");
  const [stage,setStage]=useState<"fit"|"contact"|"book">("fit");
@@ -171,7 +172,7 @@ export default function AdsAudit({focus}:{focus:Focus}) {
    <div className="lr-copy">
     <p className="lr-label"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Toronto &amp; GTA service businesses</p>
     <h1>{angle.first}<br/><span><em>{angle.accent}{mark}</em>{angle.end&&<span className="lr-rest">{angle.end}</span>}</span></h1>
-    <p className="lr-deck">{angle.line} <strong>Get a free {focus==="meta"?"Meta":"Google"} Ads audit.</strong> {angle.scope}</p>
+    <p className="lr-deck">{angle.line} <strong>{specialistReview ? "A PPC Guru specialist will review your account for free." : `Get a free ${platforms[angle.platform]} audit.`}</strong> {angle.scope}</p>
     <div className="lr-assure"><span>No passwords</span><span>Written fixes</span><span>No obligation</span></div>
    </div>
    <section data-clarity-mask="true" className={"lr-board lr-stage-"+stage} id="request" aria-labelledby="lr-title">
@@ -194,7 +195,7 @@ export default function AdsAudit({focus}:{focus:Focus}) {
        </fieldset>
        {error&&<p className="lr-error" role="alert">{error}</p>}
        <button type="submit" className="lr-submit">Get my free audit {arrow}</button>
-       <p className="lr-small">For existing accounts. You keep the written audit.</p>
+       <p className="lr-small">{specialistReview ? "For existing accounts. Start with a 10-minute call." : "For existing accounts. You keep the written audit."}</p>
      </form>}
      {stage==="contact"&&<form onSubmit={submit} onInput={()=>{if(error)setError("")}} method="post" className="lr-fields" data-clarity-mask="true">
        <p className="lr-sub">Step 2 of 2 · {platforms[channel as keyof typeof platforms]} · {spend[budget as keyof typeof spend]}</p>
