@@ -99,9 +99,9 @@ export const serviceContent: Record<string, ServiceContent> = {
       "Our Facebook and Instagram campaigns cover the full range of industries we serve across the GTA and Canada — healthcare and dental clinics, home-service trades like HVAC, plumbing, electrical and roofing, plus real estate, med spas, fitness, legal, immigration and professional services. Creative and audience targeting are built around how each of these markets actually scrolls, clicks and books.",
   },
   seo: {
-    definitionHeading: "What is SEO & local search?",
+    definitionHeading: "What Do SEO Services Include?",
     definition:
-      "SEO (search engine optimization) is the practice of improving a website's technical health, content and local presence so it ranks higher on Google and AI search for the terms customers actually use. PPC Guru is a Greater Toronto Area SEO agency that helps service businesses across Canada — Toronto, Mississauga, Brampton, Ottawa and beyond — rank in local search, the Google Business Profile map pack and AI answers to generate organic leads that compound over time.",
+      "SEO services improve how search engines discover, understand and present your website, and how well your pages answer a customer's needs.\n\nFor Canadian service businesses, an effective SEO strategy involves a mix of technical optimisation, keyword research, service page enhancements, local SEO, content creation and authority building.\n\nPPC Guru focuses on connecting these activities to business outcomes: relevant organic traffic, qualified enquiries, phone calls and booked appointments. The exact work depends on your website, competition, services and target locations.",
     geoHeading: "Local SEO across the GTA & Canada",
     geoBlurb:
       "We run SEO and local search for service businesses across the Greater Toronto Area and Canada — Toronto, Mississauga, Brampton, Vaughan, Markham, Hamilton, Etobicoke, North York and Ottawa, plus clients coast to coast. Ranking in a Canadian market is won on local relevance: a fully optimized Google Business Profile, consistent NAP and citations across Canadian directories (Yelp, Yellow Pages, Canada411, the BBB and industry listings), genuinely useful location and service pages, and a review profile that builds map-pack authority in your own city — not generic, country-agnostic SEO.",
