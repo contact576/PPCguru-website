@@ -84,8 +84,6 @@ For a contractor, the setting should reflect the operating decision:
 
 A broad GTA label can conceal very different travel time and job economics. A downtown emergency call, a renovation in Oakville and a material-only request from outside the service area should not be interpreted as equivalent leads.
 
-For a city-specific example, see PPC Guru's [Google Ads management in Vaughan](/vaughan/google-ads) page.
-
 ## Review search terms by job fit
 
 Keywords are account inputs. Search terms are the searches that actually triggered ads. Google explains that the two can differ and that the [search terms report](https://support.google.com/google-ads/answer/2472708) can support keyword and creative refinement. The report does not expose every query; some are omitted for privacy, so it is not a complete record of demand.
