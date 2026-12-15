@@ -19,9 +19,11 @@ export function ServiceIntro({ name, definition, heading, link }: { name: string
     <Section className="!pb-0">
       <div className="mx-auto max-w-3xl text-center">
         <h2 className="head text-[clamp(1.5rem,3vw,2rem)] text-[var(--color-ink)]">{heading ?? `What is ${name}?`}</h2>
-        <p className="mt-4 text-[17px] leading-relaxed text-[var(--color-ink-dim)]">
-          <InlineLinkText text={definition} link={link} />
-        </p>
+        {definition.split(/\n\n+/).map((paragraph, index) => (
+          <p key={index} className="mt-4 text-[17px] leading-relaxed text-[var(--color-ink-dim)]">
+            <InlineLinkText text={paragraph} link={link} />
+          </p>
+        ))}
       </div>
     </Section>
   );
