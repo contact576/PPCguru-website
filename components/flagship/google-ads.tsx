@@ -76,7 +76,6 @@ export function GoogleAdsFlagship({ service }: { service: Service }) {
 
       <TrustBadgeBar />
       {content?.definition && <ServiceIntro name="Google Ads management" definition={content.definition} heading={content.definitionHeading} link={content.definitionLink} />}
-      <p className="container-page pb-6 text-sm text-[var(--color-ink-dim)]">Serving York Region? Explore our <Link href="/vaughan/google-ads" className="font-semibold underline underline-offset-4">Google Ads management in Vaughan</Link>.</p>
       <ServiceStatBand slug="google-ads" />
 
       {/* Revenue calculator — high on the page (strongest hook) */}
