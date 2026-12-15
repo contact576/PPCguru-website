@@ -100,7 +100,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <div style={accentVars(slug)}>
       <JsonLd data={pageSchema} />
 
-      <PageHero eyebrow="Service" title={slug === "seo" ? "SEO Services for Canadian Service Businesses" : slug === "meta-ads" ? "Meta Ads Agency for Canadian Service Businesses" : service.name} intro={service.hero} breadcrumbs={crumbs} accent={getAccent(slug)} art={serviceArt(slug)}>
+      <PageHero eyebrow="Service" title={slug === "seo" ? "SEO Services for Canadian Service Businesses" : slug === "meta-ads" ? "Meta Ads Agency for Canadian Service Businesses" : service.name} intro={slug === "seo" ? <><span>Get found when customers are searching for the services you provide. PPC Guru improve the pages, technical foundations and local signals that help your business appear in relevant Google searches. Where your tracking permits, we link visibility to enquiries and bookings so you can see what the work generates.</span><span className="mt-4 block">Based in the Greater Toronto Area, we work with service businesses across Canada. We start with an audit, prioritize the opportunities that fit your market, and agree on the work before it begins.</span></> : service.hero} breadcrumbs={crumbs} accent={getAccent(slug)} art={serviceArt(slug)}>
         <div>
           <HeroOffer
             className="mb-6 max-w-xl"
