@@ -1,12 +1,15 @@
 ---
-title: "HVAC SEO: How to Get More HVAC Leads and Rank Higher on Google"
-seoTitle: "HVAC SEO: How to Get More Leads and Rank Higher on Google"
-description: "Learn how HVAC companies can improve Google rankings, strengthen local SEO and generate more qualified leads with PPC Guru."
-date: "2026-12-15"
-category: "SEO"
-author: "Siddharth Sharma"
-draft: true
+title: 'HVAC SEO: How to Get More HVAC Leads and Rank Higher on Google'
+seoTitle: 'HVAC SEO: How to Get More Leads and Rank Higher on Google'
+description: >-
+  Learn how HVAC companies can improve Google rankings, strengthen local SEO and
+  generate more qualified leads with PPC Guru.
+date: '2026-12-15'
+category: SEO
+author: Siddharth Sharma
+coverImage: /blog/hvac-seo-cover.jpg
 ---
+
 
 How can HVAC companies improve their Google rankings and generate more leads through SEO?
 
