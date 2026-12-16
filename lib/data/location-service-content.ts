@@ -1381,6 +1381,52 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
     ctaIntro: "Your product or service may solve a complex problem. PPC Guru helps Kitchener businesses make that value easier for the right audience to understand. We serve Kitchener from our Toronto base and can review your Meta Ads before you commit more budget.",
   },
 
+  "oshawa/meta-ads": {
+    metaTitle: "Meta Ads Agency Oshawa | Facebook & Instagram Ads | PPC Guru",
+    metaDescription: "PPC Guru manages Facebook and Instagram Ads for Oshawa businesses, focusing on serviceable enquiries, local targeting and meaningful customer outcomes.",
+    metaKeywords: ["Meta Ads agency Oshawa", "Meta Ads management Oshawa", "Facebook Ads Oshawa", "Instagram Ads Oshawa", "Durham Region paid social"],
+    knowsAbout: ["Oshawa Facebook advertising", "Durham Region service-area targeting", "appointment lead quality", "Meta Ads follow-up"],
+    heroIntro: "Looking for a Meta Ads agency in Oshawa that can generate enquiries your business can actually serve? PPC Guru manages Facebook and Instagram advertising around your service area, customer demand, campaign offer and follow-up capacity. We help Oshawa businesses reach relevant audiences and turn social engagement into serviceable enquiries, appointments and sales opportunities.",
+    heroCtaLabel: "Get a free Oshawa Meta Ads review",
+    definitionHeading: "What should Meta Ads management deliver for an Oshawa business?",
+    definition: "Meta Ads management should connect a relevant audience with an offer the business can fulfil, then measure whether enquiries become customer opportunities. For an Oshawa business, that means considering customer locations, needs, response speed and what happens after a form submission or ad click. A home-service company may need local service calls, a clinic may need suitable appointments, and an industrial supplier may need commercial conversations. PPC Guru plans campaigns around those different outcomes rather than reach or form volume alone.",
+    whyLocal: "Oshawa's manufacturing, energy, healthcare, transportation, automotive and technology businesses have different buyers. A local service ad may need to show service area and booking options quickly; a clinic may need to explain services and appointment steps; an automotive company may benefit from visual product information; an industrial supplier may need to demonstrate capabilities. Creative and conversion paths should reflect the offer and how customers decide.",
+    localFocus: [
+      "Align campaign geography with places the business can genuinely serve or deliver to",
+      "Match ad volume and calls to action with appointments, inventory, hours and response capacity",
+      "Separate urgent service enquiries from product research, appointments and longer B2B decisions",
+      "Explain the offer, eligibility, location and next step clearly",
+      "Review which enquiries are contactable, serviceable, qualified and progressing toward a booking or sale",
+    ],
+    localOutcomes: [
+      "Home services: show the service, local coverage and how to get help",
+      "Healthcare: explain services and appointments with accurate, appropriate creative",
+      "Automotive and products: demonstrate features, approved offers and purchase options",
+      "Industrial and manufacturing: show capabilities and invite relevant commercial enquiries",
+    ],
+    serviceAreaNote: "Campaigns may cover Oshawa, Whitby, Ajax, Pickering, Courtice and Bowmanville where the business can realistically serve customers. Geography follows demand, travel or delivery limits and sales capacity.",
+    process: [
+      { step: "01", title: "Research", body: "We define whether the campaign needs service enquiries, appointments, purchases, visits or business conversations, along with the locations and capacity behind that goal." },
+      { step: "02", title: "Build", body: "We create messages and proof that explain the offer, who it is for and the next step, reflecting the customer's situation rather than a generic promotion." },
+      { step: "03", title: "Test", body: "We align audiences, geography, landing destinations, forms and follow-up so potential customers understand what happens after responding." },
+      { step: "04", title: "Scale", body: "We use campaign results and available feedback on serviceability, contact rates, appointments, sales conversations and purchases to decide what deserves more investment." },
+    ],
+    faqs: [
+      { q: "Can Meta Ads bring local leads in Oshawa?", a: "Yes. Facebook and Instagram Ads can reach local audiences and generate enquiries for services, appointments and products. Results depend on the offer, audience, creative, geographic coverage and follow-up. Businesses should assess whether leads come from suitable customers, not only count submissions." },
+      { q: "Can I advertise across Oshawa and the wider Durham Region on Facebook?", a: "Yes. Campaigns can cover Oshawa and relevant Durham communities where the business operates. A company serving only Oshawa may need tighter geography, while one with wider coverage may include Whitby, Ajax, Pickering or Clarington. Targeting should match actual service or delivery capacity." },
+      { q: "How can I filter out irrelevant Meta Ads leads?", a: "Explain the offer and eligibility before asking for a form submission. Include service-area details, describe the next step and use qualifying questions where useful. Then assess contactability, location, appointment attendance or sales acceptance to see where the campaign needs improvement." },
+      { q: "Are Facebook and Instagram Ads right for Oshawa healthcare businesses?", a: "They can introduce services and encourage suitable appointment enquiries. Creative should be accurate, responsible and comply with platform policies and applicable healthcare advertising requirements. Campaigns should reflect actual services and appointment availability." },
+      { q: "Can Meta Ads help Oshawa automotive and manufacturing companies?", a: "Yes. Visual advertising can introduce products, demonstrate capabilities and generate relevant interest. Manufacturers can use application-focused content to start commercial discussions, while automotive businesses can promote products and enquiries. The campaign goal should match the sales process." },
+      { q: "Are Meta Ads or Google Ads better for my Oshawa business?", a: "Google Ads can capture people actively searching for a product or service. Meta Ads can introduce an offer and reach potential customers earlier. Some businesses use both for different stages of the customer journey, with different goals and measurement." },
+      { q: "How should an Oshawa business track Meta Ads performance?", a: "Look beyond impressions, clicks and lead counts. Track serviceable enquiries, contact rates, booked and attended appointments, purchases and accepted sales opportunities where data is available. The useful measures depend on the business model." },
+      { q: "Is organic social media posting part of Meta Ads management?", a: "Not automatically. Paid Facebook and Instagram advertising differs from organic posting, community management, comment moderation and influencer marketing. Those activities can be scoped separately if your business needs them." },
+    ],
+    auditTitle: "Get your free Oshawa Meta Ads review",
+    auditBlurb: "PPC Guru can review your Facebook and Instagram campaigns, assess the offer, geographic targeting and follow-up process, and identify practical improvements before you increase your advertising budget.",
+    auditPoints: ["Review current campaigns, offers and geographic targeting", "Find why enquiries may be irrelevant or unserviceable", "Assess forms and follow-up for better qualification", "Get practical recommendations for your next campaign decisions"],
+    ctaIntro: "More advertising activity does not automatically mean more customers. PPC Guru helps Oshawa businesses reach people who match the offer, live within the service or delivery area and have a clear reason to act. We serve Oshawa from our Toronto base.",
+  },
+
   "toronto/meta-ads": {
     metaTitle: "Meta Ads Agency Toronto | Facebook & Instagram Ads",
     metaDescription:
