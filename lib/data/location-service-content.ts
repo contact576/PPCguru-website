@@ -63,6 +63,7 @@ export type LocationServiceContent = {
   ctaIntro: string;
   auditBlurb?: string;
   auditPoints?: string[];
+  nearbyCities?: string[];
 };
 
 export const locationServiceContent: Record<string, LocationServiceContent> = {
@@ -121,6 +122,7 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "kitchener/google-ads": {
+    nearbyCities: ["toronto", "mississauga", "brampton"],
     auditBlurb: "Are your campaigns generating qualified leads or spending on searches that rarely become meaningful sales conversations? PPC Guru reviews your account, keywords, conversion tracking, landing pages and regional campaign structure to identify what to improve before you invest more.",
     auditPoints: ["Search intent and keyword relevance", "Technical research versus commercial buying searches", "Conversion tracking and lead qualification", "Kitchener, Waterloo and Cambridge location targeting", "Landing-page relevance and a prioritised action plan"],
     metaTitle: "Google Ads Agency Kitchener | B2B & PPC Management | PPC Guru",
@@ -174,6 +176,7 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "oshawa/google-ads": {
+    nearbyCities: ["toronto", "mississauga", "brampton"],
     auditBlurb: "Are your ads reaching the right locations? Are incoming calls turning into customers? PPC Guru reviews your targeting, enquiries and campaign performance before recommending changes to your Oshawa advertising strategy.",
     auditPoints: ["Geographical targeting and actual service areas", "Search-term relevance and commercial intent", "Call and booking performance", "Campaign schedules and operating capacity", "Landing-page relevance and budget allocation"],
     metaTitle: "Google Ads Agency Oshawa | PPC Management | PPC Guru",
@@ -223,6 +226,7 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "london/google-ads": {
+    nearbyCities: ["toronto", "brampton", "mississauga", "vaughan", "markham"],
     auditBlurb: "Not getting the quality leads you expected from Google Ads? PPC Guru reviews your campaigns, conversion tracking, search terms, landing pages and competitors to find wasted spend and practical opportunities for more valuable London enquiries.",
     auditPoints: ["Wasted-spend review and budget allocation", "Campaign performance by service", "Call and form conversion tracking", "London competitor and keyword insights", "A prioritised 30-day action plan"],
     metaTitle: "Google Ads Agency in London, ON | PPC Guru",
@@ -281,6 +285,7 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "oakville/google-ads": {
+    nearbyCities: ["toronto", "mississauga", "brampton", "vaughan"],
     auditBlurb: "Are your Google Ads generating enough qualified enquiries? PPC Guru reviews your account, campaign structure, conversion tracking and lead quality to show where your Oakville advertising budget could work harder.",
     auditPoints: ["Account performance and bidding review", "Keyword and search-term analysis", "Calls, consultations and booking tracking", "Competitor and market analysis", "Landing-page recommendations and a 30-day action plan"],
     metaTitle: "Google Ads Agency Oakville | PPC Management | PPC Guru",
