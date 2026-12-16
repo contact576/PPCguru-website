@@ -216,6 +216,98 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
     ctaIntro: "Your advertising budget should reach customers who need your products and services and whom your business can realistically serve. PPC Guru helps Oshawa businesses manage Google Ads with a focus on geographical accuracy, relevant enquiries, customer response and measurable commercial outcomes. Start with a free account review.",
   },
 
+  "london/google-ads": {
+    metaTitle: "Google Ads Agency in London, ON | PPC Guru",
+    metaDescription: "PPC Guru manages Google Search and Performance Max campaigns for London, Ontario businesses. Improve lead quality and tracking. Get a free Google Ads audit.",
+    metaKeywords: ["Google Ads agency London Ontario", "Google Ads management London ON", "PPC agency London Ontario", "London Google Ads audit"],
+    knowsAbout: ["London Google Ads management", "qualified lead tracking", "local PPC targeting"],
+    heroIntro: "Looking for a Google Ads agency in London, ON that's focused on lead generation rather than just clicks? PPC Guru helps London businesses get the right customers by running targeted Google Search and Performance Max campaigns. We work with a wide range of businesses from local service providers and professional firms right through to healthcare, manufacturers and growing B2B companies. Our campaigns are built to turn your ad spend into real business opportunities.",
+    definitionHeading: "What does Google Ads management in London include?",
+    definition: "PPC Guru helps London businesses get more out of Google Ads. We create and manage campaigns that improve local visibility, reach potential customers across Southwestern Ontario, and generate more qualified leads while keeping ad spend under control. We match campaign strategy to business goals, whether that means phone calls, booked appointments, B2B leads or online sales.",
+    whyLocal: "London has a diverse business economy, with healthcare, education, manufacturing, technology, professional services and retail sectors. A residential contractor may need local phone calls, a healthcare provider may need appointments, and a manufacturer may seek B2B decision-makers across Ontario. These businesses should not all run the same Google Ads strategy. PPC Guru develops campaigns around services, search intent, ideal customers and actual operating areas.",
+    localFocus: [
+      "Local search targeting: Reach potential customers across Downtown London, Masonville, Hyde Park, White Oaks, Old South and other relevant service areas.",
+      "Industry-specific campaigns: Build separate campaigns for healthcare, home services, professional services, manufacturing, retail and B2B businesses.",
+      "High-intent keyword targeting: Prioritise searches from people actively looking for your services instead of spending heavily on broad, low-intent keywords.",
+      "Conversion tracking: Measure calls, form submissions, booked appointments and qualified business enquiries.",
+      "Budget control: Use negative keywords, bidding strategies and campaign segmentation to reduce irrelevant clicks.",
+      "Landing page optimisation: Connect each campaign to a relevant landing page that makes it easier for potential customers to take action.",
+    ],
+    process: [
+      { step: "01", title: "Audit", body: "We start with a detailed Google Ads account audit. We review your existing campaigns, search terms, keyword targeting, bidding strategies, location settings, landing pages and conversion tracking to identify where your budget is being wasted and where opportunities exist." },
+      { step: "02", title: "Build", body: "We structure your campaigns around the services and products that matter most to your business and what your customers are actually searching for. This includes creating targeted ad groups, writing compelling ad copy, refining location settings and making sure your landing pages match what potential customers in London are looking for." },
+      { step: "03", title: "Optimise", body: "We continuously review search terms, bids, budgets, negative keywords, ad performance and conversion data. Our goal is to attract more relevant prospects while improving the cost and quality of the leads your campaigns generate." },
+      { step: "04", title: "Scale", body: "Once we know which campaigns and keywords are bringing in quality leads, we focus on growing those results. We put more budget behind the services, audiences and locations that are performing well, while keeping a close eye on cost per lead and overall return on ad spend." },
+    ],
+    faqs: [
+  {
+    q: "What does a Google Ads agency do?",
+    a: "A Google Ads agency helps businesses attract potential customers by creating and managing paid campaigns across Google Search and other advertising platforms. At PPC Guru, we handle everything from keyword research and ad copy to bidding strategies, location targeting, conversion tracking and ongoing campaign improvements. Our goal is to help London businesses bring in more qualified leads, phone calls, bookings and sales through effective Google Ads campaigns.",
+  },
+  {
+    q: "How much does Google Ads cost in London?",
+    a: "The cost of running Google Ads in London depends on your industry, keyword competition, target audience, location and campaign goals. It's also important to understand the difference between what you pay Google for advertising and the agency's management fees. At PPC Guru, we take the time to understand your business, assess your competition and discuss your lead-generation goals before recommending a campaign strategy and budget that makes sense for your business.",
+  },
+  {
+    q: "Can Google Ads work for small businesses in London?",
+    a: "Absolutely. Small businesses can compete with larger companies by focusing on the services they offer, targeting keywords that show strong buying intent and reaching customers in specific locations. With well-organised campaigns, relevant landing pages, engaging ad copy and proper conversion tracking, even businesses with smaller budgets can get more value from their Google Ads spend.",
+  },
+  {
+    q: "What kinds of London businesses can use Google Ads?",
+    a: "Google Ads can support a wide range of London businesses, including HVAC companies, contractors, healthcare providers, physiotherapy clinics, dental practices, law firms, real estate businesses, manufacturers, professional service providers and e-commerce stores. Campaign structure and targeting should reflect each business's customers, services and sales process.",
+  },
+  {
+    q: "Can Google Ads target specific London neighbourhoods?",
+    a: "Yes. Google Ads offers location-targeting options that allow businesses to focus campaigns on selected geographical areas. PPC Guru can structure targeting around relevant parts of London, including Downtown, Masonville, Hyde Park, White Oaks, Byron and other service areas. Location settings and actual user-location reports should be reviewed regularly because Google's location targeting is not perfectly precise.",
+  },
+  {
+    q: "How long before Google Ads campaigns show results?",
+    a: "Google Ads campaigns can start bringing in clicks and enquiries soon after they go live, but getting consistent results takes time. The first few weeks are especially important for reviewing search terms, testing different ads, checking conversion tracking and finding out which keywords are bringing in quality leads. Over time, we measure performance by looking at lead quality, conversion rates and the cost of acquiring each customer, making adjustments to improve results along the way.",
+  },
+  {
+    q: "Do you work with businesses outside London?",
+    a: "Yes. PPC Guru works with businesses throughout London, Southwestern Ontario, the Greater Toronto Area and other parts of Canada. We tailor each Google Ads campaign to your service areas, target customers and business goals, helping you reach the right audience wherever they are.",
+  },
+    ],
+    ctaIntro: "Your advertising budget should generate more than website visits. PPC Guru helps London businesses build and manage Google Ads campaigns focused on qualified opportunities, better lead quality and measurable growth. Start with a free London Google Ads audit.",
+  },
+
+  "oakville/google-ads": {
+    metaTitle: "Google Ads Agency Oakville | PPC Management | PPC Guru",
+    metaDescription: "Need more qualified leads in Oakville? PPC Guru manages Google Ads campaigns for professional services, healthcare, B2B and local businesses. Get a free audit.",
+    metaKeywords: ["Google Ads agency Oakville", "Google Ads management Oakville", "Google Ads company Oakville", "PPC agency Oakville", "Google Ads services Oakville", "PPC management Oakville Ontario", "Google advertising agency Oakville"],
+    knowsAbout: ["Oakville Google Ads management", "qualified lead tracking", "local PPC targeting"],
+    heroIntro: "Reach the right customers and generate more valuable leads with professionally managed Google Ads campaigns. PPC Guru helps Oakville businesses connect with people actively searching for their services and turn ad spend into quality enquiries, consultations and sales. Whether you run a professional services firm, healthcare practice, technology company, manufacturing business or local service company, we create Google Ads campaigns around your business goals.",
+    definitionHeading: "What does Google Ads management in Oakville include?",
+    definition: "PPC Guru builds Google Ads campaigns for Oakville businesses around customer acquisition goals and meaningful enquiries. Professional services, healthcare, technology and manufacturing firms have different sales cycles and definitions of a qualified lead. We connect search intent, ad messages, landing pages and conversion tracking to the customer's buying journey, then measure consultations, bookings, quote requests and sales opportunities rather than click volume alone.",
+    whyLocal: "Many Oakville customers research options before making a decision, especially in professional services, finance, healthcare, technology and specialised B2B markets. A consulting prospect may compare providers, while a manufacturing buyer may study capabilities before requesting a quote. PPC Guru builds campaigns around these different journeys and the locations each business can serve, from Oakville to the wider GTA where appropriate.",
+    localFocus: [
+      "High-value customer acquisition: Prioritise keywords and services that attract customers with meaningful revenue potential rather than chasing the highest traffic volume.",
+      "Professional services advertising: Reach people searching for accounting, consulting, financial, legal and other specialised professional services.",
+      "Healthcare lead generation: Develop campaigns around relevant treatments, services and appointment-related searches.",
+      "B2B search campaigns: Target commercial search intent from companies researching specialised products, technical solutions and business services.",
+      "Customer journey optimisation: Create landing pages that answer important questions and encourage prospects to request a consultation, quote or appointment.",
+      "Conversion and lead-quality tracking: Measure calls, form submissions, booked appointments and qualified opportunities to understand what your advertising actually generates.",
+    ],
+    process: [
+      { step: "01", title: "Audit", body: "We begin by getting to know your business, the services you offer, your ideal customers, profit margins and sales process. From there, we review your existing Google Ads account, competitors, search demand and conversion tracking to see what's working, where you're losing money and what changes could improve your campaign results." },
+      { step: "02", title: "Build", body: "We build a campaign structure around your most important services and the customers you want to reach. This involves researching relevant keywords, understanding what potential customers are searching for, setting up location targeting, writing effective ad copy and recommending suitable landing pages. We also choose the right Google Ads campaign types based on your business goals and target audience." },
+      { step: "03", title: "Optimise", body: "Once your campaigns are live, we regularly review search terms, bidding results, conversion rates and the quality of incoming leads. We adjust keyword targeting, remove irrelevant searches, test different ad messages and look for ways to improve your landing pages. The aim is to get more value from your advertising budget and bring in enquiries that are more likely to turn into customers." },
+      { step: "04", title: "Scale", body: "As reliable conversion data becomes available, we identify opportunities to expand into additional services, customer segments and geographical markets. We scale based on demonstrated commercial value rather than increasing budgets simply to generate more traffic." },
+    ],
+    faqs: [
+  { q: "How much does Google Ads cost in Oakville?", a: "Google Ads costs depend on your industry, keyword competition and campaign goals. Your investment includes the advertising budget paid to Google and the agency's management fee. PPC Guru reviews your business, target audience and competition before recommending a budget that fits your goals." },
+  { q: "Can Google Ads help Oakville professional services businesses?", a: "Yes. Google Ads helps professional services businesses connect with people actively searching for their expertise. Accounting firms, law firms, consultants and financial service providers can target relevant searches and direct potential clients to dedicated landing pages. The focus should be on generating quality enquiries and new clients, not just increasing website traffic." },
+  { q: "Can B2B companies use Google Ads to generate leads?", a: "Yes. Google Search Ads can help B2B companies reach decision-makers searching for specific products, manufacturing solutions and technical services. Campaigns should focus on high-intent searches and direct potential customers to landing pages with relevant information and clear enquiry options. Since B2B sales often take longer, tracking lead quality and sales progress is just as important as generating enquiries." },
+  { q: "How can healthcare businesses use Google Ads?", a: "Healthcare businesses can use Google Ads to reach people searching for relevant treatments, practitioners and healthcare services. Campaigns should be organised around the actual services offered, geographical coverage and appointment availability. Dedicated landing pages, clear service information and accurate call and booking tracking help measure whether advertising generates meaningful patient enquiries." },
+  { q: "Should my Google Ads target only Oakville?", a: "It depends on your service area and business goals. A local clinic might focus on Oakville and nearby communities, while a consulting firm or B2B supplier may want to reach customers across the GTA and beyond. PPC Guru can organise campaigns by location, track where quality leads come from and adjust budgets to focus on the areas that matter most to your business." },
+  { q: "What starting budget should an Oakville business use for Google Ads?", a: "There is no universal advertising budget that works for every Oakville business. The right starting budget depends on the number of relevant searches, average click costs, expected conversion rates, customer value and available sales capacity. We recommend establishing a realistic testing budget that can generate enough conversion data to evaluate campaign performance before making larger investments." },
+  { q: "How long does Google Ads take to generate qualified leads?", a: "Google Ads can begin generating clicks and enquiries soon after campaigns launch. However, consistently attracting qualified leads requires ongoing optimisation. The initial weeks are important for evaluating search terms, testing advertisements, validating conversion tracking and understanding which customer segments are responding. Longer sales cycles may require additional time to determine which campaigns produce actual customers." },
+  { q: "Does PPC Guru work with businesses outside Oakville?", a: "Yes. PPC Guru works with businesses across Oakville, the GTA, Southwestern Ontario and other parts of Canada. We tailor campaigns to your business needs, whether you're targeting local customers, reaching a wider regional audience or looking to generate leads across the country." },
+    ],
+    ctaIntro: "Getting more clicks is not the same as getting more customers. PPC Guru helps Oakville businesses build, manage and optimise Google Ads around qualified leads, measurable performance and better advertising decisions. Start with a free Google Ads audit.",
+  },
+
   "brampton/google-ads": {
     metaTitle: "Google Ads Agency Brampton | Brampton PPC Management",
     metaDescription:
