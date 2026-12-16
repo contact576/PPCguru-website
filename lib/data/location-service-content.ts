@@ -773,6 +773,52 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
       "Start with a free Ottawa PPC audit, or try our Google Ads management free for 30 days — no contract, no setup fee. We'll show you whether your campaign is actually speaking to how Ottawa's professional buyers decide.",
   },
 
+  "london/seo": {
+    metaTitle: "SEO Agency London, Ontario | Local SEO Services | PPC Guru",
+    metaDescription: "PPC Guru helps London businesses improve local visibility, service pages and technical SEO to turn relevant organic searches into enquiries. Get a free review.",
+    metaKeywords: ["SEO services London Ontario", "SEO agency London Ontario", "local SEO London", "London SEO company", "service page SEO London"],
+    knowsAbout: ["London local SEO", "service-to-keyword mapping", "technical accessibility", "organic enquiry tracking"],
+    heroIntro: "Want more customers to find your business through Google without relying on paid advertising for every enquiry? PPC Guru provides SEO services for London businesses that need stronger local visibility, relevant service-page rankings and a website that turns organic visits into enquiries. We improve website structure, search alignment and the information customers need before contacting you.",
+    heroCtaLabel: "Request a free London SEO review",
+    definitionHeading: "What should an SEO agency in London review first?",
+    definition: "An SEO agency in London should identify why the right customers are not finding or choosing a business through organic search. PPC Guru checks whether Google can access important pages, whether each service has a clear search target, whether the site reflects genuine service areas and whether visitors can take the next step. More articles are not always the answer: existing pages may need better content, internal links, technical accessibility or alignment with customer searches.",
+    whyLocal: "London’s healthcare, education, manufacturing, professional services, construction and technology businesses have different customers and search behaviour. A clinic may need treatment pages and appointment answers; a manufacturer may need product, capability and application pages; a professional firm may need to demonstrate expertise. One general services page cannot answer every customer question. We map SEO to the services offered, target customers and locations the business genuinely serves.",
+    localFocus: [
+      "Map each important service to a distinct keyword and search purpose so pages do not compete with each other",
+      "Improve city and service-area pages around genuine operating coverage and useful local context",
+      "Explain services, expertise, process and customer questions in useful detail",
+      "Address indexing, canonical, rendering, structure and performance issues that limit important pages",
+      "Improve the path from organic search to calls, consultations, appointments or quote requests",
+    ],
+    localOutcomes: [
+      "Healthcare and professional services: answer treatment, expertise and appointment questions",
+      "Manufacturing: explain products, technical capabilities, applications and industries served",
+      "Education: organise programme details, eligibility, delivery and application steps",
+      "Local services and construction: show actual services, service boundaries and estimate options",
+    ],
+    serviceAreaNote: "Location pages should reflect real coverage. A London-only business needs a different structure from one serving St. Thomas, Woodstock, Strathroy or wider Southwestern Ontario.",
+    process: [
+      { step: "01", title: "Audit", body: "We review website structure, indexing, rankings, organic queries, important landing pages and local search presence to find the biggest barriers." },
+      { step: "02", title: "Map", body: "We assign commercial keywords to suitable service and location pages, keeping informational articles distinct and reducing page overlap." },
+      { step: "03", title: "Improve", body: "We strengthen content, local context, headings, internal links and technical foundations to answer genuine customer questions." },
+      { step: "04", title: "Measure", body: "We monitor organic visibility, query-to-page alignment and relevant enquiries to decide which pages need more work or new content." },
+    ],
+    faqs: [
+      { q: "What do SEO services cost in London, Ontario?", a: "SEO cost depends on the current website, the number of services and locations targeted, competition and the technical and content work required. A local improvement plan differs from a multi-service, multi-market programme. PPC Guru reviews these factors before recommending a scope." },
+      { q: "How long does SEO take to work for a London business?", a: "There is no guaranteed timeline. Technical improvements may help search engines access pages sooner, while rankings depend on competition, site history, content quality, relevant authority and implementation. We establish measurable baselines and monitor progress rather than promise a rank date." },
+      { q: "What does local SEO for London businesses include?", a: "Local SEO may include service-area and location pages, Google Business Profile optimisation where relevant, local keyword research, consistent business information, reviews, citations and useful local content. The work depends on the business model and current visibility." },
+      { q: "Can my business rank in London if its office is in another city?", a: "A business can publish useful content for a real London service area without claiming a London office. Serving the city does not automatically make it eligible for a Google Business Profile or map-pack placement. Location claims must reflect the actual business model." },
+      { q: "Do I need a separate SEO page for each service I offer in London?", a: "Only when a page serves a distinct customer need or search intent. Closely related services may be better explained together; splitting them can create overlap. We map keywords and page intent before recommending additional URLs." },
+      { q: "Can SEO help my London business appear in AI Overviews and ChatGPT?", a: "Useful, accessible and well-structured content can help search and AI systems understand a business. Clear service explanations, original information, accurate business details and credible sources help, but no agency can guarantee inclusion in an AI answer or citation." },
+      { q: "Should I invest in SEO or Google Ads for my London business?", a: "Google Ads can capture existing demand while SEO builds longer-term organic visibility. Businesses needing enquiries sooner may use paid advertising alongside SEO. The right balance depends on competition, acquisition costs, budget and timing." },
+      { q: "How do I know whether my current SEO agency is doing enough?", a: "Look for clear work records, technical improvements, content mapped to search intent, transparent reporting and evidence connecting organic visibility with relevant enquiries. Rankings alone do not show whether the investment attracts suitable customers." },
+    ],
+    auditTitle: "Request your free London SEO review",
+    auditBlurb: "PPC Guru can review your organic visibility, identify technical and content gaps, and develop a practical SEO plan around the services and locations that matter to your business.",
+    auditPoints: ["Review rankings, organic queries and website structure", "Identify service-page, location-page and content opportunities", "Find technical issues affecting search visibility", "Get a prioritised action plan based on your goals"],
+    ctaIntro: "Your website should help potential customers find your services, understand why your business is relevant and take the next step. PPC Guru serves London businesses from its Toronto base and can review your current SEO opportunities.",
+  },
+
   "toronto/seo": {
     metaTitle: "SEO Agency Toronto | Local SEO Services",
     metaDescription:
