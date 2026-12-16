@@ -61,6 +61,8 @@ export type LocationServiceContent = {
 
   /** Closing CTA intro line — replaces the generic shared CtaBlock copy. */
   ctaIntro: string;
+  auditBlurb?: string;
+  auditPoints?: string[];
 };
 
 export const locationServiceContent: Record<string, LocationServiceContent> = {
@@ -119,6 +121,8 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "kitchener/google-ads": {
+    auditBlurb: "Are your campaigns generating qualified leads or spending on searches that rarely become meaningful sales conversations? PPC Guru reviews your account, keywords, conversion tracking, landing pages and regional campaign structure to identify what to improve before you invest more.",
+    auditPoints: ["Search intent and keyword relevance", "Technical research versus commercial buying searches", "Conversion tracking and lead qualification", "Kitchener, Waterloo and Cambridge location targeting", "Landing-page relevance and a prioritised action plan"],
     metaTitle: "Google Ads Agency Kitchener | B2B & PPC Management | PPC Guru",
     metaDescription: "Generate qualified B2B leads in Kitchener with Google Ads. PPC Guru helps technology, manufacturing and service businesses turn search demand into sales opportunities.",
     metaKeywords: [
@@ -170,6 +174,8 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "oshawa/google-ads": {
+    auditBlurb: "Are your ads reaching the right locations? Are incoming calls turning into customers? PPC Guru reviews your targeting, enquiries and campaign performance before recommending changes to your Oshawa advertising strategy.",
+    auditPoints: ["Geographical targeting and actual service areas", "Search-term relevance and commercial intent", "Call and booking performance", "Campaign schedules and operating capacity", "Landing-page relevance and budget allocation"],
     metaTitle: "Google Ads Agency Oshawa | PPC Management | PPC Guru",
     metaDescription: "PPC Guru manages Google Ads for Oshawa businesses, focusing on service-area accuracy, relevant enquiries and measurable results. Request a free account review.",
     metaKeywords: [
@@ -217,6 +223,8 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "london/google-ads": {
+    auditBlurb: "Not getting the quality leads you expected from Google Ads? PPC Guru reviews your campaigns, conversion tracking, search terms, landing pages and competitors to find wasted spend and practical opportunities for more valuable London enquiries.",
+    auditPoints: ["Wasted-spend review and budget allocation", "Campaign performance by service", "Call and form conversion tracking", "London competitor and keyword insights", "A prioritised 30-day action plan"],
     metaTitle: "Google Ads Agency in London, ON | PPC Guru",
     metaDescription: "PPC Guru manages Google Search and Performance Max campaigns for London, Ontario businesses. Improve lead quality and tracking. Get a free Google Ads audit.",
     metaKeywords: ["Google Ads agency London Ontario", "Google Ads management London ON", "PPC agency London Ontario", "London Google Ads audit"],
@@ -273,6 +281,8 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "oakville/google-ads": {
+    auditBlurb: "Are your Google Ads generating enough qualified enquiries? PPC Guru reviews your account, campaign structure, conversion tracking and lead quality to show where your Oakville advertising budget could work harder.",
+    auditPoints: ["Account performance and bidding review", "Keyword and search-term analysis", "Calls, consultations and booking tracking", "Competitor and market analysis", "Landing-page recommendations and a 30-day action plan"],
     metaTitle: "Google Ads Agency Oakville | PPC Management | PPC Guru",
     metaDescription: "Need more qualified leads in Oakville? PPC Guru manages Google Ads campaigns for professional services, healthcare, B2B and local businesses. Get a free audit.",
     metaKeywords: ["Google Ads agency Oakville", "Google Ads management Oakville", "Google Ads company Oakville", "PPC agency Oakville", "Google Ads services Oakville", "PPC management Oakville Ontario", "Google advertising agency Oakville"],
