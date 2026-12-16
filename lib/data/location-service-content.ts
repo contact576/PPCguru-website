@@ -1291,6 +1291,51 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
     ctaIntro: "Give potential customers a clearer reason to choose your business. PPC Guru serves London businesses from its Toronto base and can review your Facebook and Instagram campaigns before you commit more budget.",
   },
 
+  "oakville/meta-ads": {
+    metaTitle: "Meta Ads Agency Oakville | Facebook & Instagram Ads | PPC Guru",
+    metaDescription: "Build trust and generate better enquiries with Facebook and Instagram Ads in Oakville. PPC Guru creates proof-led campaigns for local and B2B businesses.",
+    metaKeywords: ["Meta Ads agency Oakville", "Meta Ads management Oakville", "Facebook Ads agency Oakville", "Instagram Ads Oakville", "Facebook advertising Oakville", "paid social agency Oakville"],
+    knowsAbout: ["Oakville Facebook advertising", "Instagram campaigns", "proof-led creative", "qualified enquiry tracking"],
+    heroIntro: "Many Oakville customers need more than a promotional message to choose a business. They look for expertise behind an offer, real evidence and the confidence to take the next step. PPC Guru runs Facebook and Instagram campaigns that make your business value easier to assess and convert relevant attention into qualified enquiries, consultations and sales.",
+    heroCtaLabel: "Get a free Oakville Meta Ads review",
+    definitionHeading: "How can Meta Ads build trust with Oakville customers?",
+    definition: "When someone considers a professional service, healthcare provider, specialised product or major purchase, a headline rarely answers every question. They may want to know what makes a business different, whether it has the right expertise, how it demonstrates quality and what happens after contact. Meta Ads can answer through visual content, explanations, demonstrations and relevant proof. PPC Guru builds creative around those concerns instead of relying on discounts or generic claims.",
+    whyLocal: "Oakville has professional services, health and life sciences, advanced manufacturing, information technology and digital media businesses where credibility and specialist knowledge can influence buying decisions. A consultant may explain expertise and approach; a clinic may explain services and practitioner credentials; a manufacturer may show how a solution works. The creative should help the audience understand the business before asking them to become a lead.",
+    localFocus: [
+      "Expertise-led creative that makes specialist knowledge, experience and capabilities easier to understand",
+      "Approved testimonials, credentials, demonstrations, project examples and genuine customer feedback",
+      "Clear differentiation without unsupported superiority claims",
+      "A considered next step such as requesting a consultation, viewing a service or discussing a project",
+      "Measure suitable consultations, accepted opportunities and purchases where data is available",
+    ],
+    localOutcomes: [
+      "Professional services: explain expertise, approach and the problems solved",
+      "Healthcare and clinics: communicate services, practitioner information and appointment options",
+      "Technology and manufacturing: demonstrate product applications, capabilities and benefits",
+      "Local businesses: use genuine work examples, approved reviews and clear service information",
+    ],
+    serviceAreaNote: "Campaign geography follows your customer base and service capacity. Businesses serving wider Halton or the GTA can plan coverage there where appropriate.",
+    process: [
+      { step: "01", title: "Research", body: "We review your services, target customers and the questions people ask before choosing your business, then identify genuinely useful proof points." },
+      { step: "02", title: "Build", body: "We plan ad concepts around service explanations, demonstrations, approved testimonials, project examples and consultation-focused messages." },
+      { step: "03", title: "Test", body: "We compare meaningful differences in message, creative format and audience approach, assessing relevant interest rather than clicks alone." },
+      { step: "04", title: "Scale", body: "We use campaign data and available sales feedback to refine creative, audiences and follow-up paths around useful opportunities." },
+    ],
+    faqs: [
+      { q: "Are Meta Ads useful for Oakville professional services businesses?", a: "Yes. Facebook and Instagram can help professional services firms showcase expertise, explain their approach and build familiarity with potential clients. Campaigns should give people a reason to consider the firm and direct interested prospects to a relevant consultation or enquiry." },
+      { q: "What kind of creative works for higher-value services?", a: "Creative should help people understand the service and evaluate the provider. Expert explanations, project examples, demonstrations, approved testimonials and clear process descriptions can help. The right format depends on the audience and the questions they need answered." },
+      { q: "Can Meta Ads generate B2B leads in Oakville?", a: "Yes. Meta can support B2B awareness, retargeting and enquiries. Businesses can demonstrate technical capabilities, show products and maintain visibility with relevant audiences. Judge performance through sales conversations and accepted opportunities as well as lead volume." },
+      { q: "Should Oakville businesses use testimonials in Facebook and Instagram ads?", a: "Testimonials can communicate real customer experiences when the business has permission to use them and the claims are true. Credentials, demonstrations, project examples and clear explanations of how a service works can also provide useful evidence." },
+      { q: "How do you choose which creative to test?", a: "We start with buyer questions and the best verifiable evidence the business has. Tests can compare messages, proof points, formats and calls to action. We focus on meaningful differences that teach us something, rather than cosmetic variations." },
+      { q: "How do you gauge the quality of Meta Ads leads?", a: "We look beyond form submissions and platform-reported conversions. Where tracking and business feedback are available, we measure qualified leads, attended appointments, accepted sales opportunities and purchases to distinguish activity from commercial progress." },
+      { q: "Does Meta Ads management include organic social media posting?", a: "Not by itself. Paid Facebook and Instagram advertising differs from organic content publishing, community management and day-to-day social media management. Those services can be discussed and added separately when they are part of the agreed scope." },
+    ],
+    auditTitle: "Get your free Oakville Meta Ads review",
+    auditBlurb: "PPC Guru can review your existing Facebook and Instagram campaigns, assess the creative and identify where stronger messaging, better evidence or a more suitable conversion path could improve performance.",
+    auditPoints: ["Review your current campaigns, creative and audience approach", "Identify gaps in how your business communicates its value", "Get practical recommendations for enquiry quality and campaign direction"],
+    ctaIntro: "Your advertising should give potential customers a clear reason to trust your business and take the next step. PPC Guru serves Oakville businesses from its Toronto base and can review your Meta Ads before you commit more budget.",
+  },
+
   "toronto/meta-ads": {
     metaTitle: "Meta Ads Agency Toronto | Facebook & Instagram Ads",
     metaDescription:
