@@ -91,14 +91,14 @@ export default async function LocationServicePage({ params }: { params: Promise<
 
       <PageHero
         eyebrow={`${c.name}, ${c.region}`}
-        title={<>{city === "vaughan" && service === "google-ads" ? "Google Ads Agency" : s.name} in <span className="text-gradient">{c.name}</span></>}
+        title={localContent?.heroTitle ?? <>{city === "vaughan" && service === "google-ads" ? "Google Ads Agency" : s.name} in <span className="text-gradient">{c.name}</span></>}
         intro={localContent?.heroIntro ?? `We help ${c.name} service businesses ${s.verb} that turn into qualified leads and booked jobs. ${c.context}`}
         breadcrumbs={crumbs}
         accent={getAccent(service)}
         art={<CityServiceArt icon={fullService.icon} city={c.name} accent={getAccent(service)} />}
       >
         <Magnetic>
-          <Button href="/contact" size="lg" className="bg-[var(--accent)] text-white hover:bg-[var(--accent-strong)]">Get a free {c.name} audit <ArrowRight size={18} /></Button>
+          <Button href="/contact" size="lg" className="bg-[var(--accent)] text-white hover:bg-[var(--accent-strong)]">{localContent?.heroCtaLabel ?? `Get a free ${c.name} audit`} <ArrowRight size={18} /></Button>
         </Magnetic>
       </PageHero>
 
@@ -136,7 +136,7 @@ export default async function LocationServicePage({ params }: { params: Promise<
               </ul>
             </div>
             <ul className="mt-7 space-y-3">
-              {fullService.outcomes.map((o) => (
+              {(localContent?.localOutcomes ?? fullService.outcomes).map((o) => (
                 <li key={o} className="flex items-center gap-3 text-[var(--color-ink)]">
                   <span className="flex h-6 w-6 items-center justify-center rounded-[7px] bg-[var(--accent)] text-white"><Check size={13} /></span>
                   {o}
@@ -159,6 +159,7 @@ export default async function LocationServicePage({ params }: { params: Promise<
                 <span key={n} className="rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs text-[var(--color-ink-dim)]">{n}</span>
               ))}
             </div>
+            {localContent?.serviceAreaNote ? <p className="mt-4 text-sm text-[var(--color-ink-dim)]">{localContent.serviceAreaNote}</p> : null}
             <div className="mt-6 border-t border-[var(--color-border)] pt-5 text-sm font-semibold">Other services in {c.name}</div>
             <div className="mt-3 flex flex-col gap-2">
               {locationServices.filter((x) => x.slug !== service).map((x) => (
@@ -202,7 +203,7 @@ export default async function LocationServicePage({ params }: { params: Promise<
         </div>
       </Section>
 
-      <LeadBand source={`location:${city}/${service}`} title={`Get a free ${c.name} audit`} blurb={localContent?.auditBlurb} points={localContent?.auditPoints} />
+      <LeadBand source={`location:${city}/${service}`} title={localContent?.auditTitle ?? `Get a free ${c.name} audit`} blurb={localContent?.auditBlurb} points={localContent?.auditPoints} />
 
       <FaqAccordion faqs={pageFaqs} title={`${s.name} in ${c.name} — questions`} emitSchema={false} />
       <CtaBlock title={`Grow your ${c.name} business with ${s.name.toLowerCase()}`} intro={localContent?.ctaIntro} />
