@@ -169,6 +169,53 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
     ctaIntro: "Your Google Ads campaigns should do more than generate website traffic. PPC Guru helps Kitchener businesses plan, manage and optimise campaigns around commercial search intent, lead quality and measurable business outcomes. Request a review of your Kitchener Google Ads priorities.",
   },
 
+  "oshawa/google-ads": {
+    metaTitle: "Google Ads Agency Oshawa | PPC Management | PPC Guru",
+    metaDescription: "PPC Guru manages Google Ads for Oshawa businesses, focusing on service-area accuracy, relevant enquiries and measurable results. Request a free account review.",
+    metaKeywords: [
+      "Google Ads agency Oshawa",
+      "Google Ads management Oshawa",
+      "PPC agency Oshawa",
+      "Google Ads Durham Region",
+      "Oshawa Google Ads services",
+    ],
+    knowsAbout: [
+      "Oshawa service-area targeting",
+      "Durham Region paid search",
+      "call and booking conversion tracking",
+      "automotive Google Ads",
+      "industrial lead generation",
+    ],
+    heroIntro: "Your Google Ads should reach customers your business can actually serve. PPC Guru manages paid search campaigns for Oshawa businesses with a focus on geographical accuracy, customer response times and commercially valuable enquiries. Whether you provide residential services, operate an appointment-based business, sell automotive products or serve industrial customers across Durham Region, we build campaigns around where demand comes from, how customers contact you and what makes an enquiry worth pursuing.",
+    definitionHeading: "What should an Oshawa Google Ads agency focus on?",
+    definition: "An Oshawa Google Ads agency should prioritise service-area accuracy, relevant search demand and enquiries that can become customers. PPC Guru reviews geographical targeting, search terms, campaign schedules, landing pages and lead handling before recommending budget changes. A qualified conversion might be an answered emergency service call, a completed appointment booking or a commercial supplier enquiry. Campaign structure and measurement should reflect what each business can serve and pursue.",
+    whyLocal: "Oshawa is a major Durham Region commercial hub with healthcare, advanced manufacturing, automotive technologies, transportation, energy and information technology. A contractor may need nearby homeowners, an automotive business may need product or service buyers, and an industrial supplier may serve a wider region. We distinguish these customer groups and review actual enquiry locations rather than treating all Oshawa and surrounding searches as equally valuable.",
+    localFocus: [
+      "Define real service boundaries across Oshawa, Whitby, Ajax, Pickering, Clarington, Courtice and Bowmanville before expanding location targeting",
+      "Schedule advertising around the team's ability to answer calls, book appointments and follow up on enquiries",
+      "Separate urgent service calls, appointments, automotive product searches and longer industrial enquiries",
+      "Review where enquiries originate and which Durham locations produce serviceable, qualified customers",
+    ],
+    process: [
+      { step: "01", title: "Service area", body: "We identify the locations your business can serve, including travel limits, delivery areas and excluded communities. This becomes the foundation for geographical campaign planning." },
+      { step: "02", title: "Conversion goals", body: "We define whether an answered phone call, appointment booking, purchase, quote request or commercial enquiry is the action that matters to your business." },
+      { step: "03", title: "Campaign build", body: "We align keywords, advertisements, schedules and landing pages with customer needs. Immediate service searches and specialised product research need different paths." },
+      { step: "04", title: "Optimise", body: "We review search terms, customer locations, call quality, appointment outcomes and available sales feedback to refine targeting and budget decisions." },
+    ],
+    faqs: [
+      { q: "Should Oshawa businesses target all of Durham Region with Google Ads?", a: "Not necessarily. The right geographical coverage depends on where the business can deliver services, how far customers are willing to travel and whether additional locations generate worthwhile enquiries. A local contractor may only need Oshawa and nearby communities, while an industrial supplier may serve customers throughout Durham Region and beyond. Compare lead quality by location before expanding." },
+      { q: "Can Google Ads target different Durham Region communities?", a: "Yes. Google Ads supports geographical targeting options that allow businesses to organise campaigns around different areas. Separate campaigns or ad groups may be useful when locations have different budgets, service availability, offers or performance. Dividing campaigns purely to include additional city names is not always necessary." },
+      { q: "How can Oshawa businesses reduce irrelevant phone calls from Google Ads?", a: "Businesses may improve call quality with more specific keywords, negative keywords, precise ad messages, relevant landing pages and suitable geographical exclusions. Where the setup permits, call tracking can also help distinguish answered, missed and qualified calls." },
+      { q: "Is Google Ads a good fit for automotive businesses in Oshawa?", a: "Yes. Automotive businesses can use Google Search and, where applicable, Shopping campaigns to promote vehicle-related products, parts, services and maintenance. The campaign should reflect actual inventory, services and customer purchase intent. Product information and location details must be accurate." },
+      { q: "How can Google Ads help Oshawa manufacturing and industrial companies?", a: "Google Search campaigns can help industrial and manufacturing companies reach organisations looking for specialised products, suppliers, technical services and manufacturing capabilities. Campaigns should differentiate commercial buying searches from general research and measure qualified quote requests and business leads." },
+      { q: "How much does it cost to run Google Ads in Oshawa?", a: "Advertising costs vary by keyword competition, industry, campaign goals, geographical coverage and conversion rates. The Google advertising budget is separate from the agency management fee. PPC Guru reviews the target customers and commercial goals before recommending a budget." },
+      { q: "When should Oshawa businesses use Performance Max versus Search campaigns?", a: "Performance Max may fit when a business has clear goals, reliable conversion data and suitable creative assets for automated optimisation. Search campaigns are often a good starting point when a business needs to understand specific search demand and control keyword intent. The choice should follow campaign goals and available data." },
+      { q: "How quickly can I see results from Google Ads?", a: "Campaigns can produce clicks and enquiries shortly after launch, but understanding lead quality and improving performance takes longer. Use the first few weeks to check search terms, conversion tracking, geographical delivery and customer response. Sales feedback supports more confident optimisation decisions." },
+      { q: "Does PPC Guru run Google Ads outside Oshawa?", a: "Yes. PPC Guru works with businesses across Ontario, Canada and the USA. Campaigns can be planned for local service areas, regional coverage or broader customer acquisition targets depending on business needs." },
+    ],
+    ctaIntro: "Your advertising budget should reach customers who need your products and services and whom your business can realistically serve. PPC Guru helps Oshawa businesses manage Google Ads with a focus on geographical accuracy, relevant enquiries, customer response and measurable commercial outcomes. Start with a free account review.",
+  },
+
   "brampton/google-ads": {
     metaTitle: "Google Ads Agency Brampton | Brampton PPC Management",
     metaDescription:
