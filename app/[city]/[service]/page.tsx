@@ -81,7 +81,9 @@ export default async function LocationServicePage({ params }: { params: Promise<
     relatedServicePath: `/services/${service}`,
   });
 
-  const otherCities = cities.filter((x) => x.slug !== city).slice(0, 6);
+  const otherCities = localContent?.nearbyCities
+    ? localContent.nearbyCities.map((slug) => getCity(slug)).filter((x): x is NonNullable<typeof x> => Boolean(x))
+    : cities.filter((x) => x.slug !== city).slice(0, 6);
 
   return (
     <div style={accentVars(service)}>
