@@ -63,7 +63,7 @@ const nextConfig: NextConfig = {
     const cities = ["london", "oakville", "kitchener", "oshawa"];
     const services = ["google-ads", "meta-ads", "seo"];
     return {
-      beforeFiles: cities.flatMap((city) => services.filter((service) => !(city === "london" && service === "google-ads")).map((service) => ({
+      beforeFiles: cities.flatMap((city) => services.filter((service) => !((city === "london" || city === "oakville") && service === "google-ads")).map((service) => ({
         source: `/${city}/${service}`,
         destination: `/_location-pages/${city}/${service}.html`,
       }))),
