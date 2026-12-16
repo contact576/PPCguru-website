@@ -200,7 +200,7 @@ export default async function LocationServicePage({ params }: { params: Promise<
         </div>
       </Section>
 
-      <LeadBand source={`location:${city}/${service}`} title={`Get a free ${c.name} audit`} />
+      <LeadBand source={`location:${city}/${service}`} title={`Get a free ${c.name} audit`} blurb={localContent?.auditBlurb} points={localContent?.auditPoints} />
 
       <FaqAccordion faqs={pageFaqs} title={`${s.name} in ${c.name} — questions`} emitSchema={false} />
       <CtaBlock title={`Grow your ${c.name} business with ${s.name.toLowerCase()}`} intro={localContent?.ctaIntro} />
