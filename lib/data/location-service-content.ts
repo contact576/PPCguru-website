@@ -40,6 +40,8 @@ export type LocationServiceContent = {
    * doesn't echo the definition/whyLocal blocks lower on the page and read repetitive.
    */
   heroIntro: string;
+  heroTitle?: string;
+  heroCtaLabel?: string;
 
   /** Question-shaped H2 for the definition block (AEO direct-answer format). */
   definitionHeading: string;
@@ -52,6 +54,8 @@ export type LocationServiceContent = {
   whyLocalLink?: { href: string; text: string };
   /** Replaces the generic city-level "In {city}, we focus on" bullets with service+city-specific strategy. */
   localFocus: string[];
+  localOutcomes?: string[];
+  serviceAreaNote?: string;
 
   /** Replaces the generic, service-level 4-step process cards with city-flavoured execution detail. */
   process: ProcessStep[];
@@ -62,6 +66,7 @@ export type LocationServiceContent = {
   /** Closing CTA intro line — replaces the generic shared CtaBlock copy. */
   ctaIntro: string;
   auditBlurb?: string;
+  auditTitle?: string;
   auditPoints?: string[];
   nearbyCities?: string[];
 };
@@ -1246,6 +1251,44 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
 
     ctaIntro:
       "Start with a free Ottawa SEO audit, or try our SEO management free for 30 days — no contract, no setup fee. We'll show you how much French-language search demand your current content is missing.",
+  },
+
+  "london/meta-ads": {
+    metaTitle: "Meta Ads Agency London | Facebook & Instagram Ads | PPC Guru",
+    metaDescription: "Reach more potential customers in London with Facebook and Instagram Ads built around your offer, audience and buying journey. Get a free Meta Ads review.",
+    metaKeywords: ["Meta Ads agency London", "Meta Ads management London", "Facebook Ads agency London", "Instagram advertising London", "Facebook advertising London", "paid social agency London"],
+    knowsAbout: ["London Facebook advertising", "Instagram campaigns", "offer-led creative", "lead quality measurement"],
+    heroTitle: "Meta Ads Management for London Businesses",
+    heroIntro: "Your Meta campaign should provide people with a reason to stop, understand what your business has to offer and take the next step. PPC Guru creates Facebook and Instagram ads around the offer, audience and buying decision — helping London businesses convert social attention into relevant enquiries, appointments and sales.",
+    heroCtaLabel: "Get a free London Meta Ads review",
+    definitionHeading: "Why does Meta Ads performance depend on the offer?",
+    definition: "People scrolling Facebook and Instagram are not necessarily looking for a service at that moment. An ad must create enough interest for them to consider taking action. PPC Guru develops London Meta Ads campaigns around the offer, message and proof a potential customer needs to understand first. A clinic may need to explain appointments; an education provider may need to explain programme value; a manufacturer may need to demonstrate capability. The goal is relevant enquiries, not simply more forms.",
+    whyLocal: "London’s healthcare, education, manufacturing, professional services, technology and retail businesses do not all sell the same way. A healthcare customer may need clarity and trust before booking; a prospective student may need programme options; a technical buyer may need a product demonstration and credibility. We create audience-specific messages and creative that make the next step clear, rather than showing one generic promotion to everyone.",
+    localFocus: [
+      "Offer-led creative: communicate the actual service, product or benefit rather than a generic awareness message",
+      "Audience-specific messaging for appointment seekers, prospective students, consumers and business buyers",
+      "Genuine demonstrations, service explanations, credentials and customer-approved proof to support decisions",
+      "Review whether enquiries match the service, budget, location and customer requirements",
+    ],
+    localOutcomes: ["Local appointment and consultation enquiries", "Education and programme enquiries", "Product discovery and purchase consideration", "B2B awareness and sales conversations"],
+    serviceAreaNote: "Campaigns can reach London and, where appropriate, nearby Southwestern Ontario communities. Targeting follows the business’s actual service and delivery boundaries.",
+    process: [
+      { step: "01", title: "Research", body: "We understand the business, its best customers, the offer and why someone would choose it. We review existing creative for unclear messages and irrelevant enquiries." },
+      { step: "02", title: "Build", body: "We develop messages and creative concepts for different customer needs, whether the next action is an appointment, programme enquiry, product view or sales conversation." },
+      { step: "03", title: "Test", body: "We compare meaningful differences in the offer, opening message, proof point and format to learn which creative attracts relevant interest." },
+      { step: "04", title: "Scale", body: "We use campaign performance and enquiry-quality feedback to invest in stronger messages and review weak offers or unsuitable audiences before increasing spend." },
+    ],
+    faqs: [
+      { q: "Do Meta Ads work for service businesses in London?", a: "Yes. Facebook and Instagram can help local service businesses introduce their services to potential customers who are not actively searching for them. The offer must be clear, the audience relevant and the business ready to respond to enquiries." },
+      { q: "How can Meta Ads help education and training providers in London?", a: "They can support programme awareness and prospective student enquiries. Campaigns should explain the programme, intended audience, key requirements and next steps. Different programmes may need different messages rather than one advertisement for everything." },
+      { q: "Can B2B companies and manufacturers use Facebook and Instagram advertising?", a: "Yes. These platforms can support product introductions, capability demonstrations and conversations with relevant business audiences. They are often most useful for demand generation and follow-up alongside high-intent procurement searches and direct sales activity." },
+      { q: "Should I use instant forms or send people to my website?", a: "It depends on the enquiry. Instant forms can reduce friction for simple requests, while a landing page can explain services, products, qualifications or pricing before a buyer contacts you. Judge the choice by enquiry quality as well as submission volume." },
+      { q: "How do you know if London Meta Ads bring in quality leads?", a: "We look beyond clicks and form submissions. Where tracking permissions and first-party data allow, we review qualified enquiries, attended appointments, sales conversations and customer outcomes to understand which campaigns contribute to growth." },
+    ],
+    auditTitle: "Get your free London Meta Ads review",
+    auditBlurb: "PPC Guru can review your current Facebook and Instagram campaigns, identify gaps in the offer and messaging, and outline what to improve before you commit more budget.",
+    auditPoints: ["Review your offer, audience and existing creative", "Identify where campaign enquiries may be losing relevance", "Get practical recommendations for your next campaign decisions"],
+    ctaIntro: "Give potential customers a clearer reason to choose your business. PPC Guru serves London businesses from its Toronto base and can review your Facebook and Instagram campaigns before you commit more budget.",
   },
 
   "toronto/meta-ads": {
