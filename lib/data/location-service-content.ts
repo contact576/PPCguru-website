@@ -118,6 +118,57 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
       "Start with a free Toronto PPC audit, or try our Google Ads management free for 30 days — no contract, no setup fee. You'll see exactly where your account is losing money before you commit to anything.",
   },
 
+  "kitchener/google-ads": {
+    metaTitle: "Google Ads Agency Kitchener | B2B & PPC Management | PPC Guru",
+    metaDescription: "Generate qualified B2B leads in Kitchener with Google Ads. PPC Guru helps technology, manufacturing and service businesses turn search demand into sales opportunities.",
+    metaKeywords: [
+      "Google Ads agency Kitchener",
+      "Google Ads management Kitchener",
+      "PPC agency Kitchener",
+      "Google Ads company Kitchener",
+      "Google Ads for manufacturing companies",
+      "B2B Google Ads agency Kitchener",
+      "Google Ads for technology companies",
+      "PPC management Kitchener Ontario",
+    ],
+    knowsAbout: [
+      "B2B lead generation Kitchener",
+      "manufacturing Google Ads",
+      "technology company advertising",
+      "Waterloo Region paid search",
+      "qualified demo and quote requests",
+    ],
+    heroIntro: "Generate more quality leads with Google Ads campaigns designed around how your customers search and make buying decisions. PPC Guru helps Kitchener businesses turn relevant searches into product enquiries, consultation requests, sales opportunities and qualified B2B leads.",
+    definitionHeading: "What does Google Ads management in Kitchener include?",
+    definition: "PPC Guru analyses Kitchener businesses' campaign structure, keywords, conversion tracking, location targeting and lead journey before proposing changes to advertising budgets. For technology companies, manufacturers, healthcare practices and professional services firms, we build campaigns around commercial search intent and measure enquiries that the business can actually pursue. A product demo, technical consultation, distributor enquiry and sales-qualified opportunity can have different commercial values.",
+    whyLocal: "Kitchener is part of Waterloo Region's technology, manufacturing, healthcare, education and professional services community. A software company may need qualified demo requests; an industrial manufacturer may need procurement enquiries; a healthcare business may need local appointments. Each requires different keywords, landing pages and conversion measurement. We match campaigns to real service coverage across Kitchener, Waterloo and Cambridge, and use sales feedback where available to distinguish research traffic from qualified opportunities.",
+    localFocus: [
+      "Separate technical research and low-intent searches from commercial product, supplier and service enquiries",
+      "Build B2B campaigns and landing pages around buying stages, from comparing solutions to requesting a demo or quote",
+      "Measure the quality of consultations, calls, demo requests and sales enquiries; use CRM sales stages where permissions allow",
+      "Review Kitchener, Waterloo and Cambridge location settings and actual enquiry locations against your service area",
+      "Explain technical capabilities, specifications and the next step clearly on each campaign landing page",
+    ],
+    process: [
+      { step: "01", title: "Audit", body: "We review the account, search intent, keyword relevance, budget allocation and conversion tracking to identify research traffic, wasted spend and opportunities for qualified enquiries." },
+      { step: "02", title: "Build", body: "We structure Search campaigns around commercial themes, product categories and buying stages, with relevant technical, demo, quote or consultation landing pages." },
+      { step: "03", title: "Optimise", body: "We examine search terms, bidding, conversion rates and available sales feedback, then refine targeting and negative keywords around the enquiries your team can pursue." },
+      { step: "04", title: "Scale", body: "As reliable conversion data becomes available, we focus spend on the searches and locations generating qualified opportunities across your actual service area." },
+    ],
+    faqs: [
+      { q: "Is Google Ads good for B2B companies in Kitchener?", a: "Yes. Google Ads can help Kitchener B2B companies reach decision-makers who are actively searching for products, technical solutions, suppliers and professional services. The strategy should distinguish research searches from commercial intent and measure qualified opportunities, not every form submission as a successful lead." },
+      { q: "Can Google Ads lead generation work for manufacturing companies in Kitchener?", a: "Yes. Manufacturers can use Google Search campaigns to target businesses looking for specialised components, industrial equipment, production services and technical suppliers. Effective campaigns combine relevant product and application keywords, detailed landing pages and conversion tracking for quote requests and procurement enquiries." },
+      { q: "How should Kitchener tech companies measure Google Ads performance?", a: "Tech companies need to measure more than clicks and demo form submissions. Depending on the sales process, useful metrics include qualified demo requests, completed demos, sales-accepted leads, opportunities created and customer acquisition costs. Combining CRM data and ad measurement can provide a more complete view of campaign performance." },
+      { q: "Should Kitchener and Waterloo run separate Google Ads campaigns?", a: "Separate campaigns can be useful if Kitchener and Waterloo have different service coverage, budgets, customer demand, landing pages or lead quality. There is no need to create separate campaigns only to include different city names. The choice should depend on meaningful differences in search demand and business performance." },
+      { q: "Should Kitchener companies target the whole Waterloo Region?", a: "That depends on where the business can realistically serve customers and where qualified demand exists. A local service company may need a smaller area, while a technology provider or manufacturer may serve businesses throughout Kitchener, Waterloo, Cambridge and other markets. Campaign coverage should follow real customer acquisition opportunities." },
+      { q: "What is the cost of Google Ads management in Kitchener?", a: "Cost depends on the industry, advertising budget, campaign complexity, competition, geographic coverage and measurement needs. Google ad spend and agency management fees should be separate. PPC Guru reviews your business goals and campaign needs before suggesting a management strategy." },
+      { q: "Can B2B companies run Performance Max campaigns?", a: "Performance Max can be useful when a business has reliable conversion tracking, suitable creative assets and clear objectives. For many B2B companies, Search campaigns are a clearer starting point for understanding demand for commercial keywords. Automation should be used where the available data supports it." },
+      { q: "How long does it take to generate qualified Google Ads leads?", a: "Campaigns can get clicks and enquiries soon after launch, but consistent lead quality takes time to assess. For B2B companies, the assessment period may be longer because demos, procurement conversations and sales opportunities go through several stages. Optimisation should reflect the actual sales cycle." },
+      { q: "Does PPC Guru work outside Kitchener?", a: "Yes. PPC Guru serves businesses across Kitchener, Waterloo, Cambridge, the Greater Toronto Area and other Canadian markets. Campaigns can be structured around local service areas, regional customer acquisition or broader national advertising objectives." },
+    ],
+    ctaIntro: "Your Google Ads campaigns should do more than generate website traffic. PPC Guru helps Kitchener businesses plan, manage and optimise campaigns around commercial search intent, lead quality and measurable business outcomes. Request a review of your Kitchener Google Ads priorities.",
+  },
+
   "brampton/google-ads": {
     metaTitle: "Google Ads Agency Brampton | Brampton PPC Management",
     metaDescription:
