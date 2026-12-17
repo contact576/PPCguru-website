@@ -262,6 +262,7 @@ export default function HomePage() {
                 </div>
                 <div className="head" style={{ fontSize: 16.5, marginBottom: 7, lineHeight: 1.2 }}>{s.title}</div>
                 <div style={{ fontSize: 12.5, color: "#54564a", lineHeight: 1.5, marginBottom: 13 }}>{s.outcome}</div>
+                {"listIntro" in s ? <div style={{ fontSize: 12.5, color: "#54564a", lineHeight: 1.5, marginBottom: 10 }}>{s.listIntro}</div> : null}
                 <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 14 }}>
                   {s.deliverables.map((d) => (
                     <span key={d} style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, color: "#2c2e22" }}><span style={{ color: olive, fontSize: 11 }}>✓</span>{d}</span>
