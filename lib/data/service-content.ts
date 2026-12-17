@@ -60,6 +60,7 @@ export type ServiceContent = {
   definitionHeading?: string;
   /** Optional single contextual link rendered inside the definition text. */
   definitionLink?: { href: string; text: string };
+  definitionEmphasis?: string[];
   /** "Us vs typical agency" comparison rows (rendered as a semantic table). */
   comparison?: { dimension: string; us: string; typical: string }[];
   /** Geo paragraph for body copy (unique per service — avoids duplicate-content). */
@@ -76,10 +77,11 @@ export type ServiceContent = {
 
 export const serviceContent: Record<string, ServiceContent> = {
   "google-ads": {
-    definitionHeading: "What is Google Ads management?",
+    definitionHeading: "What Is Google Ads Management?",
     definition:
-      "Google Ads management is the ongoing service of planning, building and optimizing paid Search, Performance Max and Shopping campaigns so a business gets more qualified leads at a lower cost per acquisition. PPC Guru is a Canadian Google Ads agency based in the Greater Toronto Area that manages campaigns across Ontario, Canada and the USA. Businesses competing specifically in the city can review our Toronto Google Ads agency approach to neighbourhood-level targeting, conversion tracking and booked jobs.",
-    definitionLink: { href: "/toronto/google-ads", text: "Toronto Google Ads agency" },
+      "Google Ads Management is about planning, building, monitoring and optimizing campaigns through keyword research, ad creation, bidding, budgeting, conversion tracking and performance analysis.\n\nOur expert Google Ads management at PPC Guru is all about reaching high-intent customers, controlling advertising costs and generating qualified inquiries. We join search intent, relevant keywords, effective landing pages and accurate tracking to understand which campaigns generate leads, which inquiries turn into customers and how to improve client acquisition.\n\nBusinesses specifically targeting Toronto can also explore our Google Ads management in Toronto services.",
+    definitionLink: { href: "/toronto/google-ads", text: "Google Ads management in Toronto" },
+    definitionEmphasis: ["Google Ads Management", "expert Google Ads management"],
     geoHeading: "Google Ads across the GTA & Canada",
     geoBlurb:
       "We manage Google Ads for service businesses across the Greater Toronto Area and Canada — Toronto, Mississauga, Brampton, Vaughan, Markham, Hamilton and Ottawa, plus clients in the USA. Canadian Search auctions are competitive and CPCs run high in the GTA, so we win on tight geo-targeting, airtight conversion tracking and landing pages that turn expensive local clicks into booked jobs — not by simply outspending the firm next door.",
