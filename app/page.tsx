@@ -100,14 +100,7 @@ export default function HomePage() {
               GTA&rsquo;s AI-first Google &amp; Meta Partner agency · Canada &amp; USA
             </div>
             <h1 className="head" style={{ fontSize: "clamp(3rem,7vw,6.4rem)" }}>
-              <span style={{ display: "block" }}>Stop</span>
-              <span style={{ display: "inline-block", position: "relative" }}>
-                <Em color="#5d6b1a">wasting</Em>
-                <svg className="scribble" viewBox="0 0 320 130" preserveAspectRatio="none" style={{ position: "absolute", left: "-6%", top: "-14%", width: "112%", height: "128%", overflow: "visible", pointerEvents: "none" }} aria-hidden>
-                  <path d="M40 96 C 4 60, 70 14, 168 16 C 268 18, 312 52, 296 82 C 280 112, 170 122, 78 112 C 18 105, -6 74, 52 50" fill="none" stroke={lime} strokeWidth="4" strokeLinecap="round" style={{ ["--len" as string]: "920" }} />
-                </svg>
-              </span>
-              <span style={{ display: "block" }}>ad spend.</span>
+              PPC Agency Toronto — Turn Ad Spend Into Booked Jobs
             </h1>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: "#54564a", marginTop: 28, maxWidth: 500 }}>
               We audit, rebuild and manage Google Ads, Meta &amp; SEO so your budget turns into <strong style={{ color: ink, fontWeight: 700 }}>qualified leads, booked jobs and revenue.</strong> Find the leaks before you scale.
