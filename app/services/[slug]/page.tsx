@@ -48,7 +48,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return withMetaOverride(buildMetadata({ title: `${service.name} in the GTA & Canada`, description: service.description, path: `/services/${slug}` }), `/services/${slug}`);
+  const metadata = await withMetaOverride(buildMetadata({ title: `${service.name} in the GTA & Canada`, description: service.description, path: `/services/${slug}` }), `/services/${slug}`);
+  if (slug !== "google-ads") return metadata;
+
+  const title = "Google Ads Agency Canada | Google Ads Management – PPC Guru";
+  const description = "PPC Guru is a Google Ads agency in Canada helping businesses generate qualified leads, reduce wasted ad spend and track booked jobs. Get a free Google Ads audit.";
+  return {
+    ...metadata,
+    title: { absolute: title },
+    description,
+    keywords: ["Google Ads Management", "Google Ads Management Services", "Google Ads Agency", "Google Ads Services", "PPC Management", "Google Ads Campaign Management"],
+    openGraph: { ...metadata.openGraph, title, description },
+    twitter: { ...metadata.twitter, title, description },
+  };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
