@@ -14,14 +14,18 @@ import { InlineLinkText, type InlineLink } from "@/components/shared/inline-link
  * biggest AEO/LLM-citation win: it gives answer engines a self-contained passage
  * to lift for "what is X" / "best X agency in Canada" queries.
  */
-export function ServiceIntro({ name, definition, heading, link }: { name: string; definition: string; heading?: string; link?: InlineLink }) {
+export function ServiceIntro({ name, definition, heading, link, emphasis }: { name: string; definition: string; heading?: string; link?: InlineLink; emphasis?: string[] }) {
+  const terms = [...(link ? [link.text] : []), ...(emphasis ?? [])];
+  const pattern = terms.length ? new RegExp(`(${terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g") : null;
   return (
     <Section className="!pb-0">
       <div className="mx-auto max-w-3xl text-center">
         <h2 className="head text-[clamp(1.5rem,3vw,2rem)] text-[var(--color-ink)]">{heading ?? `What is ${name}?`}</h2>
         {definition.split(/\n\n+/).map((paragraph, index) => (
           <p key={index} className="mt-4 text-[17px] leading-relaxed text-[var(--color-ink-dim)]">
-            <InlineLinkText text={paragraph} link={link} />
+            {pattern ? paragraph.split(pattern).map((part, i) => part === link?.text ? (
+              <Link key={i} href={link.href} className="font-semibold text-[var(--accent-strong)] underline decoration-[var(--accent-line)] underline-offset-4 transition-colors hover:text-[var(--color-ink)]">{part}</Link>
+            ) : emphasis?.includes(part) ? <strong key={i}>{part}</strong> : part) : <InlineLinkText text={paragraph} link={link} />}
           </p>
         ))}
       </div>
