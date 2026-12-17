@@ -170,6 +170,23 @@ export default async function LocationServicePage({ params }: { params: Promise<
         </div>
       </Section>
 
+      {localContent?.additionalSections?.map((section) => (
+        <Section key={section.heading}>
+          <SectionHeading align="left" title={section.heading} />
+          {section.intro ? <p className="mt-6 max-w-3xl text-[var(--color-ink-dim)]">{section.intro}</p> : null}
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {section.items.map((item) => (
+              <div key={item.heading} className="rounded-[22px] border border-[var(--color-border)] bg-white p-6">
+                <h3 className="head text-[20px]">{item.href ? <Link href={item.href} className="hover:text-[var(--accent-strong)]">{item.heading} →</Link> : item.heading}</h3>
+                <p className="mt-3 text-sm leading-7 text-[var(--color-ink-dim)]">{item.body}</p>
+                {item.points ? <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-[var(--color-ink-dim)]">{item.points.map((point) => <li key={point}>{point}</li>)}</ul> : null}
+              </div>
+            ))}
+          </div>
+          {section.outro ? <p className="mt-6 max-w-3xl text-[var(--color-ink-dim)]">{section.outro}</p> : null}
+        </Section>
+      ))}
+
       {/* How we run this service locally */}
       <Section tone="cream">
         <SectionHeading align="left" eyebrow="How we work" title={<>How we run <span className="text-gradient">{s.name.toLowerCase()}</span> in {c.name}</>} />
