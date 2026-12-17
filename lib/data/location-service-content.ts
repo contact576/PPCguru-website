@@ -864,6 +864,52 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
     ctaIntro: "Your website should help potential customers find your services, understand your expertise and feel confident taking the next step. PPC Guru serves Oakville businesses from its Toronto base.",
   },
 
+  "kitchener/seo": {
+    metaTitle: "SEO Agency Kitchener | B2B & Local SEO Services | PPC Guru",
+    metaDescription: "PPC Guru helps Kitchener businesses improve technical SEO, product and service pages, and organic visibility for qualified enquiries. Get a free SEO review.",
+    metaKeywords: ["SEO services Kitchener", "SEO agency Kitchener", "B2B SEO Kitchener", "local SEO Kitchener", "manufacturing SEO Kitchener"],
+    knowsAbout: ["Kitchener B2B SEO", "technical SEO", "manufacturing content", "Waterloo Region local search"],
+    heroIntro: "Want more potential customers to find your business when they research the products, services and solutions you provide? PPC Guru delivers SEO services for Kitchener businesses seeking stronger organic visibility, relevant website traffic and qualified enquiries. We improve technical foundations, organise complex service information and create useful content that helps buyers understand your offering.",
+    heroCtaLabel: "Get a free Kitchener SEO review",
+    definitionHeading: "What should a Kitchener SEO agency improve first?",
+    definition: "A Kitchener SEO agency should identify which services and capabilities a business needs to be found for, what buyers need to know before contact and whether the website makes that information easy to find. Technical products and complex solutions often need more than a homepage and short service list. Buyers research applications, features, implementation, industry use cases and provider capabilities. PPC Guru improves site structure and content so relevant pages can support these searches and decisions.",
+    whyLocal: "Kitchener and Waterloo Region include technology, advanced manufacturing, health innovation and professional services firms with longer, more complex buying journeys. Technology buyers may compare integrations and use cases; manufacturers may need to explain production capabilities; healthcare and professional firms need accurate service and specialist information. SEO should reflect how each audience researches and evaluates the business.",
+    localFocus: [
+      "Technical SEO: review indexing, canonicals, redirects, architecture, internal links, mobile rendering, performance and schema",
+      "Product and service pages: explain capabilities, applications, specifications, industries served and clear enquiry paths",
+      "Buyer research: connect solution comparisons, implementation questions and technical resources to commercial pages",
+      "Local SEO: use accurate service-area information and eligible business profiles without claiming an office that does not exist",
+      "Authority and AI readiness: earn relevant references and publish clear, accurate, accessible information",
+    ],
+    localOutcomes: [
+      "Technology: build product, use-case, integration and implementation content",
+      "Manufacturing: clarify capabilities, materials, components and supplier requirements",
+      "Automation and engineering: explain applications, systems and technical delivery",
+      "Healthcare and professional services: publish accurate service and expertise information",
+    ],
+    serviceAreaNote: "Location content and business profiles should reflect actual operations across Kitchener, Waterloo, Cambridge and other genuine service markets.",
+    process: [
+      { step: "01", title: "Research", body: "We review products, services, buyers and the current website to understand what prospects need before contacting the business." },
+      { step: "02", title: "Prioritise", body: "We assess relevant keywords, customer questions and competitor content, focusing on actual capabilities and commercial goals." },
+      { step: "03", title: "Improve", body: "We address technical issues, product and service pages, content structure, internal links and useful supporting resources." },
+      { step: "04", title: "Measure", body: "We monitor impressions, clicks, landing pages, relevant enquiries and agreed business actions to refine the strategy." },
+    ],
+    faqs: [
+      { q: "How long does SEO take to work in Kitchener?", a: "There is no set timeline. Results depend on site history, technical condition, competition, content quality, authority and implementation speed. Technical improvements may show effects sooner, while competitive commercial keywords may need sustained work over months." },
+      { q: "What do SEO services cost in Kitchener?", a: "Cost depends on website size, technical needs, competition, number of products or services and content requirements. PPC Guru reviews these factors before recommending a scope of work. A free SEO review can help establish priorities." },
+      { q: "Can SEO help a Kitchener technology or manufacturing company?", a: "Yes. SEO can help these businesses appear for relevant product, capability, application and industry searches. Useful pages also help buyers understand a solution before contacting a supplier." },
+      { q: "What is B2B search engine optimisation?", a: "B2B SEO helps a business become visible to other businesses through organic search. It often includes detailed service pages, technical information, industry content, solution comparisons and answers to questions in a longer purchasing process." },
+      { q: "Should businesses have separate SEO pages for Kitchener and Waterloo?", a: "Only when the pages serve meaningfully different geographic or customer needs. Nearly identical pages may provide little value if the service is the same in both cities. The structure should follow actual coverage, local intent and buyer information needs." },
+      { q: "Can I target Kitchener customers without an office there?", a: "A business can accurately describe a genuine Kitchener service area without claiming a local office. Serving the area does not automatically qualify it for a Google Maps listing there. Profiles and public information must match the operating model." },
+      { q: "Can SEO help a business appear in AI Overviews and ChatGPT?", a: "Strong SEO foundations can support traditional and AI-assisted discovery. Clear explanations, useful content, accurate information and accessible pages make a site easier to understand. No page format or schema guarantees an AI citation." },
+      { q: "Should I invest in SEO or Google Ads?", a: "Google Ads can capture existing search demand sooner, while SEO builds organic visibility over time. The right mix depends on sales cycle, competition, budget and the need for enquiries. Businesses may use both for short- and long-term growth." },
+    ],
+    auditTitle: "Request your free Kitchener SEO review",
+    auditBlurb: "PPC Guru can review your current visibility, identify content and technical opportunities, and recommend practical SEO improvements based on your goals.",
+    auditPoints: ["Review current organic search visibility", "Find technical and indexing issues", "Identify product, service and capability-page opportunities", "Assess content gaps, competitors and local search", "Get a prioritised improvement plan"],
+    ctaIntro: "Your website should make products, services and capabilities easy to understand and give buyers a reason to contact you. PPC Guru serves Kitchener businesses from its Toronto base.",
+  },
+
   "toronto/seo": {
     metaTitle: "SEO Agency Toronto | Local SEO Services",
     metaDescription:
