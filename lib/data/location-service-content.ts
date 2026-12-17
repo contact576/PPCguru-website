@@ -805,6 +805,63 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
       "One page, one primary purpose; closely related searches often belong on one well-developed URL",
     ],
     serviceAreaNote: "Location pages should reflect actual coverage. A London-only business needs a different structure from one serving St. Thomas, Woodstock, Strathroy and wider Southwestern Ontario; changing only the city name does not create a useful page.",
+    additionalSections: [
+      {
+        heading: "Give Each London SEO Page a Clear Purpose",
+        intro: "A well-organised website distinguishes service pages, location pages and informational content. Each should answer a different search need.",
+        items: [
+          { heading: "Service Pages", body: "Explain a specific offering, who it serves, what it includes, how it works and how to enquire. Distinct services such as accounting, tax planning and bookkeeping may need separate pages when customers search for them independently." },
+          { heading: "Location Pages", body: "Describe where a business genuinely operates and which services are available in that area. A London page should provide useful information for London customers instead of repeating another city page." },
+          { heading: "Informational Articles and Guides", body: "Answer questions customers ask before choosing a service and link to relevant commercial pages. Supporting content should have a different primary purpose from service pages." },
+          { heading: "One Page, One Primary Purpose", body: "Not every keyword variation needs a separate URL. We map related searches to the most appropriate page and address overlapping targets that may cause pages to compete with one another." },
+        ],
+      },
+      {
+        heading: "SEO for London's Different Industries",
+        intro: "London healthcare, education, manufacturing, professional services and construction businesses need different service information and enquiry paths.",
+        items: [
+          { heading: "Healthcare Businesses", body: "Distinct treatments or specialties may need separate pages, with accurate appointment details, practitioner experience and answers to patient questions. Health-related claims should be reviewed by qualified professionals." },
+          { heading: "Education and Training Providers", body: "Programme and course pages should explain qualifications, eligibility, delivery methods, course details and application steps." },
+          { heading: "Manufacturing and Industrial Companies", body: "Product category, technical capability and application pages help buyers assess what the company makes, which industries it serves and whether its processes meet their requirements." },
+          { heading: "Professional Services", body: "Accounting, consulting, legal and financial service pages should describe specific solutions, relevant experience, the process and a clear next step." },
+          { heading: "Construction Businesses", body: "Distinct renovation, commercial construction, roofing or contracting services may warrant their own pages. Location pages should explain where those services are available without needless duplication." },
+        ],
+      },
+      {
+        heading: "Location Pages for London and Southwestern Ontario",
+        intro: "A London-only business needs a different structure from a company serving St. Thomas, Woodstock, Strathroy and other Southwestern Ontario communities.",
+        items: [
+          { heading: "Reflect Actual Coverage", body: "We assess location-page opportunities using genuine service areas, customer demand and differences in the information people need. Public location claims should match the business's real operating model." },
+          { heading: "Avoid Competing City Pages", body: "Each location page should contain useful information about the services available there. Replacing the city name on otherwise identical pages adds little value and can create overlapping URLs." },
+        ],
+      },
+      {
+        heading: "What Affects SEO Work in London?",
+        intro: "SEO requirements vary with your website, services, competition and target locations.",
+        items: [
+          { heading: "Website Structure and Existing Pages", body: "Overlapping service pages, duplicate location content and confusing internal links may need structural work before publishing more content." },
+          { heading: "Services and Locations", body: "Businesses offering several services across genuine operating areas need a clear keyword-to-page plan so every important URL has a distinct purpose." },
+          { heading: "Industry and Content Requirements", body: "Specialist industries may need detailed service descriptions, examples, technical information and expert review to answer customer questions accurately." },
+          { heading: "Competition and Site Authority", body: "Competitors may have stronger content, relevant backlinks and longer search histories. We identify realistic opportunities based on your current site and target searches instead of promising quick rankings." },
+        ],
+      },
+      {
+        heading: "How We Measure London SEO Performance",
+        intro: "More organic traffic helps only when the right pages attract the right customers.",
+        items: [
+          { heading: "Search Visibility and Page Alignment", body: "We review impressions, clicks, click-through rate and average position for relevant queries, plus whether Google shows the intended service or location URL." },
+          { heading: "Local and Technical Progress", body: "Where relevant, we review Google Business Profile actions, local search visibility, crawling, indexing, canonical consistency and page accessibility." },
+          { heading: "Business Outcomes", body: "Calls, forms, consultations, bookings and other agreed actions help connect organic discovery to enquiries. Search Console, Analytics and suitable tracking show what is changing." },
+        ],
+      },
+      {
+        heading: "Other Digital Marketing Services in London",
+        items: [
+          { heading: "Google Ads Management in London", body: "Reach people actively searching for your services through paid search campaigns.", href: "/london/google-ads" },
+          { heading: "Meta Ads Management in London", body: "Build awareness and generate interest through Facebook and Instagram advertising.", href: "/london/meta-ads" },
+        ],
+      },
+    ],
     process: [
       { step: "01", title: "Audit", body: "We review rankings, organic queries, key landing pages and site structure to see which URLs appear for relevant searches and whether they meet customer needs." },
       { step: "02", title: "Map", body: "We give commercial keywords to the most relevant URLs, separating service, location and informational intent and resolving overlap through consolidation or differentiation." },
@@ -852,6 +909,76 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
       "Manufacturing: show production processes, components, materials and industry experience",
     ],
     serviceAreaNote: "Local visibility should use accurate business information. We do not recommend claiming an office where one does not exist; location content should reflect real service coverage.",
+    additionalSections: [
+      {
+        heading: "SEO for Oakville's Specialist Industries",
+        intro: "Professional services, healthcare, life sciences, technology and advanced manufacturing each have different audiences and ways to demonstrate expertise.",
+        items: [
+          { heading: "Professional Services", body: "Accounting firms, consultants and legal practices need pages explaining individual services, specialisations, professional experience, delivery approach and what clients can expect." },
+          { heading: "Healthcare and Life Sciences", body: "Service-specific content, practitioner credentials, treatment explanations and answers to patient or buyer questions help visitors assess suitability. Health-related claims need reliable evidence and qualified review." },
+          { heading: "Technology Companies", body: "Buyers may need to understand software capabilities, integrations, implementation, industry experience and the problems a solution addresses. We structure pages and supporting content around those needs." },
+          { heading: "Manufacturing and Industrial Companies", body: "Product, process, capability and industry pages help buyers assess what a company can produce and how to discuss requirements with its team." },
+        ],
+      },
+      {
+        heading: "Make Specialist Services Easier to Discover and Evaluate",
+        intro: "SEO should help potential customers understand your capabilities and decide whether to contact you, not just increase visits.",
+        items: [
+          { heading: "Discoverable Specialist Services", body: "We identify the services customers search for and improve existing pages or create dedicated pages for genuinely distinct offerings." },
+          { heading: "Genuine Qualifications and Experience", body: "Professional credentials, certifications, team biographies, relevant training and real project experience should be easy to find when customers evaluate a provider." },
+          { heading: "Useful Service-Specific Content", body: "We explain processes, capabilities, specialisations, common challenges and what customers can expect when working with the business." },
+          { heading: "Reviews and Case Studies", body: "Authentic feedback and project examples can help buyers understand experience and outcomes. Customer evidence should be accurate and shared with appropriate permission." },
+          { heading: "Clear Provider Evaluation", body: "Visitors should be able to compare services, experience, credentials, processes and relevant results before making contact." },
+        ],
+      },
+      {
+        heading: "What Our Oakville SEO Services Include",
+        items: [
+          { heading: "Technical SEO", body: "We review crawling, indexing, canonicals, redirects, site architecture, internal links, page speed, Core Web Vitals, mobile rendering and relevant structured data so important pages remain accessible." },
+          { heading: "Specialist Service-Page Optimisation", body: "We clarify qualifications, experience, service details, delivery processes, specialisations and customer questions. Headings, search relevance, internal links and calls to action give each page a clear purpose." },
+          { heading: "Content for Customer Research", body: "Useful resources can explain how a service works, what qualifications matter, how solutions differ, what happens during a consultation and which factors affect requirements or cost. Contextual links connect those guides to relevant services." },
+          { heading: "Local SEO and Accurate Business Information", body: "Where applicable, we improve Google Business Profile details, local content and genuine review practices while accurately representing the business's location and service areas." },
+          { heading: "Relevant Backlinks and Authority", body: "We review existing links and seek credible references from professional organisations, industry publications and relevant editorial resources rather than collecting low-value links." },
+        ],
+      },
+      {
+        heading: "Show Your Oakville Business's Credibility",
+        intro: "Customers need evidence of experience and professional knowledge before trusting a specialist provider. We help make that information accessible across relevant pages.",
+        items: [
+          { heading: "Genuine Reviews", body: "Display authentic feedback about actual customer experiences to help prospective clients understand what working with you may involve." },
+          { heading: "Case Studies and Project Examples", body: "Describe the challenge, approach and outcomes. Include relevant details and measurable results only when they can be substantiated and shared with permission." },
+          { heading: "Team Expertise", body: "Introduce the professionals behind the business with accurate qualifications, responsibilities, experience and backgrounds." },
+          { heading: "Credentials and Certifications", body: "Present current licences, memberships, certifications, accreditations and industry recognition accurately." },
+          { heading: "Supporting Evidence", body: "Back up important claims with documentation, research, references or examples. Avoid unsupported claims of being the best or most experienced." },
+        ],
+      },
+      {
+        heading: "Specialist Content for Google and AI Search",
+        intro: "Clear, accurate information can help customers and search systems understand your services and expertise.",
+        items: [
+          { heading: "Explain Expertise Clearly", body: "Describe specialist services in plain language, answer industry-specific questions, represent qualifications accurately and support key claims with reliable evidence." },
+          { heading: "Connect Services and Resources", body: "Keep business details consistent and link important service pages to useful supporting guides. Accessible pages can support discovery across traditional and AI-assisted search, though rankings and AI citations cannot be guaranteed." },
+        ],
+      },
+      {
+        heading: "What Affects the Cost of SEO Services in Oakville?",
+        intro: "SEO pricing reflects the work needed to improve the website and compete for specialist searches.",
+        items: [
+          { heading: "Website Condition and Service Scope", body: "Technical issues, outdated pages and indexing problems can increase initial work. Several specialist services may need detailed page improvements." },
+          { heading: "Competition and Content Requirements", body: "Established providers may have stronger content and authority. Specialist subjects may need research, subject-matter input and professional review." },
+          { heading: "Credibility and Implementation", body: "Case studies, team profiles, evidence and supporting resources take work to develop. Custom development or coordination with internal teams can affect scope." },
+        ],
+        outro: "PPC Guru reviews your website and recommends a plan based on your priorities and available resources.",
+      },
+      {
+        heading: "Other Digital Marketing Services in Oakville",
+        intro: "Paid channels can support different stages of the customer journey while SEO builds longer-term organic visibility.",
+        items: [
+          { heading: "Google Ads Management in Oakville", body: "Reach people actively searching for your products or services through paid search campaigns.", href: "/oakville/google-ads" },
+          { heading: "Meta Ads Management in Oakville", body: "Introduce your business and services to relevant audiences through Facebook and Instagram advertising.", href: "/oakville/meta-ads" },
+        ],
+      },
+    ],
     process: [
       { step: "01", title: "Audit", body: "We review service pages, organic visibility, technical accessibility, credibility signals and competitors to see how the website communicates expertise." },
       { step: "02", title: "Prioritise", body: "We research specialist searches and buyer questions, then choose service pages and supporting content tied to genuine capabilities." },
