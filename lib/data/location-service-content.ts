@@ -910,6 +910,53 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
     ctaIntro: "Your website should make products, services and capabilities easy to understand and give buyers a reason to contact you. PPC Guru serves Kitchener businesses from its Toronto base.",
   },
 
+  "oshawa/seo": {
+    metaTitle: "SEO Agency Oshawa | Local SEO Services | PPC Guru",
+    metaDescription: "PPC Guru helps Oshawa businesses improve local search visibility, service pages and technical SEO to attract qualified enquiries. Get a free SEO review.",
+    metaKeywords: ["SEO services Oshawa", "SEO agency Oshawa", "local SEO Oshawa", "Durham Region SEO", "Oshawa service page SEO"],
+    knowsAbout: ["Oshawa local SEO", "Google Business Profile", "Durham Region service-area content", "organic enquiry tracking"],
+    heroIntro: "Want more local customers to find your business when they search on Google? PPC Guru provides SEO services for Oshawa businesses seeking stronger local visibility, relevant website traffic and qualified enquiries. We improve technical health, strengthen important service pages and optimise local search presence so customers can find your business, understand its services and contact you.",
+    heroCtaLabel: "Get a free Oshawa SEO review",
+    definitionHeading: "What should an Oshawa SEO agency check first?",
+    definition: "An Oshawa SEO agency should check whether a business appears for relevant local searches, whether its website clearly describes its services and whether customers can take the next step. Local discovery includes organic results, Google Maps, reviews and accurate service information. PPC Guru combines technical accessibility, useful website content and eligible local business signals with measurement of calls, forms and other meaningful enquiries.",
+    whyLocal: "Oshawa's healthcare, transportation, energy, manufacturing, professional services and technology businesses need different search strategies, but all require accurate information when customers are ready to decide. Home-service customers need clear service areas and booking options; healthcare buyers need accurate qualifications and appointments; automotive and industrial buyers need relevant product and capability details. We build pages and local signals around actual offerings and genuine service coverage.",
+    localFocus: [
+      "Improve eligible Google Business Profiles, accurate categories, hours, service information and real reviews",
+      "Strengthen service pages with clear intent, headings, explanations, local coverage, contact options and internal links",
+      "Fix crawlability, indexing, canonicals, redirects, mobile rendering, performance and schema issues",
+      "Publish useful answers, comparisons and process information connected to commercial services",
+      "Keep business listings consistent and seek relevant industry references without buying or fabricating reviews",
+    ],
+    localOutcomes: [
+      "Home services: make services, real Durham coverage, job types and quote paths clear",
+      "Healthcare and professional services: explain qualifications, services and appointment options accurately",
+      "Automotive and manufacturing: describe products, capabilities and supplier information",
+      "Technology: organise specialised solutions and link supporting content to enquiry pages",
+    ],
+    serviceAreaNote: "SEO coverage may include Oshawa, Whitby, Ajax, Pickering and Clarington where the business genuinely operates. Each location page should offer distinct, useful information rather than repeat city names.",
+    process: [
+      { step: "01", title: "Audit", body: "We review technical health, organic performance, Google Business Profile, local listings and competitor visibility." },
+      { step: "02", title: "Prioritise", body: "We identify relevant local searches, important service pages, content gaps and technical issues based on business goals." },
+      { step: "03", title: "Improve", body: "We implement technical fixes, improve service content, strengthen internal links and optimise eligible local business information." },
+      { step: "04", title: "Measure", body: "We track impressions, clicks, landing pages, local visibility and meaningful calls or forms to refine the work." },
+    ],
+    faqs: [
+      { q: "How long does SEO take to work in Oshawa?", a: "SEO has no guaranteed timeline. Results depend on site history, technical condition, competition, content quality, authority and implementation speed. Some technical and local improvements may show effects sooner, while competitive organic rankings can take months of consistent work." },
+      { q: "How much do SEO services cost in Oshawa?", a: "Cost depends on the website, services, competition, geographic coverage and content needs. PPC Guru reviews those factors before recommending a scope. A free SEO review can help clarify the priorities." },
+      { q: "Does SEO work for a small Oshawa business?", a: "Yes. SEO can improve visibility for relevant local service searches. Focusing on key services, reliable business information and useful website content can help a smaller business reach customers without pursuing every broad keyword." },
+      { q: "Can my business rank in Google Maps without an Oshawa office?", a: "A business can accurately describe a real Oshawa service area without claiming an office there. Serving Oshawa does not automatically qualify it for a Google Maps listing in the city. Google Business Profile details must reflect eligibility rules and the actual operating model." },
+      { q: "Should I create separate location pages for all of Durham Region?", a: "Only when pages address real differences in service coverage, customer needs or local information. Repeating the same offer and content with different city names may provide little value. Pages should reflect actual customer needs." },
+      { q: "Is Google Business Profile helpful for local SEO?", a: "Yes, for eligible businesses. Accurate categories, service details, operating information and genuine customer reviews help people find and understand a business. Local results also depend on relevance, distance and prominence." },
+      { q: "Can SEO increase calls and booked jobs?", a: "SEO can attract people searching for relevant services, but enquiries depend on the offer, pages, pricing, reputation and follow-up. We assess calls, forms and other meaningful actions alongside search visibility." },
+      { q: "Can SEO help with Google AI Overviews and ChatGPT?", a: "Good SEO foundations can support traditional and AI-assisted discovery. Clear services, useful explanations, accurate business details and technically accessible pages help systems understand a site. No page structure or schema guarantees an AI citation." },
+      { q: "Should I invest in SEO or Google Ads?", a: "Google Ads can capture existing demand through paid campaigns, while SEO builds organic visibility over time. The right balance depends on budget, competition, sales cycle and need for leads. Some businesses benefit from both." },
+    ],
+    auditTitle: "Request your free Oshawa SEO review",
+    auditBlurb: "PPC Guru can review your organic visibility, identify local SEO opportunities and recommend practical improvements based on your business goals.",
+    auditPoints: ["Review current organic search visibility", "Find technical and indexing issues", "Assess Google Business Profile and local listings", "Identify service-page, content and competitor gaps", "Get a prioritised SEO improvement plan"],
+    ctaIntro: "Your website should help local customers discover your business, understand your services and feel confident getting in touch. PPC Guru serves Oshawa businesses from its Toronto base.",
+  },
+
   "toronto/seo": {
     metaTitle: "SEO Agency Toronto | Local SEO Services",
     metaDescription:
