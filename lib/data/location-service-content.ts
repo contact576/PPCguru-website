@@ -56,6 +56,12 @@ export type LocationServiceContent = {
   localFocus: string[];
   localOutcomes?: string[];
   serviceAreaNote?: string;
+  additionalSections?: {
+    heading: string;
+    intro?: string;
+    items: { heading: string; body: string; points?: string[]; href?: string }[];
+    outro?: string;
+  }[];
 
   /** Replaces the generic, service-level 4-step process cards with city-flavoured execution detail. */
   process: ProcessStep[];
@@ -945,6 +951,77 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
       "Measurement: connect impressions and organic visits with calls, forms and qualified enquiries where tracking allows",
     ],
     serviceAreaNote: "Your SEO strategy should reflect the areas you genuinely serve, whether Oshawa alone or wider Durham Region communities such as Whitby, Ajax, Pickering and Clarington. A separate location page should have useful, distinct information rather than a city-name swap. PPC Guru serves Oshawa businesses from its Toronto base.",
+    additionalSections: [
+      {
+        heading: "Local SEO for Oshawa Businesses",
+        intro: "Oshawa businesses serve different customers across home services, healthcare, automotive, transportation, manufacturing, professional services and technology. Our local SEO strategy makes each business easier to discover, understand and contact.",
+        items: [
+          { heading: "Home Services and Local Contractors", body: "People looking for a plumber, electrician, HVAC contractor or renovation company often search for a specific service nearby. We improve relevant service pages, local business information and contact options so customers can see what you do, where you genuinely work and how to request a quote or schedule service.", points: ["Services and job types you handle", "Parts of Oshawa and Durham Region you genuinely serve", "Clear quote, booking and contact options"] },
+          { heading: "Healthcare and Professional Practices", body: "Customers often check credentials, services, experience, location and appointment availability before contacting a practice. We improve service descriptions, practitioner and team information, local visibility and answers to common questions. Healthcare content must be accurate and reviewed by qualified professionals." },
+          { heading: "Automotive, Transportation and Industrial Businesses", body: "Companies may need to reach customers searching for specific services, products, capabilities or suppliers. We improve relevant service, product and capability pages while ensuring the content reflects what the business actually offers." },
+          { heading: "Technology and Emerging Businesses", body: "Technology, cybersecurity and automation providers need to explain specialised offerings in language prospective customers understand. We organise service information, develop useful supporting content and connect related pages to enquiry paths." },
+        ],
+      },
+      {
+        heading: "What Our Oshawa SEO Services Include",
+        items: [
+          { heading: "1. Google Business Profile Optimisation", body: "An accurate profile can help eligible businesses appear in Google Search and Maps and show customers how to get in touch. We check that the profile matches the real business location and operating model; service-area businesses should not claim a storefront where none exists.", points: ["Accurate categories, name, address, phone, website and hours", "Clear services, descriptions, genuine photos and useful updates", "A process for requesting genuine reviews and responding professionally", "Working website, call and contact options"] },
+          { heading: "2. Local Service-Page Optimisation", body: "Service pages should explain what you offer, whom you help and where you genuinely work. Distinct location pages are useful only when they contain meaningful local information.", points: ["Relevant search intent, titles, headings and service explanations", "Customer questions, real coverage areas and visible contact options", "Internal links between services and supporting content"] },
+          { heading: "3. Reviews, Citations and Local Reputation", body: "We check business information across relevant directories and industry platforms, correct outdated listings and develop a genuine customer review process. Reviews must reflect real experiences; we do not recommend buying or fabricating them." },
+          { heading: "4. Local Content and On-Page SEO", body: "We improve existing pages and create supporting content that answers customer questions about services, pricing considerations, comparisons and buying decisions. Relevant content links back to the services that generate enquiries." },
+          { heading: "5. Technical SEO", body: "We review crawlability, indexation, canonical tags, redirects, site structure, internal links, page speed, Core Web Vitals, mobile rendering and relevant structured data. We prioritise issues affecting important service and location pages." },
+          { heading: "6. SEO for Google and AI Search", body: "Accurate service descriptions, location and contact details, direct answers, useful supporting content and accessible pages can support discovery across search experiences. No agency can guarantee a Google ranking, AI Overview appearance or ChatGPT citation." },
+        ],
+      },
+      {
+        heading: "How Local SEO Helps Oshawa Businesses Generate More Enquiries",
+        intro: "Local SEO should help nearby customers discover your services, evaluate your business and take action, not just raise impression counts.",
+        items: [
+          { heading: "Google Maps and Local Search Discovery", body: "An accurate, well-maintained Google Business Profile can help eligible businesses appear for relevant local searches. Categories, services, location and operating details help customers understand the business." },
+          { heading: "Accurate Business Information", body: "Clear service descriptions, current hours, genuine contact details and correctly defined service areas reduce confusion and help customers decide whether to contact you." },
+          { heading: "Relevant Local Service Pages", body: "Customers searching for a specific service should reach a useful page about that service. We improve explanations, customer questions, real coverage information and next steps." },
+          { heading: "Genuine Reviews and Reputation", body: "Customers may compare ratings and read reviews before contacting a provider. A consistent process for requesting genuine feedback and responding professionally helps them evaluate your business." },
+          { heading: "Clear Phone, Booking and Quotation Options", body: "Once someone finds you, click-to-call numbers, forms, appointment options and service-specific enquiry links should be easy to use, especially on mobile." },
+          { heading: "Measuring Calls and Qualified Enquiries", body: "Impressions and visits do not automatically mean new customers. Where tracking permits, we assess calls, forms, appointments and qualified enquiries to understand whether SEO contributes to growth." },
+        ],
+      },
+      {
+        heading: "SEO Across Oshawa and Durham Region",
+        intro: "Some businesses focus on Oshawa while others genuinely serve Whitby, Ajax, Pickering, Clarington and surrounding communities.",
+        items: [
+          { heading: "Reflect your real service area", body: "We organise service and location information so customers understand where you operate and which services are available in each area. A wider geographic strategy does not require a separate page for every municipality." },
+          { heading: "Give each location page a purpose", body: "A location page should provide distinct service coverage, useful local information or answers to a different customer need. Repeating the same page with a new city name does not create meaningful value." },
+        ],
+      },
+      {
+        heading: "What Affects the Cost of SEO Services in Oshawa?",
+        intro: "SEO cost depends on your website's condition, the services you promote and the work needed to compete in your market.",
+        items: [
+          { heading: "Website condition and service scope", body: "Technical issues, indexing problems and outdated content can increase initial work. Several distinct services may need more dedicated pages and supporting content." },
+          { heading: "Geographic coverage and competition", body: "Targeting Oshawa alone differs from reaching several Durham Region communities. Established competitors may have stronger sites, more content and greater online authority." },
+          { heading: "Content and implementation needs", body: "Specialist topics may need additional research and expert review. Custom development or technical changes also affect scope." },
+        ],
+        outro: "PPC Guru can review your website and recommend a realistic SEO plan based on your priorities, competition and available resources.",
+      },
+      {
+        heading: "How Do We Measure Local SEO Performance?",
+        intro: "Higher rankings and more visits are useful indicators, but they do not automatically translate into more business.",
+        items: [
+          { heading: "Visibility and traffic", body: "We assess relevant local search impressions, organic clicks to important service pages and Google Business Profile discovery and actions." },
+          { heading: "Enquiries and lead quality", body: "Where suitable tracking exists, we assess calls, forms, quote requests, appointments and whether enquiries match the services you provide." },
+          { heading: "Technical progress", body: "We review whether indexing, site performance and structure issues have been resolved and connect search changes with meaningful customer actions where data allows." },
+        ],
+      },
+      {
+        heading: "Other Digital Marketing Services in Oshawa",
+        intro: "SEO builds organic visibility over time. Paid campaigns can help capture current demand and generate interest through other channels.",
+        items: [
+          { heading: "Google Ads Management in Oshawa", body: "Reach people actively searching for your services through targeted paid search campaigns.", href: "/oshawa/google-ads" },
+          { heading: "Meta Ads Management in Oshawa", body: "Build awareness and generate interest through Facebook and Instagram advertising.", href: "/oshawa/meta-ads" },
+        ],
+        outro: "Combining SEO with paid campaigns can help capture existing search demand while developing a longer-term organic presence.",
+      },
+    ],
     process: [
       { step: "01", title: "Review your website and local presence", body: "We assess your website, organic performance, Google Business Profile, listings and local competitor visibility." },
       { step: "02", title: "Identify valuable local opportunities", body: "We research relevant local searches, key service pages, customer questions and competitor gaps, then prioritise against your goals." },
