@@ -819,6 +819,51 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
     ctaIntro: "Your website should help potential customers find your services, understand why your business is relevant and take the next step. PPC Guru serves London businesses from its Toronto base and can review your current SEO opportunities.",
   },
 
+  "oakville/seo": {
+    metaTitle: "SEO Agency Oakville | Local SEO Services | PPC Guru",
+    metaDescription: "PPC Guru helps Oakville businesses improve technical SEO, service content and local visibility to attract relevant organic enquiries. Request a free SEO review.",
+    metaKeywords: ["SEO services Oakville", "SEO agency Oakville", "local SEO Oakville", "technical SEO Oakville", "Oakville service page SEO"],
+    knowsAbout: ["Oakville local SEO", "technical SEO", "service page optimisation", "AI search readiness"],
+    heroIntro: "Looking to get more customers to find your business when they search for the services and expertise you provide? PPC Guru provides SEO services for Oakville businesses seeking stronger organic visibility, relevant website traffic and qualified enquiries. We improve technical foundations and create useful content that helps customers understand why they should contact you.",
+    heroCtaLabel: "Get a free Oakville SEO review",
+    definitionHeading: "What should an Oakville SEO agency improve?",
+    definition: "An Oakville SEO agency should help a business become visible for relevant service searches and make its expertise clear. PPC Guru combines technical SEO, useful service and industry content, accurate local signals and measurement of valuable enquiries. For specialist services or complex solutions, a website must explain what the business does, whom it helps, why it is relevant and what a customer should do next. The work follows the site’s condition, customers and business objectives.",
+    whyLocal: "Oakville's professional services, health and life sciences, technology, digital media and advanced manufacturing firms have different buyers and search behaviour. Professional clients compare expertise, healthcare customers need accurate service and practitioner information, technology buyers research implementations, and manufacturers need product and capability details. We organise pages around those real questions and relevant services rather than chasing unrelated traffic.",
+    localFocus: [
+      "Technical SEO: review crawlability, indexing, canonicals, redirects, rendering, mobile usability, speed and structured data",
+      "Service pages: improve headings, search intent alignment, clear descriptions, qualifications, process and enquiry paths",
+      "Local SEO: review eligible Google Business Profiles, consistent business details, service-area content and local performance",
+      "Supporting content: answer useful comparison, implementation, technical and buying questions around core services",
+      "Authority and AI readiness: seek relevant references and make important claims clear, accurate and well supported",
+    ],
+    localOutcomes: [
+      "Professional services: explain expertise, approach and specialist problems solved",
+      "Healthcare: organise accurate treatment and appointment information with qualified review of health claims",
+      "Technology: connect service pages with useful technical explanations and implementation answers",
+      "Manufacturing: describe products, capabilities, applications and clear enquiry paths",
+    ],
+    serviceAreaNote: "Local visibility should use accurate business information. We do not recommend claiming an office where one does not exist; location content should reflect real service coverage.",
+    process: [
+      { step: "01", title: "Audit", body: "We review technical condition, indexed pages, organic queries, content quality, local presence and the competitor landscape." },
+      { step: "02", title: "Prioritise", body: "We identify relevant services and search topics, then find where stronger information, better pages or technical fixes could help." },
+      { step: "03", title: "Improve", body: "We strengthen important service pages, supporting content, technical foundations and internal links." },
+      { step: "04", title: "Measure", body: "We monitor impressions, clicks, queries, landing pages, local visibility and relevant enquiries to guide further work." },
+    ],
+    faqs: [
+      { q: "How long does SEO take to work in Oakville?", a: "There is no certain timeline. Results depend on site history, technical condition, competition, content quality, authority and implementation speed. Some improvements may take effect earlier, while competitive service searches can require sustained work over months." },
+      { q: "How much does SEO in Oakville cost?", a: "Cost depends on the website, number of services, competition, technical requirements and ongoing content needs. PPC Guru reviews those factors before recommending a scope of work. A free SEO review can help identify the priorities." },
+      { q: "Can SEO help a small Oakville business compete with larger companies?", a: "Yes. A smaller business can focus on the services it genuinely provides and the customer problems and searches that match them. It need not compete for every broad keyword. A targeted approach can attract more relevant prospects." },
+      { q: "Do I need a separate page for each service?", a: "Not always. Each important page should have a clear purpose and enough useful information to satisfy its search intent. Separate pages make sense when services have meaningfully different audiences or buying decisions. Thin pages for small keyword variations can dilute usefulness." },
+      { q: "Can PPC Guru help my Oakville business appear in Google Maps?", a: "We can help eligible businesses improve their Google Business Profile, business information, local relevance and supporting pages. Searcher location, competition and business prominence also affect map visibility. No placement is guaranteed." },
+      { q: "Can SEO help with AI Overviews and ChatGPT visibility?", a: "Strong SEO foundations can support discovery in traditional and AI-assisted search. Clear service information, useful explanations, accurate business details and technically accessible pages help systems understand a business. No agency can guarantee an AI citation." },
+      { q: "Should I choose SEO or Google Ads?", a: "Google Ads can reach people searching for a service now, while SEO builds organic visibility over time. The right mix depends on budget, competition, sales cycle and need for immediate enquiries. Some businesses benefit from both." },
+    ],
+    auditTitle: "Request your free Oakville SEO review",
+    auditBlurb: "PPC Guru can review your organic visibility, identify the biggest SEO opportunities and recommend practical improvements based on your business goals.",
+    auditPoints: ["Review current organic search visibility", "Find technical and indexing issues", "Identify service-page and content opportunities", "Assess local SEO and competitor gaps", "Get a prioritised improvement plan"],
+    ctaIntro: "Your website should help potential customers find your services, understand your expertise and feel confident taking the next step. PPC Guru serves Oakville businesses from its Toronto base.",
+  },
+
   "toronto/seo": {
     metaTitle: "SEO Agency Toronto | Local SEO Services",
     metaDescription:
