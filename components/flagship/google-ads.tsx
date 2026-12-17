@@ -59,7 +59,6 @@ export function GoogleAdsFlagship({ service }: { service: Service }) {
             <div className="mt-6 max-w-xl space-y-4 text-lg text-[var(--color-ink-dim)]">
               <p><strong>Turn high-intent Google searches into qualified enquiries and booked jobs.</strong></p>
               <p>PPC Guru is a <strong>Google Ads agency in Canada</strong> that helps businesses attract high-intent customers, generate qualified inquiries and achieve measurable results. Our <strong>Google Ads management services</strong> include campaign strategy, keyword research, Search, Performance Max and Shopping campaigns, conversion tracking and ongoing optimization, all customized to your services, target market, budget and customer acquisition goals.</p>
-              <p>Whether you’re launching Google Ads, managing an existing account or switching agencies, we identify opportunities to improve campaign performance and turn ad spend into customers.</p>
             </div>
             <HeroOffer className="mt-7 max-w-xl" badge="Free website audit" line="Switching agencies? Get a free website and Google Ads audit — no contract, no setup fee, no obligation." credit />
             <div className="mt-7 flex flex-wrap gap-3">
