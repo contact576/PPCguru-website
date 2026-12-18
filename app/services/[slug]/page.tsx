@@ -50,9 +50,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!service) return {};
   const metadata = await withMetaOverride(buildMetadata({ title: `${service.name} in the GTA & Canada`, description: service.description, path: `/services/${slug}` }), `/services/${slug}`);
   if (slug === "meta-ads") {
+    const description = "Looking for a Meta Ads agency in Canada? PPC Guru manages Facebook and Instagram advertising to generate qualified leads, improve conversions and grow your business.";
     return {
       ...metadata,
+      description,
       keywords: ["Meta Ads Management", "Facebook Ads Agency", "Facebook Ads Management", "Instagram Ads Management", "Meta Advertising Agency", "Meta Ads Services", "Facebook and Instagram Advertising"],
+      openGraph: { ...metadata.openGraph, description },
+      twitter: { ...metadata.twitter, description },
     };
   }
   if (slug !== "google-ads") return metadata;
