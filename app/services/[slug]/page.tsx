@@ -49,6 +49,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const service = getService(slug);
   if (!service) return {};
   const metadata = await withMetaOverride(buildMetadata({ title: `${service.name} in the GTA & Canada`, description: service.description, path: `/services/${slug}` }), `/services/${slug}`);
+  if (slug === "meta-ads") {
+    return {
+      ...metadata,
+      keywords: ["Meta Ads Management", "Facebook Ads Agency", "Facebook Ads Management", "Instagram Ads Management", "Meta Advertising Agency", "Meta Ads Services", "Facebook and Instagram Advertising"],
+    };
+  }
   if (slug !== "google-ads") return metadata;
 
   const title = "Google Ads Agency Canada | Google Ads Management – PPC Guru";
