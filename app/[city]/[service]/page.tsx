@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const s = getLocationService(service);
   if (!c || !s) return {};
   const localContent = getLocationServiceContent(city, service);
-  return withMetaOverride(buildMetadata({
+  const metadata = await withMetaOverride(buildMetadata({
     title: localContent?.metaTitle ?? `${s.name} in ${c.name}, ${c.region}`,
     description:
       localContent?.metaDescription ??
@@ -45,6 +45,19 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
     path: `/${city}/${service}`,
     keywords: [`${s.name} ${c.name}`, `${c.name} ${service}`, `digital marketing ${c.name}`, ...(localContent?.metaKeywords ?? [])],
   }), `/${city}/${service}`);
+  if (city === "toronto" && service === "google-ads") {
+    const title = "Google Ads Agency Toronto | Google Ads Management | PPC Guru";
+    const description = "Looking for a Google Ads agency in Toronto? PPC Guru manages local Google Ads campaigns to attract qualified leads, reduce wasted spend and generate more booked jobs.";
+    return {
+      ...metadata,
+      title: { absolute: title },
+      description,
+      keywords: ["Google Ads Management Toronto", "Google Ads Services Toronto", "Google PPC Management Toronto", "PPC Agency Toronto", "Google Ads Consultant Toronto"],
+      openGraph: { ...metadata.openGraph, title, description },
+      twitter: { ...metadata.twitter, title, description },
+    };
+  }
+  return metadata;
 }
 
 export default async function LocationServicePage({ params }: { params: Promise<{ city: string; service: string }> }) {
