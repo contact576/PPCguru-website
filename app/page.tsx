@@ -109,9 +109,10 @@ export default function HomePage() {
               </span>
               <span style={{ display: "block" }}>ad spend.</span>
             </h1>
-            <p style={{ fontSize: 18, lineHeight: 1.6, color: "#54564a", marginTop: 28, maxWidth: 500 }}>
-              We audit, rebuild and manage Google Ads, Meta &amp; SEO so your budget turns into <strong style={{ color: ink, fontWeight: 700 }}>qualified leads, booked jobs and revenue.</strong> Find the leaks before you scale.
-            </p>
+            <div style={{ fontSize: 18, lineHeight: 1.6, color: "#54564a", marginTop: 28, maxWidth: 500 }}>
+              <p>PPC Guru is a Toronto-based <strong style={{ color: ink, fontWeight: 700 }}>PPC agency</strong> helping businesses generate qualified leads, booked appointments and measurable revenue through Google Ads and Meta Ads.</p>
+              <p style={{ marginTop: 16 }}>We plan, manage and optimize paid advertising campaigns to reach the right audience, improve performance and turn ad clicks into enquiries, customers and sales.</p>
+            </div>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 34 }}>
               <Link href="#audit" className="mono btn-shine transition-transform hover:-translate-y-0.5" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: lime, color: ink, fontWeight: 700, fontSize: 13, letterSpacing: ".06em", textTransform: "uppercase", padding: "17px 28px", borderRadius: 14, boxShadow: "0 12px 34px rgba(206,255,58,.3)" }}>Get Free PPC Audit →</Link>
               <Link href="#calculator" className="mono" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: "#fff", border: "1px solid #c4c2b0", color: ink, fontWeight: 600, fontSize: 13, letterSpacing: ".06em", textTransform: "uppercase", padding: "17px 26px", borderRadius: 14 }}>Try ROI Calculator</Link>
