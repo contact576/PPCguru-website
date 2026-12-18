@@ -92,7 +92,7 @@ export const serviceContent: Record<string, ServiceContent> = {
   "meta-ads": {
     definitionHeading: "What is Meta Ads management?",
     definition:
-      "Meta Ads management is the service of running and optimizing paid Facebook and Instagram campaigns — creative, audience targeting and conversion tracking — to turn social browsers into leads and customers. PPC Guru is a Canadian Meta Business Partner agency in the Greater Toronto Area that builds scroll-stopping creative and lead-gen funnels for service businesses across Canada and the USA, measured against booked jobs, not vanity metrics.",
+      "Meta Ads management is the process of planning, creating, managing and optimising paid campaigns on both Facebook and Instagram. You get audience research, campaign setup, ad creatives, budget management, retargeting and conversion tracking.\n\nAt PPC Guru we run Meta Ads as part of your customer acquisition strategy to help you reach the right audience, get quality enquiries and convert leads into customers. Meta advertising success comes down to the right audience, relevant offers, persuasive creatives, clear conversion paths, and reliable performance tracking.",
     geoHeading: "Meta Ads across the GTA & Canada",
     geoBlurb:
       "We run Facebook and Instagram campaigns for local and service businesses across the Greater Toronto Area and Canada — Toronto, Mississauga, Brampton, Vaughan, Markham and Ottawa, plus clients coast to coast and in the USA. Reaching a Canadian audience is about local creative and precise radius, interest and lookalike targeting around each service area, so your budget reaches nearby buyers ready to book — not cheap, irrelevant clicks far outside your market.",
