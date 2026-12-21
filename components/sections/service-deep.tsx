@@ -7,10 +7,10 @@ import { AccentCard, StepFlow, accentAt } from "@/components/ui/layout";
 import type { Service } from "@/lib/data/services";
 
 /** "What we audit before optimization" — grouped checklist (accent-edged cards). */
-export function AuditChecklist({ serviceName, groups }: { serviceName: string; groups: NonNullable<Service["auditChecklist"]> }) {
+export function AuditChecklist({ serviceName, groups, intro }: { serviceName: string; groups: NonNullable<Service["auditChecklist"]>; intro?: React.ReactNode }) {
   return (
     <Section>
-      <SectionHeading align="left" eyebrow="Before we touch a dollar" title={<>What we <span className="text-gradient">audit first</span></>} intro={`Every ${serviceName} engagement starts with a structured audit — we quantify what's broken and what's wasting spend before we optimize anything.`} />
+      <SectionHeading align="left" eyebrow="Before we touch a dollar" title={<>What we <span className="text-gradient">audit first</span></>} intro={intro ?? `Every ${serviceName} engagement starts with a structured audit — we quantify what's broken and what's wasting spend before we optimize anything.`} />
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {groups.map((g, i) => (
           <Reveal key={g.category} delay={(i % 3) * 0.05}>
