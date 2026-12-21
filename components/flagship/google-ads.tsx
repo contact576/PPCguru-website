@@ -103,7 +103,7 @@ export function GoogleAdsFlagship({ service }: { service: Service }) {
         </div>
       </Section>
 
-      {service.auditChecklist && <AuditChecklist serviceName={service.name} groups={service.auditChecklist} />}
+      {service.auditChecklist && <AuditChecklist serviceName={service.name} groups={service.auditChecklist} intro={<><span>We begin each Google Ads management engagement by evaluating your present account, website, conversion tracking, and business goals.</span><span className="mt-4 block">We identify where campaigns may be losing money, attracting irrelevant traffic or failing to measure valuable customer actions before we increase budgets or change bidding strategies.</span></>} />}
       {service.aiAutomation && <AiAutomation items={service.aiAutomation} />}
       {service.optimizationCadence && <OptimizationCadence cadence={service.optimizationCadence} />}
       {service.first30Days && <Timeline30Day items={service.first30Days} intro="The first month focuses on measurement, wasted-spend checks, campaign structure, and a clear plan for the next 90 days. The sequence depends on your account’s starting condition and the data available." />}
