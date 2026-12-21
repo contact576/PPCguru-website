@@ -26,9 +26,9 @@ const ACCENT = "#2f6db0";
 const INK = "#14170e";
 
 const ANATOMY = [
-  { icon: Search, title: "High-intent Search", body: "Tightly-themed campaigns built around your most profitable services and locations — full-strength RSAs, rigorous negatives." },
-  { icon: Target, title: "Conversion-based bidding", body: "tCPA/tROAS bidding that optimizes to booked jobs, fed by call tracking and offline-conversion import — not form fills." },
-  { icon: MousePointerClick, title: "Landing & tracking", body: "Message-matched landing pages and airtight GA4/GTM/conversion tracking so every dollar is measurable." },
+  { icon: Search, title: "High Intent Search Campaigns", body: "We use keywords, match types and negative keywords that matter, to get to the potential customers with relevant services, products and locations." },
+  { icon: Target, title: "Bidding Based on Conversion", body: "We optimize for measurable goals in the form of qualified leads, booked appointments and customer acquisition." },
+  { icon: MousePointerClick, title: "Landing Pages & Conversion Tracking", body: "We optimize for landing page relevance and use GA4, Google Tag Manager and Google Ads conversion tracking to measure campaign performance." },
 ];
 
 /** BESPOKE flagship layout for the Google Ads service — an "anatomy of a rebuilt
