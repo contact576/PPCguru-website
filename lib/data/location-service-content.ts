@@ -1268,6 +1268,7 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "toronto/seo": {
+    nearbyIntro: "PPC Guru also helps businesses improve organic search visibility in other Ontario markets.\n\nExplore our location pages:",
     heroTitle: "SEO Agency Toronto - Find More Local Customers",
     metaTitle: "SEO Agency Toronto | Local SEO Services",
     metaDescription:
