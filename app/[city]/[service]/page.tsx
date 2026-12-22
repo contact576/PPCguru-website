@@ -69,6 +69,18 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
       twitter: { ...metadata.twitter, title, description },
     };
   }
+  if (city === "toronto" && service === "seo") {
+    const title = "SEO Agency Toronto | SEO Services & Local SEO | PPC Guru";
+    const description = "Looking for an SEO agency in Toronto? PPC Guru helps businesses improve Google visibility, attract qualified organic traffic and generate more enquiries through SEO and local search.";
+    return {
+      ...metadata,
+      title: { absolute: title },
+      description,
+      keywords: ["SEO Services Toronto", "Toronto SEO Company", "Local SEO Toronto", "SEO Consultant Toronto", "SEO Optimization Toronto", "SEO Agency Toronto"],
+      openGraph: { ...metadata.openGraph, title, description },
+      twitter: { ...metadata.twitter, title, description },
+    };
+  }
   return metadata;
 }
 
