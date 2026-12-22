@@ -59,6 +59,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       twitter: { ...metadata.twitter, description },
     };
   }
+  if (slug === "seo") {
+    const title = "SEO Agency Canada | SEO Services & Local Search | PPC Guru";
+    const description = "Looking for an SEO agency in Canada? PPC Guru helps businesses improve Google visibility, attract qualified organic traffic and generate more leads through SEO and local search.";
+    return {
+      ...metadata,
+      title: { absolute: title },
+      description,
+      keywords: ["SEO Services Canada", "SEO Company Canada", "SEO Consultant Canada", "Professional SEO Services", "Search Engine Optimization Services", "Technical SEO Services", "Local SEO Services Canada", "SEO Management Services", "SEO Optimization Services"],
+      openGraph: { ...metadata.openGraph, title, description },
+      twitter: { ...metadata.twitter, title, description },
+    };
+  }
   if (slug !== "google-ads") return metadata;
 
   const title = "Google Ads Agency Canada | Google Ads Management – PPC Guru";
