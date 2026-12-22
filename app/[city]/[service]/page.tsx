@@ -247,6 +247,28 @@ export default async function LocationServicePage({ params }: { params: Promise<
         {localContent?.nearbyOutro ? <p className="mt-6 max-w-3xl text-[var(--color-ink-dim)]">{localContent.nearbyOutro}</p> : null}
       </Section>
 
+      {city === "toronto" && service === "seo" ? (
+        <Section>
+          <SectionHeading align="left" title="Local SEO Toronto: Improve Your Visibility in Nearby Searches" />
+          <div className="mt-6 max-w-3xl space-y-4 text-[var(--color-ink-dim)]">
+            <p>If your business serves customers in Toronto, appearing in relevant local search results can help potential customers find your services when they need them.</p>
+            <p>Our <strong>local SEO services in Toronto</strong> focus on improving your website&apos;s local relevance and your business&apos;s presence across Google&apos;s local search results.</p>
+            <p>This can include:</p>
+            <ul className="list-disc space-y-2 pl-6">
+              <li>Google Business Profile review and optimization.</li>
+              <li>Consistency in your business name, address, phone number and other information.</li>
+              <li>Local keyword and competitor research.</li>
+              <li>Service-area and location-page optimization.</li>
+              <li>Local business and service-related content.</li>
+              <li>Relevant local citations and directory opportunities.</li>
+              <li>Review strategy recommendations.</li>
+              <li>Local search performance monitoring.</li>
+            </ul>
+            <p>We assess the need for unique location pages with useful, area-specific service information rather than simply swapping neighborhood names. The goal is to help search engines understand where your business operates and help potential customers find relevant information.</p>
+          </div>
+        </Section>
+      ) : null}
+
       <LeadBand source={`location:${city}/${service}`} title={localContent?.auditTitle ?? `Get a free ${c.name} audit`} blurb={localContent?.auditBlurb} points={localContent?.auditPoints} />
 
       <FaqAccordion faqs={pageFaqs} title={`${s.name} in ${c.name} — questions`} emitSchema={false} />
