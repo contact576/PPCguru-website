@@ -57,6 +57,18 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
       twitter: { ...metadata.twitter, title, description },
     };
   }
+  if (city === "vaughan" && service === "google-ads") {
+    const title = "Google Ads Agency Vaughan | Google Ads Management | PPC Guru";
+    const description = "Looking for a Google Ads agency in Vaughan? PPC Guru manages Google Ads campaigns to attract local customers, generate qualified leads and reduce wasted ad spend.";
+    return {
+      ...metadata,
+      title: { absolute: title },
+      description,
+      keywords: ["Google Ads Agency Vaughan", "Google Ads Management Vaughan", "Google Ads Services Vaughan", "PPC Agency Vaughan", "Google Ads Company Vaughan"],
+      openGraph: { ...metadata.openGraph, title, description },
+      twitter: { ...metadata.twitter, title, description },
+    };
+  }
   return metadata;
 }
 
