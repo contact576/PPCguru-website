@@ -224,6 +224,7 @@ export default async function LocationServicePage({ params }: { params: Promise<
 
       <Section className="bg-[var(--color-base-2)]">
         <SectionHeading align="left" eyebrow="Nearby" title={`${s.name} in other ${c.region} cities`} />
+        {localContent?.nearbyIntro ? <div className="mt-6 max-w-3xl space-y-4 text-[var(--color-ink-dim)]">{localContent.nearbyIntro.split(/\n\n+/).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div> : null}
         <div className="mt-8 flex flex-wrap gap-3">
           {otherCities.map((x) => (
             <Link key={x.slug} href={`/${x.slug}/${service}`} className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-2.5 text-sm transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-strong)]">
