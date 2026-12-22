@@ -232,6 +232,7 @@ export default async function LocationServicePage({ params }: { params: Promise<
             </Link>
           ))}
         </div>
+        {localContent?.nearbyOutro ? <p className="mt-6 max-w-3xl text-[var(--color-ink-dim)]">{localContent.nearbyOutro}</p> : null}
       </Section>
 
       <LeadBand source={`location:${city}/${service}`} title={localContent?.auditTitle ?? `Get a free ${c.name} audit`} blurb={localContent?.auditBlurb} points={localContent?.auditPoints} />
