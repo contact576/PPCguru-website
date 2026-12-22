@@ -76,6 +76,7 @@ export type LocationServiceContent = {
   auditPoints?: string[];
   nearbyCities?: string[];
   nearbyIntro?: string;
+  nearbyOutro?: string;
 };
 
 export const locationServiceContent: Record<string, LocationServiceContent> = {
@@ -589,6 +590,7 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
 
   "vaughan/google-ads": {
     nearbyIntro: "Want to connect with customers outside of Vaughan? PPC Guru helps businesses manage Google Ads campaigns across the Greater Toronto Area and other Ontario markets.\n\nExplore our local services:",
+    nearbyOutro: "Each location page focuses on its own local market and advertising requirements.",
     metaTitle: "Google Ads Agency in Vaughan",
     metaDescription:
       "Need Google Ads management in Vaughan? PPC Guru audits, builds and optimizes campaigns to generate qualified leads. Get a free account audit.",
