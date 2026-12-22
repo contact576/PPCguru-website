@@ -600,7 +600,7 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
     ],
 
     heroIntro:
-      "PPC Guru helps Vaughan businesses turn Google Ads clicks into qualified leads. We audit, build and manage campaigns, refine targeting, and track the calls and enquiries that matter. Whether you serve Woodbridge, Maple, Thornhill or the wider Vaughan area, we tailor your campaigns to your services and customers. Get a free audit to see where your ad budget could work harder.",
+      "Looking for a reliable Google Ads agency in Vaughan? PPC Guru helps Vaughan businesses turn Google Ads clicks into qualified leads. We audit, build and manage campaigns, refine targeting, and track the calls and enquiries that matter. Whether you serve Woodbridge, Maple, Thornhill or the wider Vaughan area, we tailor your campaigns to your services and customers. Get a free audit to see where your ad budget could work harder.",
 
     definitionHeading: "Why do big-ticket services perform differently with Google Ads in Vaughan?",
     definition:
