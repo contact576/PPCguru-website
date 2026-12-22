@@ -1268,6 +1268,7 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
   },
 
   "toronto/seo": {
+    heroTitle: "SEO Agency Toronto - Find More Local Customers",
     metaTitle: "SEO Agency Toronto | Local SEO Services",
     metaDescription:
       "PPC Guru runs local SEO in Toronto — neighbourhood landing pages, map-pack rankings, real organic growth. Free Toronto SEO audit.",
@@ -1281,7 +1282,7 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
     ],
 
     heroIntro:
-      "Ranking organically in Toronto means competing against national brands with decade-old domains and backlink profiles most local businesses can't match — we win the fights that are actually winnable: neighbourhood-level map-pack visibility, not head-on battles for generic city-wide terms.",
+      "PPC Guru is an SEO agency in Toronto helping businesses improve their search visibility, bringing relevant traffic to their websites and more qualified inquiries. Our SEO services combine technical optimization, keyword research, content strategy, local SEO and authority building to support sustainable organic growth.\n\nWhether you serve customers in Downtown Toronto, North York, Scarborough, Etobicoke or the Greater Toronto Area as a whole, we’ll create an SEO strategy around your services, target audience, competition and business goals.",
 
     definitionHeading: "Why is organic SEO so hard to win in Toronto?",
     definition:
