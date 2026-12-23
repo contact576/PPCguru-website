@@ -289,9 +289,10 @@ export const services: Service[] = [
       { category: "Content & authority", items: ["Keyword & intent mapping", "Location & service-page coverage", "Content-gap vs competitors", "Backlink profile review"] },
     ],
     aiAutomation: [
-      { title: "AI-assisted content briefs", body: "We build research-backed briefs and drafts fast — every piece edited by a human before it ships." },
-      { title: "Topic-cluster mapping", body: "AI helps map pillar/cluster structures and internal links to build topical authority efficiently." },
-      { title: "Search Console monitoring", body: "Automated tracking of rankings, impressions and CWV flags issues before they cost traffic." },
+      { title: "AI-Assisted Content Research", body: "Artificial intelligence can help frame search questions, identify content gaps and create a first draft of a content brief. Our team researches and verifies important information to ensure the content is relevant to the business." },
+      { title: "Topic and Keyword Clustering", body: "We use research and automation tools to group relevant searches, discover topic relationships and plan internal links between important pages." },
+      { title: "Search Performance Monitoring", body: "Tools and automated reporting help us monitor changes in impressions, clicks, keyword visibility and technical issues. We review these signals to decide when action is needed." },
+      { title: "Human Review and Quality Control", body: "AI-generated suggestions are never published automatically. Our team checks content, recommendations and optimization decisions for accuracy, usefulness, originality and relevance." },
     ],
     optimizationCadence: {
       daily: ["Rank & index monitoring", "GBP post / review checks"],
