@@ -370,7 +370,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Section>
       ) : null}
 
-      <CityCallout serviceName={service.name} />
+      <CityCallout serviceName={service.name} intro={slug === "seo" ? ["PPC Guru helps businesses boost their organic visibility in local, regional and national markets.", "Depending on your business and audience, we can develop SEO strategies for locations such as:"] : undefined} />
 
       <LeadBand source={offer.formSource} title={offer.ctaLabel.replace(/^Get my /, "Get your ")} blurb={offer.popupBody} ctaLabel={offer.ctaLabel} />
 
