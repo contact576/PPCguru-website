@@ -82,9 +82,15 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
     };
   }
   if (city === "vaughan" && service === "seo") {
+    const title = "SEO Agency Vaughan | Local SEO Services | PPC Guru";
+    const description = "Looking for SEO services in Vaughan? PPC Guru helps local businesses improve Google rankings, Google Maps visibility and qualified organic enquiries. Get a free SEO audit.";
     return {
       ...metadata,
+      title: { absolute: title },
+      description,
       keywords: ["SEO Services Vaughan", "SEO Company Vaughan", "SEO Consultant Vaughan", "Local SEO Vaughan", "Vaughan SEO Services", "SEO Expert Vaughan", "SEO Optimization Vaughan", "SEO Management Vaughan", "SEO Marketing Vaughan"],
+      openGraph: { ...metadata.openGraph, title, description },
+      twitter: { ...metadata.twitter, title, description },
     };
   }
   return metadata;
