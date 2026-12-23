@@ -295,6 +295,27 @@ export default async function LocationServicePage({ params }: { params: Promise<
 
       <LeadBand source={`location:${city}/${service}`} title={localContent?.auditTitle ?? `Get a free ${c.name} audit`} blurb={localContent?.auditBlurb} points={localContent?.auditPoints} />
 
+      {city === "vaughan" && service === "seo" ? (
+        <Section>
+          <div className="mx-auto max-w-4xl">
+            <SectionHeading align="left" title="Why Choose PPC Guru as Your Vaughan SEO Agency?" />
+            <div className="mt-6 space-y-5 text-[var(--color-ink-dim)]">
+              <p>Choosing an SEO company involves more than comparing keyword promises. You need a team that understands your business, can explain what it does and build an SEO strategy around your commercial goals.</p>
+              <p>PPC Guru combines SEO, paid advertising and conversion-focused marketing to help service businesses improve the way they attract and convert customers.</p>
+              <p className="font-semibold text-[var(--color-ink)]">What you can expect from our approach:</p>
+              <ul className="list-disc space-y-3 pl-6">
+                <li><strong>Business-driven strategy:</strong> SEO priorities are aligned with your offerings, your audience and your growth goals.</li>
+                <li><strong>Local search expertise:</strong> We consider Vaughan’s neighbourhoods, relevant service areas and local search competition.</li>
+                <li><strong>Technical and content capability:</strong> We work on the foundations of the website and on the content that customers see.</li>
+                <li><strong>Clear reporting:</strong> Insight into organic performance, work completed and priorities ahead.</li>
+                <li><strong>Human-reviewed content:</strong> Research and AI-assisted workflows support production, with human review before publication.</li>
+              </ul>
+              <p>We want your SEO investment to build lasting search visibility and a stronger source of organic enquiries.</p>
+            </div>
+          </div>
+        </Section>
+      ) : null}
+
       <FaqAccordion faqs={pageFaqs} title={`${s.name} in ${c.name} — questions`} emitSchema={false} />
       <CtaBlock title={`Grow your ${c.name} business with ${s.name.toLowerCase()}`} intro={localContent?.ctaIntro} />
     </div>
