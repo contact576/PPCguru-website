@@ -1575,7 +1575,7 @@ export const locationServiceContent: Record<string, LocationServiceContent> = {
     ],
 
     heroIntro:
-      "Vaughan buyers research renovations and real estate extensively before they call — long-form, portfolio-backed content wins the organic search these big-ticket decisions actually generate.",
+      "Grow your Vaughan business with SEO that helps customers find you, trust your services and take the next step.\n\nPPC Guru offers SEO services in Vaughan, Ontario to help local businesses increase their visibility in Google Search, Google Maps and AI-powered search results. We integrate technical SEO, local search optimisation, keyword research and conversion-focused content to draw in people who are actively looking for the services you provide.\n\nWhether you’re in Woodbridge, Maple, Kleinburg, Concord or anywhere else in Vaughan, we develop an SEO strategy that’s tailored to your services, service areas and business goals.",
 
     definitionHeading: "Why does big-ticket content perform differently with SEO in Vaughan?",
     definition:
