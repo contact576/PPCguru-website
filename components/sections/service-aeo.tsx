@@ -87,7 +87,7 @@ export function ServiceStatBand({ slug }: { slug: string }) {
 const METROS = ["Toronto", "Mississauga", "Brampton", "Vaughan", "Markham", "Richmond Hill", "Ottawa", "Hamilton"];
 
 /** Canadian-metro callout — puts geo signals in body copy (reference SEO image). */
-export function CityCallout({ serviceName }: { serviceName?: string }) {
+export function CityCallout({ serviceName, intro }: { serviceName?: string; intro?: string[] }) {
   return (
     <Section className="!pt-0">
       <div className="rounded-[20px] border border-[var(--color-border)] bg-white px-6 py-8 text-center md:px-10">
@@ -95,6 +95,7 @@ export function CityCallout({ serviceName }: { serviceName?: string }) {
         <p className="head mt-2 text-[clamp(1.2rem,2.6vw,1.6rem)] text-[var(--color-ink)]">
           {serviceName ? `${serviceName} ` : "Marketing "}for businesses in Toronto, the GTA and across Canada
         </p>
+        {intro ? <div className="mx-auto mt-4 max-w-3xl space-y-2 text-[var(--color-ink-dim)]">{intro.map((line) => <p key={line}>{line}</p>)}</div> : null}
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           {METROS.map((m) => (
             <span key={m} className="mono rounded-full border border-[var(--color-border-bright)] bg-[var(--color-base)] px-4 py-1.5 text-[11px] uppercase tracking-[.04em] text-[var(--color-ink)]">{m}</span>
