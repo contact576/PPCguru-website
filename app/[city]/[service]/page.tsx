@@ -81,6 +81,12 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
       twitter: { ...metadata.twitter, title, description },
     };
   }
+  if (city === "vaughan" && service === "seo") {
+    return {
+      ...metadata,
+      keywords: ["SEO Services Vaughan", "SEO Company Vaughan", "SEO Consultant Vaughan", "Local SEO Vaughan", "Vaughan SEO Services", "SEO Expert Vaughan", "SEO Optimization Vaughan", "SEO Management Vaughan", "SEO Marketing Vaughan"],
+    };
+  }
   return metadata;
 }
 
